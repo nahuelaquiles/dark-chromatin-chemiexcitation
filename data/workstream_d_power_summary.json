@@ -1,0 +1,97 @@
+{
+  "did_variance_proof": {
+    "var_ratio_4arm_over_2arm": 2.0,
+    "asymptotic_mde_ratio_4arm_over_2arm": 1.414214,
+    "note": "Var((A-B)-(C-D)) = 4*sigma^2/n = 2 * (2*sigma^2/n) = 2x Var(2-arm), NOT 4x."
+  },
+  "total_engineered_sequencing_Tb": 4.8,
+  "sequencing_ceiling_Tb": 5.0,
+  "under_5Tb_ceiling": true,
+  "cell_free_17O2_cost_usd": 240,
+  "tier_1_to_4_all_powered_80pct_alpha001": true,
+  "d1_summary": [
+    {
+      "tier": "Tier 1 (Cell-Free Quantum)",
+      "n_per_arm": 16,
+      "MDE_2arm_alpha001_80pct": 2.039,
+      "MDE_4arm_DiD_alpha001_80pct": 2.806,
+      "predicted_effect_pct": 4.837,
+      "achieved_4arm_power_alpha001": 0.9995
+    },
+    {
+      "tier": "Tier 1b (Quantum Coherence Gate)",
+      "n_per_arm": 12,
+      "MDE_2arm_alpha001_80pct": 2.702,
+      "MDE_4arm_DiD_alpha001_80pct": 3.681,
+      "predicted_effect_pct": 4.008,
+      "achieved_4arm_power_alpha001": 0.8717
+    },
+    {
+      "tier": "Tier 2 (Cellular Chemical & Pharmacology)",
+      "n_per_arm": 16,
+      "MDE_2arm_alpha001_80pct": 2.421,
+      "MDE_4arm_DiD_alpha001_80pct": 3.333,
+      "predicted_effect_pct": 4.811,
+      "achieved_4arm_power_alpha001": 0.9905
+    },
+    {
+      "tier": "Tier 3 (3D Nuclear Mechanics)",
+      "n_per_arm": 20,
+      "MDE_2arm_alpha001_80pct": 2.704,
+      "MDE_4arm_DiD_alpha001_80pct": 3.744,
+      "predicted_effect_pct": 4.907,
+      "achieved_4arm_power_alpha001": 0.9709
+    },
+    {
+      "tier": "Tier 4 (Retrotransposition Functional)",
+      "n_per_arm": 20,
+      "MDE_2arm_alpha001_80pct": 3.155,
+      "MDE_4arm_DiD_alpha001_80pct": 4.368,
+      "predicted_effect_pct": 7.78,
+      "achieved_4arm_power_alpha001": 0.9998
+    }
+  ],
+  "d2_summary": [
+    {
+      "design": "Killed Baseline: Unsensitized WT Whole-Genome Duplex (21d, 4 arms)",
+      "raw_Tb_total": 4.8,
+      "expected_LAD_events_per_arm": 40.0,
+      "MDE_4arm_DiD_pct": 210.47,
+      "achieved_4arm_power_alpha001": 0.0103,
+      "meets_5Tb_and_80pct_power": false
+    },
+    {
+      "design": "Benchmark: Untargeted Sensitized XPA-/- WGS Duplex (28d, 4 arms)",
+      "raw_Tb_total": 1.6,
+      "expected_LAD_events_per_arm": 5338.2,
+      "MDE_4arm_DiD_pct": 10.55,
+      "achieved_4arm_power_alpha001": 0.1648,
+      "meets_5Tb_and_80pct_power": false
+    },
+    {
+      "design": "Engineered 5A: LAD-Capture Duplex Panel (83% LAD + 17% iLAD ctrl, XPA-/- + SIN-1/DFO 28d)",
+      "raw_Tb_total": 3.2,
+      "expected_LAD_events_per_arm": 25730.0,
+      "MDE_4arm_DiD_pct": 4.68,
+      "achieved_4arm_power_alpha001": 0.8261,
+      "meets_5Tb_and_80pct_power": true
+    },
+    {
+      "design": "Engineered 5B: Clonal Single-Cell 30x WGS (12 clones: 3/arm, SV & Large Indel Spectrum)",
+      "raw_Tb_total": 1.1,
+      "expected_LAD_events_per_arm": 1468.0,
+      "MDE_4arm_DiD_pct": 21.58,
+      "achieved_4arm_power_alpha001": 0.0895,
+      "meets_5Tb_and_80pct_power": false
+    },
+    {
+      "design": "Engineered 5C: Targeted ONT Long-Read (4 pools, >=15 kb N50, Endogenous L1HS/Alu/SVA MEIs)",
+      "raw_Tb_total": 0.5,
+      "expected_LAD_events_per_arm": 1668.2,
+      "MDE_4arm_DiD_pct": 20.57,
+      "achieved_4arm_power_alpha001": 0.1137,
+      "meets_5Tb_and_80pct_power": false
+    }
+  ],
+  "n_apriori_criteria": 6
+}

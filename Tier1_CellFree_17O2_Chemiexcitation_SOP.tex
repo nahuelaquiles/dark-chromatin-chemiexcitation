@@ -1,0 +1,460 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.8cm,top=2.1cm,bottom=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue!70!black,linkcolor=navyblue,citecolor=blue!70!black]{hyperref}
+
+\definecolor{navyblue}{RGB}{22,54,92}
+\definecolor{slatebg}{RGB}{241,245,249}
+\definecolor{warnbg}{RGB}{255,244,229}
+\definecolor{warnborder}{RGB}{194,65,12}
+\definecolor{codebg}{RGB}{248,250,252}
+
+\titleformat{\section}{\large\bfseries\color{navyblue}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{navyblue!85!black}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{black!80}}{\thesubsubsection}{0.4em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black!65}\textbf{SOP-DCQ-T1-v1.0} --- Tier 1 Cell-Free $^{17}\text{O}_2$ Peroxyl Chemiexcitation \& $\pm 50\,\mu\text{T}$ Polarity-Flip Protocol}
+\fancyhead[R]{\footnotesize\color{black!65}PI: N.~A.~Garcia}
+\fancyfoot[L]{\footnotesize\color{black!60}Turnkey End-to-End Laboratory Manual (Global Distribution)}
+\fancyfoot[R]{\footnotesize\color{black!65}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{black!20},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=2pt}
+
+\begin{document}
+
+% ==================== TITLE BANNER ====================
+\begin{center}
+  {\LARGE\bfseries\color{navyblue} STANDARD OPERATING PROCEDURE (SOP)}\\[4pt]
+  {\large\bfseries Tier 1 Cell-Free $^{17}\text{O}_2$ Peroxyl Chemiexcitation \& $\pm 50\,\mu\text{T}$ Magnetic Polarity-Flip Assay}\\[2pt]
+  {\small\color{black!75} \textit{With Optional Tier 1b $1.401\text{ MHz}$ Larmor RF Quantum Coherence Gate --- Complete End-to-End Technician Manual}}
+\end{center}
+
+\vspace{2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\rowcolor{navyblue} \multicolumn{2}{|l|}{\color{white}\bfseries DOCUMENT CONTROL \& PROTOCOL SUMMARY} \\
+\hline
+\textbf{SOP Identifier \& Version} & \texttt{SOP-DCQ-T1-v1.0} (Zero-Ambiguity Turnkey Wet-Lab \& Analytical Execution Manual) \\
+\hline
+\textbf{Principal Investigator} & Nahuel Aquiles Garcia (upgrading \textit{PLoS ONE} 2026, DOI: \texttt{10.1371/journal.pone.0344520}) \\
+\hline
+\textbf{Core Experimental Design} & Double-blinded 4-arm Difference-in-Differences (DiD), $n = 16$ independent replicates/arm = \textbf{64 core runs} (+ built-in controls; optional Tier 1b RF gate: $n = 12$/arm = 48 runs) \\
+\hline
+\textbf{Statistical Power ($\alpha = 0.01$)} & Target CV $\le 1.6\%$ (Stage 1A gate $\le 2.0\%$); 4-arm DiD MDE $= 2.806\%$ vs.\ predicted $+4.837\%$ (\textbf{99.95\% power}); Tier 1b MDE $= 3.681\%$ vs.\ $+4.008\%$ (\textbf{87.17\% power}) \\
+\hline
+\textbf{Isotope Gas Budget} & $\approx \$240\text{ USD}$ for $^{17}\text{O}_2$ ($250\,\mu\text{L}$ headspace $\times 32$ runs $= 16\text{ mL}$ consumed, $< 0.1\text{ L}$ total incl.\ purge) \\
+\hline
+\textbf{Geographic Portability} & Verified global vendors (US, Argentina, EU, Australia); dual readout options (LC-MS/MS primary \textit{or} Anti-CPD \texttt{TDM-2} ELISA + DBAS chemiluminescence) \\
+\hline
+\end{tabularx}
+
+\vspace{6pt}
+\fcolorbox{warnborder}{warnbg}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{\color{warnborder}FOUR NON-NEGOTIABLE PHYSICAL RULES (READ BEFORE STARTING):}
+\begin{enumerate}[nosep,leftmargin=1.4em]
+  \item \textbf{ABSOLUTE DARKNESS:} Perform all DNA handling, oxidation, incubation, and DNA recovery under dim red LED safelight ($> 620\text{ nm}$, $< 1\text{ lux}$) in amber vials/foil. Even 5 s of room fluorescent light creates UV-CPDs that ruin the assay.
+  \item \textbf{UNIAXIAL PLANAR IMMOBILIZATION:} Active arms MUST use flat, horizontal planar chiral monolayers (Au-chip SAM or flat-bottom Maleimide wells, helix axis $\hat{\mathbf{h}} \parallel +\hat{\mathbf{z}}$). Free Trp tumbles in $\sim 50\text{ ps}$; floating spherical beads average isotropically over $4\pi$ ($\langle P_2\rangle = 0$) and cancel the $\pm 50\,\mu\text{T}$ flip.
+  \item \textbf{ZERO FERROMAGNETIC METAL \& MANDATORY DTPA:} Keep steel/iron/stir-bars $> 1.5\text{ m}$ from coils. Use plastic/PTFE/ceramic forceps only. Every buffer MUST contain $100\,\mu\text{M}$ DTPA. \textbf{NEVER use HEPES with SIN-1} (strictly use PBS pH 7.4).
+  \item \textbf{STAGE 1A PRE-GATE:} Do \textbf{NOT} open the $^{17}\text{O}_2$ cylinder until Stage 1A (Air/$^{16}\text{O}_2$) passes $\text{S/N} \ge 10$, $\text{CV} \le 2.0\%$, and sorbate quenching $\ge 70\%$.
+\end{enumerate}
+}}
+
+% ==================== SECTION 1: INTRODUCTION ====================
+\section{Introduction: Scientific Context \& Why This Protocol Is Designed This Way}
+\textit{This opening section gives the executing lab director, postdoc, technician, or CRO analyst the full scientific background behind this project so that every strict bench constraint (horizontal planar chips, total darkness, $^{17}\text{O}_2$, DTPA, and double-blinding) is clearly understood and never bypassed with an ordinary wet-lab shortcut.}
+
+\subsection{Background \& The Scientific Question}
+Living organisms replicate and repair DNA inside Earth's weak geomagnetic field ($\approx 50\,\mu\text{T}$). Classically, a $50\,\mu\text{T}$ field is $\sim 10^6\times$ weaker than thermal energy ($k_B T$) at $37^\circ\text{C}$ and cannot push chemical bonds directly. In \textbf{quantum spin chemistry}, however, a weak magnetic field can measurably steer chemical product yields without supplying thermal energy by modulating singlet--triplet spin interconversion inside short-lived \textbf{spin-correlated radical pairs} (the established mechanism of avian magnetoreception; Hore \& Mouritsen, \textit{Annu.\ Rev.\ Biophys.}\ 2016, \texttt{10.1146/annurev-biophys-032116-094545}), particularly when coupled to \textbf{Chirality-Induced Spin Selectivity (CISS)} along rigid helical biomolecules (Eckvahl et al., \textit{Science} 2023, \texttt{10.1126/science.adj5328}; Bloom et al., \textit{Chem.\ Rev.}\ 2024, \texttt{10.1021/acs.chemrev.3c00661}; Smith et al., \textit{AVS Quantum Sci.}\ 2025, \texttt{10.1116/5.0277712}).
+
+Independently, photobiology and redox chemistry have established \textbf{dark chemiexcitation} (Brash \& Gon\c{c}alves, \textit{Photochem.\ Photobiol.}\ 2023, \texttt{10.1111/php.13781}; Gon\c{c}alves et al., \textit{ACS Chem.\ Biol.}\ 2023, \texttt{10.1021/acschembio.2c00787}): oxidative radicals react with aromatic chromophores (including tryptophan residues) and molecular oxygen ($\text{O}_2$) via peroxyl intermediates ($\text{Trp-OO}^\bullet$) to form unstable \textbf{C2--C3 dioxetanes}. These cleave thermally in \textbf{total darkness} into electronically excited triplet carbonyls (specifically \textbf{N'-formylkynurenine, NFK}), which transfer triplet energy over $< 0.8\text{ nm}$ to adjacent DNA pyrimidines to generate classic UV-type \textbf{cyclobutane pyrimidine dimers (``dark CPDs'')} without a single UV photon.
+
+Building on N.\ A.\ Garcia's open-quantum evolutionary framework (\textit{PLoS ONE} 2026, \texttt{10.1371/journal.pone.0344520}) and companion theoretical manuscript, our open-quantum calculations predict that when chiral tryptophan $\alpha$-helices are \textbf{rigidly anchored and uniaxially oriented} in close contact with DNA (mimicking lamina-associated nuclear heterochromatin), the peroxyl radical pair becomes sensitive to the \textbf{polarity ($+50\,\mu\text{T}$ vs.\ $-50\,\mu\text{T}$)} of an Earth-strength field:
+\begin{itemize}
+  \item Under normal \textbf{$^{16}\text{O}_2$} (nuclear spin $I = 0$), reversing $+50\,\mu\text{T} \leftrightarrow -50\,\mu\text{T}$ along the upright chiral helix axis ($+\hat{\mathbf{z}}$ vs.\ $-\hat{\mathbf{z}}$) is predicted to shift dark-CPD/NFK yield by \textbf{$+4.84\%$} (pre-registered pass $\ge +2.0\%$, $p < 0.01$).
+  \item Replacing $^{16}\text{O}_2$ with \textbf{$^{17}\text{O}_2$} (nuclear spin $I = 5/2$, strong hyperfine spin scrambling) must \textbf{collapse the polarity contrast by $\ge 85\%$} (predicted $+0.06\%$), while swapping all-L \texttt{Peptide-L} for its mirror-image all-D enantiomer (\texttt{Peptide-D}) inverts the polarity sign under identical chemistry.
+\end{itemize}
+
+\subsection{Why Every Specific Design Choice Exists (No Shortcuts)}
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{L{3.4cm} Y L{4.7cm}}
+\toprule
+\textbf{Protocol Constraint} & \textbf{Physical Reason We Designed It This Exact Way} & \textbf{Failure Mode If Skipped / Substituted} \\
+\midrule
+\textbf{1. Cell-Free Microliter Vials First} & Isolates pure spin chemistry without cellular DNA repair, antioxidants, or biological noise; achieves $\text{CV} \le 1.6\%$ ($99.95\%$ power) using only $16\text{ mL}$ ($\approx \$240$) of $^{17}\text{O}_2$ as the decisive Go/No-Go gate before expensive cellular/sequencing work. & Jumping straight to cells/animals multiplies cost $50\text{--}100\times$ and confounds quantum spin physics with repair and stress pathways. \\
+\textbf{2. Flat Horizontal Planar Chips (Not Free Trp or Floating Beads)} & CISS polarity sorting scales with $\hat{\mathbf{h}}\cdot\hat{\mathbf{B}}_0$. Planar covalent immobilization stops molecular tumbling ($\tau_{\text{rot}}\to\infty$) AND locks all helices upright along vertical $+\hat{\mathbf{z}}$. & Free Trp tumbles in $\sim 50\text{ ps}$ (averages to $0.00\%$). Floating \textit{spherical} beads average over $4\pi$ ($\langle\cos\theta\rangle=\langle P_2\rangle=0$), canceling $+50$ vs.\ $-50\,\mu\text{T}$! \\
+\textbf{3. 4-Arm DiD ($\pm 50\,\mu\text{T} \times {}^{16}\text{O}_2/{}^{17}\text{O}_2$) + Bifilar Sham + Blinding} & Weak-field biology suffers historically from $0.2^\circ\text{C}$ heating artifacts and operator bias. Any thermal/electrical artifact hits $^{16}\text{O}_2$ and $^{17}\text{O}_2$ identically and cancels out in the $\Delta_{\text{DiD}}$ interaction. & A simple ``field-on vs.\ field-off'' test without $^{17}\text{O}_2$, bifilar sham, and blinding is unpublishable due to thermal/drift ambiguity. \\
+\textbf{4. Total Darkness + $100\,\mu\text{M}$ DTPA + No HEPES w/ SIN-1} & Ambient light has trace UV (creates photo-CPDs); trace Fe/Cu drives non-spin-selective Fenton oxidation; HEPES diverts SIN-1 chemically into $\text{H}_2\text{O}_2$ instead of $\text{ONOO}^-$. & 5 s of room light floods DNA with UV-CPDs; omitting DTPA adds noisy iron background; HEPES with SIN-1 destroys peroxynitrite yield. \\
+\textbf{5. Stage 1A Pre-Gate Before Opening $^{17}\text{O}_2$} & Verifies $\text{S/N}\ge 10$, $\text{CV}\le 2.0\%$, and $\ge 70\%$ sorbate quenching using inexpensive air/$^{16}\text{O}_2$ before piercing the isotope bottle. & Opening $^{17}\text{O}_2$ before confirming low CV and clean dark blanks risks wasting the isotope cylinder on an uncalibrated run. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pre-Registered Scientific Neutrality (Definition of a Successful Run)}
+\textbf{Note to the executing team / CRO:} This is a \textbf{pre-registered, falsifiable scientific test} with \textbf{zero pressure to produce a positive result}. Both a \textbf{PASS} (corroborating Criterion C1 and unlocking Tier 1b / cellular Tier 2) and a \textbf{CLEAN FALSIFICATION} (passing all QC gates \texttt{QC-1}--\texttt{QC-8} with verified dark-CPD production and $\text{CV} \le 1.6\%$, yet observing $<+1.0\%$ contrast or no $^{17}\text{O}_2$ collapse) are equally valuable, publishable scientific outcomes. Success is defined strictly by rigorous technical execution, unbroken double-blinding, and complete raw data transparency.
+
+% ==================== SECTION 2 ====================
+\section{Experimental Architecture: 4-Arm Matrix \& Controls}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Tier 1 Core 4-Arm Difference-in-Differences Matrix ($N = 64$ Core Runs).} \textit{Optional chiral-swap confirmation: add Arms C2/D2 using \texttt{Peptide-D} + $^{16}\text{O}_2$ at $+50$ vs.\ $-50\,\mu\text{T}$ ($n = 8$/arm, zero $^{17}\text{O}_2$ cost).}}
+\begin{tabularx}{\textwidth}{L{1.4cm} L{3.3cm} L{2.6cm} L{3.0cm} C{1.0cm} Y}
+\toprule
+\textbf{Arm ID} & \textbf{Planar Substrate} & \textbf{Headspace ($250\,\mu\text{L}$)} & \textbf{Vertical Field $\mathbf{B}_0$} & \textbf{$n$} & \textbf{Expected Behavior} \\
+\midrule
+\textbf{Arm A} & Rigid planar \texttt{Peptide-L} & $100\%\,^{16}\text{O}_2$ (UHP) & $+50.0 \pm 0.5\,\mu\text{T}$ ($+\hat{\mathbf{z}}$) & 16 & High-yield reference polarity \\
+\textbf{Arm B} & Rigid planar \texttt{Peptide-L} & $100\%\,^{16}\text{O}_2$ (UHP) & $-50.0 \pm 0.5\,\mu\text{T}$ ($-\hat{\mathbf{z}}$) & 16 & Reduced yield vs.\ A ($\approx +4.84\%$ contrast) \\
+\textbf{Arm C} & Rigid planar \texttt{Peptide-L} & $70\text{--}90\%\,^{17}\text{O}_2$ (CIL) & $+50.0 \pm 0.5\,\mu\text{T}$ ($+\hat{\mathbf{z}}$) & 16 & Hyperfine-scrambled baseline \\
+\textbf{Arm D} & Rigid planar \texttt{Peptide-L} & $70\text{--}90\%\,^{17}\text{O}_2$ (CIL) & $-50.0 \pm 0.5\,\mu\text{T}$ ($-\hat{\mathbf{z}}$) & 16 & Matches Arm C ($\ge 85\%$ collapse, $\approx +0.06\%$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\caption{\textbf{Mandatory Specificity \& Artifact Controls} (run alongside Stage 1A/1B blocks).}
+\begin{tabularx}{\textwidth}{L{2.0cm} L{4.2cm} L{3.8cm} C{1.2cm} Y}
+\toprule
+\textbf{Control ID} & \textbf{Condition} & \textbf{Artifact Ruled Out} & \textbf{$n$} & \textbf{Expected Outcome} \\
+\midrule
+\texttt{CTRL-SHAM} & \texttt{Peptide-L} + $^{16}\text{O}_2$ + antiparallel bifilar coil (same DC current $I$, $|B|<0.3\,\mu\text{T}$) & Coil Joule heating, vibration, electrical pickup & 8 & Intermediate yield; $\Delta T < 0.1^\circ\text{C}$ \\
+\texttt{CTRL-QUENCH} & \texttt{Peptide-L} + $^{16}\text{O}_2$ + $+50\,\mu\text{T}$ + $1.5\text{ mM}$ K-sorbate & Confirms triplet carbonyl chemiexcitation & 6 & $\ge 70\%$ dCPD/DBAS suppression \\
+\texttt{CTRL-MOBILE} & Soluble N-Ac-L-Trp ($500\,\mu\text{M}$) + $^{16}\text{O}_2$ at $\pm 50\,\mu\text{T}$ & Fast tumbling ($\tau_{\text{rot}} \sim 50\text{ ps}$) averages MFE & 6/pol & Contrast $< 0.5\%$ ($\approx 0.00\%$) \\
+\texttt{CTRL-PUFA} & Mobile linoleic acid ($500\,\mu\text{M}$) + $^{16}\text{O}_2$ at $\pm 50\,\mu\text{T}$ & Retired mobile PUFA control ($+0.010\%$) & 4/pol & Contrast $< 0.5\%$ \\
+\texttt{CTRL-SPHERE} & \texttt{Peptide-L} on spherical NHS-agarose beads ($\pm 50\,\mu\text{T}$) & $4\pi$ spherical orientational cancellation & 4/pol & Contrast $< 0.5\%$ \\
+\texttt{CTRL-ANOXIC} & \texttt{Peptide-L} + $100\%\text{ UHP N}_2$ + $+50\,\mu\text{T}$ + oxidant & Confirms $\text{O}_2$ requirement for peroxyl-dioxetane & 4 & $\ge 85\%$ dCPD \& NFK drop \\
+\texttt{CTRL-BLANK} & \texttt{Peptide-L} + DNA + buffer + $^{16}\text{O}_2$ (no oxidant, dark) & Ambient UV/light leak or handling CPDs & 6 & $< 5\%$ of Arm A ($\text{S/N} \ge 10$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Optional Tier 1b Quantum Coherence Gate ($N = 48$ runs, $100\%\,^{16}\text{O}_2$, zero additional $^{17}\text{O}_2$):} Execute only after Tier 1 passes Criterion C1. Compare $+50$ vs.\ $-50\,\mu\text{T}$ under: (i) \textbf{Orthogonal RF} (\texttt{1b-ORTHO}, $n=12$/polarity, $1.401\text{ MHz}$, $B_1 = 30.0\,\mu\text{T}$ peak, $\mathbf{B}_1 \perp \mathbf{B}_0$; predicted $82.9\%$ suppression, pass $\ge 60\%$); (ii) \textbf{Parallel Sham RF} (\texttt{1b-PAR-SHAM}, $n=12$/polarity, $1.401\text{ MHz}$, $30.0\,\mu\text{T}$, $\mathbf{B}_1 \parallel \mathbf{B}_0$; must retain $\ge 85\%$, ruling out RF heating); and (iii) \textbf{Off-Resonance RF} (\texttt{1b-OFFRES}, $n=6$/polarity, $2.800\text{ MHz}$, $30.0\,\mu\text{T}$, $\mathbf{B}_1 \perp \mathbf{B}_0$; must retain $\ge 85\%$).
+
+% ==================== SECTION 2 ====================
+\section{Safety, Gas Handling \& Dark-Room Precautions}
+\begin{itemize}
+  \item \textbf{Compressed Oxygen ($^{16}\text{O}_2$ \& $^{17}\text{O}_2$, GHS03 Oxidizer):} Use \textbf{oil-free, oxygen-cleaned} brass or stainless-steel micro-regulators and PTFE lines only. Zero grease, hydrocarbons, or ignition sources near cylinders. Secure upright in a fume hood. \textit{International shipping:} $^{17}\text{O}_2$ ships as Class 2.2/5.1 Oxidizer Dangerous Goods; order 4--8 weeks ahead via regional CIL distributors.
+  \item \textbf{Chemical Oxidants:} $30\%\text{ H}_2\text{O}_2$ (\texttt{Sigma 216763}) is corrosive/oxidizing (store $2\text{--}8^\circ\text{C}$); stabilized $\text{ONOO}^-$ (\texttt{EMD Millipore 516620}) is in caustic $\sim 1.2\text{ M NaOH}$ (store $-80^\circ\text{C}$, thaw on ice only); \texttt{SIN-1} (\texttt{Cayman 82220}) handle powder in hood, store $-20^\circ\text{C}$. Dispose of brominated DBAS (\texttt{sc-210717}) as halogenated waste.
+  \item \textbf{Strict Dark-Room Protocol:} Black out windows and tape all instrument LEDs. Use only narrow-band red LED safelight ($> 620\text{ nm}$, $< 1\text{ lux}$). Perform the UVC ($254\text{ nm}$) ELISA calibration curve in a \textbf{physically separate room} with dedicated pipettes.
+  \item \textbf{Non-Ferromagnetic Exclusion Zone:} Keep wood/granite/aluminum bench clear of steel racks, stir plates, centrifuges, and iron hardware within $1.5\text{ m}$ of coils. Test all forceps and vial holders with a hand magnet before use (must show zero pull).
+\end{itemize}
+
+% ==================== SECTION 3 ====================
+\section{Complete Verified Bill of Materials (BOM) \& Direct Purchase Links}
+Every catalog number and URL below was verified directly against official vendor catalogs. All core suppliers ship globally (US, Argentina, Europe, Australia) or via authorized local branches.
+
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{L{0.55cm} L{2.85cm} L{3.6cm} L{2.1cm} L{1.85cm} L{4.75cm}}
+\caption{\textbf{Core Reagents, Gases, Peptides, DNA Targets \& Analytical Standards.}} \\
+\toprule
+\textbf{\#} & \textbf{Item} & \textbf{Spec / Qty Needed} & \textbf{Vendor} & \textbf{Cat \# (CAS)} & \textbf{Verified Purchase URL} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\textit{(Table 3 continued)}} \\
+\toprule
+\textbf{\#} & \textbf{Item} & \textbf{Spec / Qty Needed} & \textbf{Vendor} & \textbf{Cat \# (CAS)} & \textbf{Verified Purchase URL} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R1 & $^{17}\text{O}_2$ Gas & 70\% atom $^{17}\text{O}_2$ (91\% labeled $\text{O}_2$; custom 90\% opt.), $0.1\text{ L}$ & CIL & \texttt{OLM-213-70-PK} (\texttt{67321-81-7}) & \url{https://isotope.com/gases/oxygen-17o2-olm-213-70} \\
+R2 & UHP $^{16}\text{O}_2$ \& $\text{N}_2$ & Grade 5.0 ($\ge 99.999\%$), oil-free, 1 small cyl.\ each & Local gas vendor & Grade 5.0 UHP & Source locally (Airgas / Linde / BOC / Air Liquide) \\
+R3 & Custom \texttt{Peptide-L} & \texttt{Ac-WAAAAKAAAWAAAKAAAAGGC-NH2}, all-L, $\ge 95\%$ HPLC, $10\text{ mg}$ & GenScript & Custom synthesis & \url{https://www.genscript.com/en-US/services/peptide/peptide} \\
+R4 & Custom \texttt{Peptide-D} & Identical 21-mer, all-D mirror enantiomer, $\ge 95\%$ HPLC, $10\text{ mg}$ & GenScript & Custom synthesis & \url{https://www.genscript.com/en-US/services/peptide/peptide} \\
+R5 & \texttt{oligo(dT)150} (Pref.) & 150-nt homopolymeric dT Ultramer, $20\text{ nmol}$, PAGE/HPLC & IDT & Custom Ultramer & \url{https://www.idtdna.com/pages/products/custom-dna-rna/dna-oligos/ultramer-dna-oligos} \\
+R6 & Calf Thymus DNA (Alt.) & Type I fibrous Na-salt dsDNA, $100\text{ mg}$ & Sigma-Aldrich & \texttt{D1501} (\texttt{73049-39-5}) & \url{https://www.sigmaaldrich.com/US/en/product/sigma/d1501} \\
+R7 & Horseradish Peroxidase & Type VI, salt-free lyophilized, $1\text{ kU}$ (primary initiator) & Sigma-Aldrich & \texttt{P8375} (\texttt{9003-99-0}) & \url{https://www.sigmaaldrich.com/US/en/product/sigma/p8375} \\
+R8 & $\text{H}_2\text{O}_2$ (30 wt.\%) & ACS reagent ($\approx 9.8\text{ M}$), $100\text{ mL}$ & Sigma-Aldrich & \texttt{216763} (\texttt{7722-84-1}) & \url{https://www.sigmaaldrich.com/US/en/product/sigald/216763} \\
+R9 & SIN-1 Chloride (Alt.) & $\text{ONOO}^-$ donor, $10\text{ mg}$ (PBS only, NO HEPES!) & Cayman Chem.\ & \texttt{82220} (\texttt{16142-27-1}) & \url{https://www.caymanchem.com/product/82220/sin-1-chloride} \\
+R10 & Peroxynitrite (Alt.) & Stabilized liquid in NaOH, 1 set & EMD Millipore & \texttt{516620} (\texttt{14042-01-4}) & \url{https://www.sigmaaldrich.com/US/en/product/mm/516620} \\
+R11 & DTPA (Mandatory) & Metal chelator $\ge 99\%$, $5\text{ g}$ (blocks Fenton Fe/Cu) & Sigma-Aldrich & \texttt{D6518} (\texttt{67-43-6}) & \url{https://www.sigmaaldrich.com/US/en/product/sial/d6518} \\
+R12 & PBS Tablets (pH 7.4) & 50 tablets ($1\text{ tab}/200\text{ mL}$ Milli-Q = $10\text{ mM}$ $\text{PO}_4$) & Sigma-Aldrich & \texttt{P4417} & \url{https://www.sigmaaldrich.com/FR/en/product/sigma/p4417} \\
+R13 & DBAS (Triplet Probe) & Na 9,10-dibromoanthracene-2-sulfonate, $100\text{ mg}$ & Santa Cruz Bio & \texttt{sc-210717} (\texttt{87796-18-7}) & \url{https://www.scbt.com/p/9-10-dibromoanthracene-2-sulfonic-acid-sodium-salt-87796-18-7} \\
+R14 & Potassium Sorbate & Triplet quencher, $99\%$, $250\text{ g}$ (water-soluble) & Sigma-Aldrich & \texttt{359769} (\texttt{24634-61-5}) & \url{https://www.sigmaaldrich.com/US/en/product/aldrich/359769} \\
+R15 & Sorbic Acid (Alt.) & $\ge 99.0\%$, $100\text{ g}$ (organic-soluble alt.) & Sigma-Aldrich & \texttt{S1626} (\texttt{110-44-1}) & \url{https://www.sigmaaldrich.com/US/en/product/sigma/s1626} \\
+R16 & N-Acetyl-L-Trp & Soluble tumbling negative control, $5\text{ g}$ & Sigma-Aldrich & \texttt{A6376} (\texttt{1218-34-4}) & \url{https://www.sigmaaldrich.com/US/en/product/sigma/a6376} \\
+R17 & L-Trp / D-Trp & $\ge 98\%$ HPLC, $1\text{ g}$ each (CD/LC-MS controls) & Sigma-Aldrich & \texttt{T0254} / \texttt{T9753} & \url{https://www.sigmaaldrich.com/US/en/product/sial/t0254} \\
+R18 & Linoleic Acid & $\ge 98\%$, $500\text{ mg}$ (mobile PUFA control) & Sigma-Aldrich & \texttt{L1376} (\texttt{60-33-3}) & \url{https://www.sigmaaldrich.com/US/en/product/sigma/l1376} \\
+R19 & DMSO & Molecular biology grade, $50\text{ mL}$ & Sigma-Aldrich & \texttt{D8418} (\texttt{67-68-5}) & \url{https://www.sigmaaldrich.com/US/en/product/sigma/d8418} \\
+R20 & NFK Standard & N'-Formylkynurenine CRM for LC-MS/MS, $10\text{ mg}$ & Sigma / SCBT & \texttt{PHR8908} (\texttt{1022-31-7}) & \url{https://www.sigmaaldrich.com/CH/en/product/sial/phr8908} \\
+R21 & HS CPD ELISA Kit & High Sensitivity CPD ELISA (clone \texttt{TDM-2}), 2 kits (192 wells) & Cosmo Bio USA & \texttt{NM-MA-K003} / Ver.3 & \url{https://www.cosmobiousa.com/products/high-sensitivity-cpd-cyclobutane-pyrimidine-dimer-elisa-kit-ver-3} \\
+R22 & Anti-CPD \texttt{TDM-2} mAb & Standalone purified monoclonal Ab (custom ELISA) & Cosmo Bio USA & \texttt{CAC-NM-DND-001} & \url{https://www.cosmobiousa.com/products/anti-cpds-mab-clone-tdm-2} \\
+\end{longtable}
+
+\begin{longtable}{L{0.55cm} L{2.85cm} L{3.6cm} L{2.1cm} L{1.85cm} L{4.75cm}}
+\caption{\textbf{Planar/Spherical Substrates, Gas-Tight Consumables \& Magnetic/RF Hardware.}} \\
+\toprule
+\textbf{\#} & \textbf{Item} & \textbf{Spec / Role / Qty} & \textbf{Vendor} & \textbf{Cat \# / Model} & \textbf{Verified Purchase URL} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\textit{(Table 4 continued)}} \\
+\toprule
+\textbf{\#} & \textbf{Item} & \textbf{Spec / Role / Qty} & \textbf{Vendor} & \textbf{Cat \# / Model} & \textbf{Verified Purchase URL} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C1 & Gold-Coated Slides & 99.999\% Au ($1000\text{ \AA}$, Ti adhesion), $75\times 25\text{ mm}$, 5/pk; dice to $6\times 6\text{ mm}$ chips & Sigma-Aldrich & \texttt{643246} (\texttt{643246-5EA}) & \url{https://www.sigmaaldrich.com/AU/en/product/aldrich/643246} \\
+C2 & Maleimide Strips (Alt.) & Flat-bottom 8-well breakaway Cys-coupling plates (no slide cutting), 5 plates & Thermo Pierce & \texttt{15150} (Clear) & \url{https://www.thermofisher.com/order/catalog/product/15150} \\
+C3 & NHS-Agarose Beads & Dry beaded resin ($1\text{ g}$) for \texttt{CTRL-SPHERE} ($4\pi$ control) & Thermo Pierce & \texttt{26196} & \url{https://www.thermofisher.com/order/catalog/product/26196} \\
+C4 & 2 mL Amber Vials & Deactivated Type 1 borosilicate screw vials (or $300\,\mu\text{L}$ fixed insert), 200/pk & Agilent Tech. & \texttt{5183-4433} / \texttt{5188-6592} & \url{https://www.agilent.com/store/en_US/Prod-5188-6592/5188-6592} \\
+C5 & 9 mm Septum Caps & Certified PTFE/silicone (\textbf{NON-preslit!} gas-tight), 200/pk & Agilent Tech. & \texttt{5182-0720} / \texttt{5182-0717} & \url{https://www.agilent.com/store/en_US/Prod-5182-0720/5182-0720} \\
+C6 & $250\,\mu\text{L}$ Gastight Syringe & Hamilton \#1725 PTFE plunger tip (order 2: dedicated $^{16}\text{O}_2$ \& $^{17}\text{O}_2$) & Hamilton Co. & \texttt{81165} (RN) / \texttt{81120} (TLL) & \url{https://www.hamiltoncompany.com/syringes/81165} \\
+C7 & 96-Well White Plates & Solid white flat-bottom luminescence plates (DBAS Readout C), 20/bag & Corning & \texttt{3917} & \url{https://ecatalog.corning.com/life-sciences/b2c/US/en/Microplates/Assay-Microplates/96-Well-Microplates/Corning%C2%AE-96-well-Solid-Black-and-White-Polystyrene-Microplates/p/3917} \\
+C8 & PTFE Vial Spacers & $9.0\text{ mm OD} \times 18\text{ mm H}$ virgin PTFE cylinders (reduces vial volume to $500\,\mu\text{L}$), 100 pcs & Local plastics shop & Virgin PTFE rod & Cut locally; zero magnetic pull \\
+H1 & Helmholtz Coil Pair & $300\text{ mm}$ diameter, $<1\%$ inhomogeneity (or custom bifilar acrylic coils) & 3B Scientific & \texttt{1000906} (\texttt{U8481500}) & \url{https://www.3bscientific.com/us/helmholtz-coil-pair-300-mm-diameter-1000906-u8481500-3b-scientific,p_880_2008.html} \\
+H2 & 3-Axis Fluxgate & Nanotesla-resolution 3-axis magnetometer (Hall probes NOT sufficient!) & Stefan Mayer / Bartington & \texttt{FLC3-70} / \texttt{Mag-03} & \url{https://www.stefan-mayer.com/en/products/magnetometers-and-sensors/magnetic-field-sensor-flc3-70.html} \\
+H3 & Mu-Metal Shield & Perfection-annealed MuMETAL foil ($0.20\text{ mm}$, 2 layers) or shielding can ($\ge 380\text{ mm}$ ID) & Magnetic Shield Corp. & MuMETAL Foil / Cans & \url{https://www.magnetic-shield.com/mumetal-perfection-annealed-foil/} \\
+H4 & Low-Ripple DC Supply & Programmable 3-ch constant-current ($< 350\,\mu\text{V}_{\text{rms}}$ ripple) & RIGOL Tech. & \texttt{DP832} & \url{https://www.rigolna.com/products/dc-power-loads/dp800/} \\
+H5 & Waveform Gen. (1b) & Optional Tier 1b $1.401 / 2.800\text{ MHz}$ sine source ($B_1 = 30\,\mu\text{T}$) & SIGLENT Tech. & \texttt{SDG1032X} & \url{https://siglentna.com/product/sdg1032x/} \\
+\end{longtable}
+\normalsize
+
+\textit{Standard auxiliary reagents/equipment (stock lab supply):} 200-proof anhydrous ethanol, TCEP-HCl ($1\text{ mM}$), bovine liver catalase, L-methionine, L-cysteine, NaCl ($5\text{ M}$), Milli-Q water ($18.2\text{ M}\Omega\cdot\text{cm}$), ceramic/PTFE forceps, diamond scribe, 25G needles, amber $1.5\text{ mL}$ tubes, non-magnetic water-jacketed acrylic vial block ($37.0\pm 0.2^\circ\text{C}$, external water bath $> 2\text{ m}$ away), UV-Vis/NanoDrop, LC-MS/MS (with Nuclease P1, PDE I, ALP) \textit{or} ELISA reader ($492/450\text{ nm}$) + photon-counting luminometer.
+
+% ==================== SECTION 4 ====================
+\section{Magnetic Setup, Shielding, Calibration \& Double-Blinding}
+\begin{enumerate}
+  \item \textbf{Axis Convention:} Mark the horizontal acrylic vial block permanently: $+\hat{\mathbf{z}}$ points \textbf{vertically upward} normal to the flat gold chip face (along the upright peptide $\alpha$-helix axis). Level to $\pm 1^\circ$ with a non-magnetic bubble level.
+  \item \textbf{Vertical Helmholtz \& Bifilar Sham Winding:} Mount the $300\text{ mm}$ Helmholtz pair vertically ($d = R = 150.0\text{ mm}$) centered inside the 2-layer Mu-metal cylinder (or 3-axis active geomagnetic cancellation cage). \textbf{Best practice:} Wind coils \textit{bifilarly} (two identical 22 AWG enameled copper strands wound side-by-side). Series-aiding generates $+50\,\mu\text{T}$ or $-50\,\mu\text{T}$; series-opposing generates \texttt{CTRL-SHAM} ($|B| < 0.3\,\mu\text{T}$) at \textbf{100\% identical current $I$ and Joule heat $I^2R$}. Reference coil equation: $B_z = (4/5)^{3/2}\mu_0 N I / R \approx 0.8992\,(N I / R)\,\mu\text{T}$ (for $R = 0.15\text{ m}$, $N = 100$ turns, $I \approx 83.4\text{ mA}$ yields $50.0\,\mu\text{T}$ at $< 50\text{ mW}$ heat).
+  \item \textbf{Fluxgate Calibration (Every Block):} With water bath at $37.0^\circ\text{C}$ and coils OFF, verify residual $|B_x|,|B_y|,|B_z| \le 0.5\,\mu\text{T}$ (target $<0.2\,\mu\text{T}$) across all 8 central vial slots (within $50\text{ mm}$ diameter). Energize DC supply (\texttt{DP832}, constant-current) and verify: \textbf{+50}: $B_z = +50.0 \pm 0.5\,\mu\text{T}$; \textbf{-50}: $B_z = -50.0 \pm 0.5\,\mu\text{T}$ (both with $|B_x|,|B_y|<0.5\,\mu\text{T}$); \textbf{SHAM}: $|B_{\text{total}}| < 0.3\,\mu\text{T}$. Verify sample temperature stays $37.0 \pm 0.2^\circ\text{C}$ ($|\Delta T| < 0.1^\circ\text{C}$ across states) over $90\text{ min}$.
+  \item \textbf{Optional Tier 1b RF Coil:} Mount a small orthogonal Helmholtz pair ($R = 50\text{ mm}$, 5 turns, axis $\hat{\mathbf{x}} \perp \hat{\mathbf{z}}$) driven by \texttt{SDG1032X} ($50\,\Omega$ load) at $1.4010\text{ MHz}$. Calibrate to $B_{1,\text{peak}} = 30.0 \pm 1.5\,\mu\text{T}$ using a $1.0\text{ cm}^2$ 1-turn pick-up loop ($V_{\text{peak}} = 2\pi f A B_1 = 26.4\text{ mV}$). Rotate coil $90^\circ$ ($\mathbf{B}_1 \parallel \mathbf{B}_0$) for \texttt{1b-PAR-SHAM}; tune to $2.8000\text{ MHz}$ ($\mathbf{B}_1 \perp \mathbf{B}_0$) for \texttt{1b-OFFRES}.
+  \item \textbf{Double-Blinding:} An independent \textbf{Blinding Officer} masks the DPDT/sham switch box as \texttt{MODE\_P}, \texttt{MODE\_Q}, \texttt{MODE\_R} with tamper-evident tape, assigns blind IDs (\texttt{DCQ-001}--\texttt{DCQ-110}) across 8 balanced blocks, and seals \texttt{06\_blinding\_key\_SEALED.csv} until the PI confirms receipt of all raw blinded files.
+\end{enumerate}
+
+% ==================== SECTION 5 ====================
+\section{Stock Solutions \& Planar Chiral Substrate Preparation}
+
+\subsection{Buffer, DNA \& Oxidant Stocks}
+\begin{itemize}
+  \item \textbf{\texttt{PBS-DTPA} Buffer (pH $7.40\pm 0.05$):} Dissolve 1 PBS tablet (\texttt{P4417}) in $190\text{ mL}$ Milli-Q water + $200\,\mu\text{L}$ of $100\text{ mM}$ DTPA (\texttt{D6518}, neutralized to pH 7.4) $\to$ \textbf{$100\,\mu\text{M}$ DTPA final}. Adjust pH to $7.40$, top to $200\text{ mL}$, $0.22\,\mu\text{m}$ filter, store $4^\circ\text{C}$.
+  \item \textbf{Peptide Stocks ($1.0\text{ mM}$):} Dissolve \texttt{Peptide-L} / \texttt{Peptide-D} (\texttt{Ac-WAAAAKAAAWAAAKAAAAGGC-NH2}, MW $\approx 1969\text{ Da}$) in degassed $50\%$ ethanol/\texttt{PBS-DTPA} + $1.0\text{ mM}$ TCEP. Verify concentration at $280\text{ nm}$ ($\varepsilon_{280}=11{,}000\text{ M}^{-1}\text{cm}^{-1}$ for 2 Trp). Store amber aliquots at $-80^\circ\text{C}$.
+  \item \textbf{DNA Target ($40\,\mu\text{g/mL}$ final = $10\,\mu\text{g}$ per $250\,\mu\text{L}$):} \textit{Preferred:} Reconstitute IDT \texttt{oligo(dT)150} at $1.0\text{ mg/mL}$ in \texttt{PBS-DTPA} (verify $A_{260}$). \textit{Alternative:} Dissolve calf thymus DNA (\texttt{D1501}) at $2.0\text{ mg/mL}$ by gentle overnight rotation at $4^\circ\text{C}$ (no vortex/sonication; $A_{260}/A_{280} = 1.80\text{--}1.95$). Wrap in foil immediately.
+  \item \textbf{Primary Initiator (\texttt{HRP + H2O2}):} HRP (\texttt{P8375}) $100\,\mu\text{M}$ stock in cold \texttt{PBS-DTPA} calibrated at $403\text{ nm}$ ($\varepsilon_{403} = 102\text{ mM}^{-1}\text{cm}^{-1}$; working \textbf{$2.0\,\mu\text{M}$}). Fresh daily $25\text{ mM}$ $\text{H}_2\text{O}_2$ from \texttt{216763}, verified at $240\text{ nm}$ ($\varepsilon_{240} = 43.6\text{ M}^{-1}\text{cm}^{-1}$; $A_{240}=1.090$).
+  \item \textbf{Alternative Chemical Initiator (\texttt{SIN-1} or $\text{ONOO}^-$):} Fresh $25\text{ mM}$ \texttt{SIN-1} (\texttt{82220}) in ice-cold $10\text{ mM HCl}$ (working $500\,\mu\text{M}$ in \texttt{PBS-DTPA}, \textbf{NEVER HEPES!}). Or stabilized $\text{ONOO}^-$ (\texttt{516620}) quantified at $302\text{ nm}$ ($\varepsilon_{302}=1670\text{ M}^{-1}\text{cm}^{-1}$ in $0.1\text{ M NaOH}$), $5\times 100\,\mu\text{M}$ pulses in $50\text{ mM}$ phosphate buffer.
+  \item \textbf{Quench \& Control Stocks:} $25\times$ Quench Cocktail ($50\text{ mM}$ K-sorbate + $12{,}500\text{ U/mL}$ catalase + $250\text{ mM}$ L-methionine in \texttt{PBS-DTPA}); K-sorbate (\texttt{359769}, $150\text{ mM}$ stock $\to 1.5\text{ mM}$ working); DBAS (\texttt{sc-210717}, $10\text{ mM}$ water stock $\to 0.2\text{--}1.0\text{ mM}$); N-Ac-L-Trp (\texttt{A6376}, $500\,\mu\text{M}$); Linoleic acid (\texttt{L1376}, $500\,\mu\text{M}$, $1\%$ EtOH).
+\end{itemize}
+
+\subsection{Planar Immobilization (Route A: Gold-Chip SAM \textit{or} Route B: Maleimide Strips)}
+\begin{itemize}
+  \item \textbf{Route A (Primary Gold Standard --- \texttt{Sigma 643246}):} Scribe glass back with diamond scribe into $6.0\times 6.0\text{ mm}$ squares ($\ge 48$/slide; handle edges with PTFE forceps). Sonicate $5\text{ min}$ each in acetone, isopropanol, and 200-proof ethanol; rinse Milli-Q, dry under UHP $\text{N}_2$ (optional $10\text{ min}$ UV-ozone + $20\text{ min}$ ethanol dip). Cover chips gold-side-up with $200\,\mu\text{L}$ of $100\,\mu\text{M}$ \texttt{Peptide-L} (or \texttt{Peptide-D}) in degassed $50\%$ EtOH/\texttt{PBS-DTPA} + $0.5\text{ mM}$ TCEP; flush $\text{N}_2$, seal in foil, incubate \textbf{16--18 h at $22^\circ\text{C}$}. Rinse $3\times$ $50\%$ EtOH, $3\times$ \texttt{PBS-DTPA}. Verify on 2 test chips via water contact angle (bare Au $<30^\circ \to$ peptide SAM $45\text{--}65^\circ$) and zero Trp leaching in final rinse.
+  \item \textbf{Route B (Zero-Cutting Alternative --- \texttt{Thermo Pierce 15150}):} Wash Maleimide strip wells $3\times$ \texttt{PBS-DTPA} (pH 7.2), incubate $100\,\mu\text{L}$ of $50\,\mu\text{M}$ peptide (+ $0.5\text{ mM}$ TCEP) for $2\text{ h}$ at $22^\circ\text{C}$ dark, wash $3\times$, quench $1\text{ h}$ with $10\text{ mM}$ L-cysteine, wash $5\times$. Seat detached horizontal wells into vials (or clamp PTFE/silicone septum mat over strips).
+  \item \textbf{Spherical Control (\texttt{CTRL-SPHERE} --- \texttt{Thermo 26196}):} Couple $100\text{ mg}$ dry NHS-agarose with $200\,\mu\text{M}$ \texttt{Peptide-L} in $1\text{ mL}$ \texttt{PBS-DTPA} ($2\text{ h}$, rotating), quench $30\text{ min}$ in $1\text{ M}$ Tris-HCl pH 7.4, wash $5\times$; use $25\,\mu\text{L}$ settled slurry per vial.
+\end{itemize}
+
+% ==================== SECTION 6 ====================
+\section{Headspace Assembly \& Zero-Waste $^{17}\text{O}_2$ Equilibration}
+\textit{All steps from here forward occur strictly under dim red LED safelight ($> 620\text{ nm}$, $< 1\text{ lux}$).}
+\begin{enumerate}
+  \item \textbf{Vial Assembly ($500\,\mu\text{L}$ Free Volume):} Insert one clean virgin PTFE spacer ($9.0\text{ mm OD} \times 18\text{ mm H}$) into each $2\text{ mL}$ amber glass screw vial (\texttt{Agilent 5183-4433}), reducing empty internal volume to $500\pm 15\,\mu\text{L}$. Place one $6\times 6\text{ mm}$ Au-peptide chip \textbf{flat, gold-side UP} on the spacer using PTFE forceps. Add $240\,\mu\text{L}$ chilled master mix (\texttt{PBS-DTPA} + $40\,\mu\text{g/mL}$ DNA + $2.0\,\mu\text{M}$ HRP; + $1.5\text{ mM}$ K-sorbate in \texttt{CTRL-QUENCH}). Seal tightly with a fresh non-preslit PTFE/silicone cap (\texttt{5182-0720}).
+  \item \textbf{Anoxic $\text{N}_2$ Strip (All Vials):} Pierce septum with UHP $\text{N}_2$ inlet needle (headspace only, $3\text{ mm}$ above meniscus, $10\text{ mL/min}$) + 25G vent needle for \textbf{90 s}. Remove vent needle FIRST, then inlet needle $1\text{ s}$ later. (\texttt{CTRL-ANOXIC} stops here.)
+  \item \textbf{$^{16}\text{O}_2$ / $^{17}\text{O}_2$ Dosing ($16\text{ mL}$ Total $^{17}\text{O}_2$ Consumed):} Fit $^{17}\text{O}_2$ bottle (\texttt{OLM-213-70-PK}) with oil-free micro-regulator + zero-dead-volume septum port ($3\text{--}5\text{ psi}$). Using dedicated $250\,\mu\text{L}$ Hamilton \#1725 gastight syringes (\texttt{81165}, separate syringes for $^{16}\text{O}_2$ and $^{17}\text{O}_2$), flush syringe $2\times$, then inject $2\times 250\,\mu\text{L}$ target gas into each vial headspace with a 25G vent needle in place ($10\text{ s}$ per stroke). Remove vent needle FIRST, inject final $50\,\mu\text{L}$ slight overpressure, and withdraw cleanly.
+  \item \textbf{Equilibration:} Rock vials gently horizontally ($60\text{ rpm}$, no tipping) for \textbf{10 min at $37.0^\circ\text{C}$} in darkness ($[\text{O}_2]_{\text{aq}} \approx 1.0\text{ mM}$). Log exact CIL CoA $^{17}\text{O}$ atom-\% ($70\%$ atom-\% $= 91\%$ labeled $\text{O}_2$ molecules; $90\%$ $= 99\%$).
+\end{enumerate}
+
+% ==================== SECTION 7 ====================
+\section{Bench Execution Schedule (Stage 1A Pre-Gate $\to$ Stage 1B Full Run)}
+
+\subsection{Stage 1A Pre-Gate (Air/$^{16}\text{O}_2$ Only --- 22 Vials, Zero $^{17}\text{O}_2$)}
+Run $4\times$ Arm A ($+50\,\mu\text{T}$), $4\times$ Arm B ($-50\,\mu\text{T}$), $4\times$ \texttt{CTRL-SHAM}, $4\times$ \texttt{CTRL-QUENCH}, $3\times$ \texttt{CTRL-BLANK}, and $3\times$ DBAS kinetic vials. \textbf{DO NOT OPEN $^{17}\text{O}_2$ UNTIL ALL PASS:} (1) Arm A $\ge 10\times$ blank; (2) within-arm CV $\le 2.0\%$; (3) sorbate quenching $\ge 70\%$; (4) $T = 37.0\pm 0.2^\circ\text{C}$ ($\Delta T < 0.1^\circ\text{C}$).
+
+\subsection{Stage 1B Production Run (8 Randomized Blocks $\times$ 8 Vials = 64 Core Runs + Controls)}
+\begin{enumerate}
+  \item \textbf{$t = -15\text{ min}$:} Blinding Officer sets masked switch (\texttt{MODE\_P/Q/R}); confirm DC current stability and block temperature $37.0\pm 0.2^\circ\text{C}$.
+  \item \textbf{$t = -10\text{ min}$:} Load 8 gas-equilibrated amber vials upright in slots 1--8; verify every chip lies flat face-up; close light-tight lid.
+  \item \textbf{$t = 0, 15, 30, 45\text{ min}$ (Primary \texttt{HRP/H2O2} Route):} Under red safelight through syringe port (coil continuously energized!), inject \textbf{$2.5\,\mu\text{L}$ of fresh $25\text{ mM}$ $\text{H}_2\text{O}_2$} ($250\,\mu\text{M}$/pulse, $1.0\text{ mM}$ total) into active vials ($2.5\,\mu\text{L}$ \texttt{PBS-DTPA} into blanks), swirl gently $3\text{ s}$, close lid. \textit{(Alternative SIN-1 route: single $5.0\,\mu\text{L}$ injection of $25\text{ mM}$ SIN-1 at $t=0$, incubate $120\text{ min}$ uninterrupted.)}
+  \item \textbf{$t = 90\text{ min}$ ($120\text{ min}$ SIN-1) --- Quench:} Inject \textbf{$10\,\mu\text{L}$ of $25\times$ Quench Cocktail} through septum, swirl $5\text{ s}$, wait $2\text{ min}$ in dark, power down coil, transfer vials to chilled foil rack.
+  \item \textbf{$t = 95\text{ min}$ --- DNA Recovery \& Ethanol Cleanup (Strict Darkness):} Aspirate $220\,\mu\text{L}$ supernatant into amber tube; wash chip $5\text{ min}$ with $100\,\mu\text{L}$ of $0.5\text{ M NaCl}$ in \texttt{PBS-DTPA} to desorb electrostatically bound DNA; pool ($320\,\mu\text{L}$). Reserve $50\,\mu\text{L}$ if assaying soluble NFK. Precipitate DNA ($0.1\text{ vol}$ $3\text{ M}$ NaOAc pH 5.2 + $2.5\text{ vol}$ cold $100\%$ EtOH + $1\,\mu\text{L}$ glycogen, $-20^\circ\text{C}$ $30\text{ min}$, $16{,}000\times g$ $15\text{ min}$ $4^\circ\text{C}$), wash $2\times$ cold $70\%$ EtOH, resuspend in $50\,\mu\text{L}$ Milli-Q water, verify $A_{260}$ recovery ($70\text{--}90\%$). Store amber tubes at $-80^\circ\text{C}$.
+\end{enumerate}
+
+% ==================== SECTION 8 ====================
+\section{Standardized Analytical Readout Protocols (Choose A or B+C)}
+\textit{Randomize sample order across all 4 arms within the same LC-MS batch or same ELISA plate; measure every vial in technical duplicate.}
+\begin{itemize}
+  \item \textbf{Readout A --- LC-MS/MS of cis-syn \texttt{T<>T} dCPD \& NFK (Primary Manuscript Readout):} Digest $5.0\,\mu\text{g}$ purified DNA in $50\,\mu\text{L}$ ($30\text{ mM}$ NaOAc pH 5.5, $1\text{ mM ZnSO}_4$, $2\text{ U}$ Nuclease P1, $2\text{ h}$ $37^\circ\text{C}$ dark), then add $10\,\mu\text{L}$ ($0.5\text{ M}$ Tris pH 8.5, $10\text{ mM MgCl}_2$, $0.01\text{ U}$ PDE I, $2\text{ U}$ ALP, $2\text{ h}$ $37^\circ\text{C}$ dark). Spin through $3\text{ kDa}$ MWCO filter into amber vials (\texttt{5188-6592}). Tune MRM locally for intact \texttt{dT<>pT} dinucleotide ($\text{C}_{20}\text{H}_{27}\text{N}_4\text{O}_{12}\text{P}$, exact mass $546.136\text{ Da}$) using a 6-point UVC-irradiated \texttt{oligo(dT)150} curve ($0\text{--}50\text{ J/m}^2$, $R^2 \ge 0.995$), normalized inline to undamaged \texttt{dT} ($A_{260}$) as \texttt{dCPD\_per\_1e6\_dT}. Quantify NFK ($\text{C}_{11}\text{H}_{12}\text{N}_2\text{O}_4$, exact mass $236.080\text{ Da}$) against authentic CRM standard (\texttt{PHR8908}, $1\text{ nM}\text{--}10\,\mu\text{M}$).
+  \item \textbf{Readout B --- High-Sensitivity Anti-CPD (\texttt{TDM-2}) ELISA (\texttt{Cosmo Bio NM-MA-K003} / Ver.3):} Normalize every DNA sample to exact $0.4\text{--}2.0\,\mu\text{g/mL}$ in PBS ($<1\%$ mass error). \textbf{Heat-denature at $100^\circ\text{C}$ for $10\text{ min}$}, snap-cool on crushed ice \textbf{$15\text{ min}$} (\texttt{TDM-2} requires ssDNA!). Run a 6-point UVC calibration curve ($0, 0.5, 1, 2.5, 5, 10\text{ J/m}^2$ prepared in a separate room) on \textbf{every plate}. Coat $50\,\mu\text{L/well}$ in protamine-sulfate plate overnight at $37^\circ\text{C}$ dark; wash $5\times$ PBS-T; block $2\%$ FBS/PBS; probe with \texttt{TDM-2} ($1:100$), Biotin-anti-mouse IgG ($1:1000$), HRP-Streptavidin ($1:10{,}000$), OPD/$\text{H}_2\text{O}_2$ (read $A_{492}$) or TMB ($A_{450}$). Report \texttt{CPD\_UVC\_equiv\_Jm2} ($R^2 \ge 0.99$).
+  \item \textbf{Readout C --- DBAS Triplet Chemiluminescence Kinetics (\texttt{sc-210717}):} Include $0.2\text{--}1.0\text{ mM}$ DBAS in parallel vials (or white \texttt{Corning 3917} plates for Stage 1A). Integrate photon counts ($1\text{ s}$ bins, $0\text{--}90\text{ min}$, $\sim 430\text{ nm}$) minus dark blank (\texttt{DBAS\_AUC\_counts}); confirm $\ge 70\%$ quenching by $1.5\text{ mM}$ K-sorbate.
+\end{itemize}
+
+% ==================== SECTION 9 ====================
+\section{Quality Control Gates, Data Delivery Schema \& C1/C2 Scorecard}
+
+\subsection{Required Data Delivery Package (\texttt{Tier1\_Delivery\_<LabID>\_<YYYYMMDD>.zip})}
+Transmit files \texttt{01}--\texttt{05} FIRST. Send \texttt{06\_blinding\_key\_SEALED.csv} separately \textbf{only after PI confirms receipt}.
+{\raggedright\small
+\begin{enumerate}[nosep]
+  \item \texttt{01\_run\_metadata\_log.csv}: \footnotesize\texttt{sample\_id}, \texttt{stage}, \texttt{block\_id}, \texttt{slot\_num}, \texttt{run\_date\_iso}, \texttt{operator\_initials}, \texttt{substrate\_route}, \texttt{peptide\_code}, \texttt{dna\_type}, \texttt{dna\_ug\_recovered}, \texttt{initiator\_type}, \texttt{gas\_code}, \texttt{mode\_code}, \texttt{rf\_code}, \texttt{temp\_start\_C}, \texttt{temp\_end\_C}, \texttt{incubation\_min}, \texttt{chip\_flat\_verified}, \texttt{qc\_flag}, \texttt{notes}
+  \item \texttt{02\_primary\_readout\_results.csv}: \footnotesize\texttt{sample\_id}, \texttt{assay\_batch\_id}, \texttt{readout\_primary}, \texttt{lcms\_dCPD\_rep1}, \texttt{lcms\_dCPD\_rep2}, \texttt{lcms\_dCPD\_mean}, \texttt{lcms\_dCPD\_unit}, \texttt{lcms\_NFK\_mean\_uM}, \texttt{elisa\_A492\_rep1}, \texttt{elisa\_A492\_rep2}, \texttt{elisa\_CPD\_UVC\_equiv\_Jm2}, \texttt{elisa\_std\_R2}, \texttt{dbas\_AUC\_counts}, \texttt{tech\_cv\_pct}, \texttt{analyst\_qc\_flag}
+  \item \texttt{03\_magnetic\_temperature\_telemetry.csv}: \footnotesize\texttt{block\_id}, \texttt{mode\_code}, \texttt{timestamp\_iso}, \texttt{slot\_num}, \texttt{Bx\_uT}, \texttt{By\_uT}, \texttt{Bz\_uT}, \texttt{B\_total\_uT}, \texttt{coil\_current\_mA}, \texttt{rf\_freq\_MHz}, \texttt{rf\_B1\_peak\_uT}, \texttt{temp\_C}, \texttt{magnetometer\_model}
+  \item \texttt{04\_raw\_instrument\_exports/}: Unedited LC-MS peak tables, raw plate-reader CSVs, and DBAS photon traces.
+  \item \texttt{05\_coa\_and\_bench\_photos/}: CIL $^{17}\text{O}_2$ CoA (exact atom-\%), GenScript peptide HPLC/MS CoAs, bench setup photos showing marked axes, and \texttt{lab\_deviations\_notes.txt}.
+  \item \texttt{06\_blinding\_key\_SEALED.csv} \textit{(sent separately)}: \footnotesize\texttt{sample\_id}, \texttt{true\_arm}, \texttt{true\_peptide}, \texttt{true\_gas}, \texttt{gas\_17O\_atom\_pct}, \texttt{true\_B0\_uT}, \texttt{true\_coil\_mode}, \texttt{true\_rf\_condition}
+\end{enumerate}
+}
+
+\subsection{Pre-Registered 4-Arm DiD Estimator \& C1/C2 Verdict Rules}
+Define within-isotope polarity contrasts $C_{16\text{O}} = 100(\bar{Y}_A - \bar{Y}_B)/[\frac{1}{2}(\bar{Y}_A + \bar{Y}_B)]$ and $C_{17\text{O}} = 100(\bar{Y}_C - \bar{Y}_D)/[\frac{1}{2}(\bar{Y}_C + \bar{Y}_D)]$, with 4-arm interaction $\Delta_{\text{DiD}} = C_{16\text{O}} - C_{17\text{O}}$ and collapse fraction $100(1 - C_{17\text{O}}/C_{16\text{O}})$. Evaluate two-sided log-scale Welch/OLS interaction at $\alpha = 0.01$ ($df = 60$ for $n=16$/arm; $\text{MDE} = 2.806\%$, achieved power $99.95\%$).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\caption{\textbf{Pre-Registered Pass / Falsification Scorecard} (verbatim from Manuscript Table D3).}
+\begin{tabularx}{\textwidth}{C{0.9cm} L{2.6cm} Y Y L{2.7cm}}
+\toprule
+\textbf{ID} & \textbf{Domain} & \textbf{PASS Condition} & \textbf{FALSIFICATION Condition} & \textbf{\textit{In Silico} Prediction} \\
+\midrule
+\textbf{C1} & Quantum Spin-Sorting \& Isotope Kill-Switch & Cell-free Trp-peptide + DNA $^{16}\text{O}_2$ contrast $\ge +2.0\%$ ($p < 0.01$) AND $\ge 85\%$ collapse under $^{17}\text{O}_2$ or D-Trp swap. & Contrast $< +1.0\%$ in $^{16}\text{O}_2$ OR persistent $> 0.5\%$ contrast in $^{17}\text{O}_2$ / achiral control. & $+4.84\%$ ($^{16}\text{O}$) $\to$ $+0.06\%$ ($^{17}\text{O}$, 5 mT) / $0.00\%$ ($\chi=0^\circ$) \\
+\textbf{C2} & Larmor RF Quantum Coherence Gate (Tier 1b) & Orthogonal $1.401\text{ MHz}$ ($B_1 = 30\,\mu\text{T}$) suppresses contrast $\ge 60\%$ ($p < 0.01$) while parallel sham \& $2.80\text{ MHz}$ retain $\ge 85\%$. & Equal suppression under parallel sham (thermal) OR zero suppression at $30\,\mu\text{T}$ orthogonal. & $82.9\%$ suppression vs.\ $0.0\%$ (parallel) \& $-4.7\%$ ($2.80\text{ MHz}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{QC Acceptance Summary:} \texttt{QC-1} Blank $<5\%$ of Arm A ($\text{S/N}\ge 10$); \texttt{QC-2} Duplicate CV $\le 1.6\%$; \texttt{QC-3} $T = 37.0\pm 0.2^\circ\text{C}$ ($|\Delta T|<0.1^\circ\text{C}$); \texttt{QC-4} $|B_z \mp 50.0|\le 0.5\,\mu\text{T}$, $|B_{x,y}|<0.5\,\mu\text{T}$; \texttt{QC-5} Sham $|B|<0.3\,\mu\text{T}$; \texttt{QC-6} Sorbate quench $\ge 70\%$; \texttt{QC-7} Calibration $R^2 \ge 0.99$; \texttt{QC-8} Blinding intact.
+
+% ==================== APPENDIX ====================
+\newpage
+\section*{Appendix A: Printable Bench Run Sheet (One Sheet Per Block)}
+\addcontentsline{toc}{section}{Appendix A: Printable Bench Run Sheet}
+\renewcommand{\arraystretch}{1.26}
+\footnotesize
+\begin{tabularx}{\textwidth}{|L{5.1cm}|Y|}
+\hline
+\textbf{Lab ID / Institution / Date} & \hrulefill\ /\ \texttt{YYYY-MM-DD} \\
+\hline
+\textbf{Bench Technician / Blinding Officer} & \hrulefill\ /\ \hrulefill \\
+\hline
+\textbf{Block ID (\texttt{B01--B08}) \& Masked Mode} & Block: \underline{\hspace{1.8cm}} \quad Mode: \texttt{[ ] MODE\_P \ \ [ ] MODE\_Q \ \ [ ] MODE\_R} \\
+\hline
+\textbf{Substrate Route \& Lot \#} & \texttt{[ ] Au-Chip SAM (643246) \ [ ] Maleimide (15150)} \ Lot: \underline{\hspace{1.8cm}} \\
+\hline
+\textbf{$^{17}\text{O}_2$ Lot \# \& Certified Atom-\%} & Lot: \underline{\hspace{3.2cm}} \quad CoA $^{17}\text{O}$: \underline{\hspace{1.6cm}} \% \\
+\hline
+\textbf{Pre-Run Fluxgate (Slot 1 / Slot 8)} & $B_x$: \underline{\hspace{1.1cm}} \ $B_y$: \underline{\hspace{1.1cm}} \ $B_z$: \underline{\hspace{1.3cm}} $\mu\text{T}$ \quad $I$: \underline{\hspace{1.3cm}} mA \\
+\hline
+\textbf{Temperature ($t=0$ / $45$ / $90\text{ min}$)} & \underline{\hspace{1.3cm}} $^\circ\text{C}$ \ /\ \underline{\hspace{1.3cm}} $^\circ\text{C}$ \ /\ \underline{\hspace{1.3cm}} $^\circ\text{C}$ \quad (\textit{must stay $37.0\pm 0.2^\circ\text{C}$}) \\
+\hline
+\textbf{Initiator Daily UV Calibration} & $\text{H}_2\text{O}_2$ $A_{240}$: \underline{\hspace{1.3cm}} (\underline{\hspace{1.1cm}} mM) \quad HRP $A_{403}$: \underline{\hspace{1.3cm}} \\
+\hline
+\textbf{Mandatory Visual Checks} & All 8 chips flat face-up? \texttt{[ ] YES [ ] NO} \ \ Red safelight only? \texttt{[ ] YES [ ] NO} \\
+\hline
+\end{tabularx}
+
+\vspace{4pt}
+\section*{Appendix B: Turnkey Python QC \& 4-Arm DiD Analysis Script}
+\addcontentsline{toc}{section}{Appendix B: Turnkey Python QC \& 4-Arm DiD Analysis Script}
+{\footnotesize Save as \texttt{analyze\_tier1\_results.py} and run after unblinding (\texttt{python3 analyze\_tier1\_results.py --meta 01\_run\_metadata\_log.csv --readout 02\_primary\_readout\_results.csv --key 06\_blinding\_key\_SEALED.csv --col lcms\_dCPD\_mean}):}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\fontsize{6.6}{7.8}\selectfont]
+#!/usr/bin/env python3
+"""Turnkey QC & Pre-Registered 4-Arm DiD Script for SOP-DCQ-T1-v1.0."""
+import argparse, numpy as np, pandas as pd
+from scipy import stats
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--meta", required=True)
+    ap.add_argument("--readout", required=True)
+    ap.add_argument("--key", required=True)
+    ap.add_argument("--col", default="lcms_dCPD_mean")
+    args = ap.parse_args()
+
+    df = (pd.read_csv(args.meta)
+            .merge(pd.read_csv(args.readout), on="sample_id")
+            .merge(pd.read_csv(args.key), on="sample_id"))
+    df = df[(df["qc_flag"] == "PASS") & (df["analyst_qc_flag"] == "PASS")].copy()
+    df[args.col] = pd.to_numeric(df[args.col], errors="coerce")
+    df = df.dropna(subset=[args.col])
+
+    summary = df.groupby("true_arm")[args.col].agg(["count", "mean", "std"])
+    summary["cv_pct"] = 100.0 * summary["std"] / summary["mean"]
+    print("=== ARM & CONTROL SUMMARY ===\n", summary.to_string())
+
+    arms = {k: df.loc[df["true_arm"] == k, args.col].to_numpy()
+            for k in ["Arm_A", "Arm_B", "Arm_C", "Arm_D"]}
+    mA, mB, mC, mD = [np.mean(arms[k]) for k in ["Arm_A", "Arm_B", "Arm_C", "Arm_D"]]
+    c16 = 100.0 * (mA - mB) / (0.5 * (mA + mB))
+    c17 = 100.0 * (mC - mD) / (0.5 * (mC + mD))
+    did_pct = c16 - c17
+    collapse_pct = 100.0 * (1.0 - c17 / c16) if abs(c16) > 1e-9 else np.nan
+
+    lA, lB, lC, lD = [np.log(arms[k]) for k in ["Arm_A", "Arm_B", "Arm_C", "Arm_D"]]
+    diff_log = (np.mean(lA) - np.mean(lB)) - (np.mean(lC) - np.mean(lD))
+    vars_n = [np.var(x, ddof=1) / len(x) for x in (lA, lB, lC, lD)]
+    se_log = np.sqrt(sum(vars_n))
+    df_w = (sum(vars_n)**2) / sum((v**2)/(len(x)-1) for v, x in zip(vars_n, (lA, lB, lC, lD)))
+    t_stat = diff_log / se_log
+    p_val = 2.0 * stats.t.sf(abs(t_stat), df_w)
+    tc99 = stats.t.ppf(0.995, df_w)
+    ci_lo, ci_hi = 100.0*(np.exp(diff_log - tc99*se_log)-1), 100.0*(np.exp(diff_log + tc99*se_log)-1)
+
+    se16 = np.sqrt(vars_n[0] + vars_n[1])
+    df16 = ((vars_n[0]+vars_n[1])**2) / ((vars_n[0]**2)/(len(lA)-1) + (vars_n[1]**2)/(len(lB)-1))
+    p16 = 2.0 * stats.t.sf(abs((np.mean(lA) - np.mean(lB)) / se16), df16)
+
+    print(f"\n16O2 Contrast (A vs B): {c16:+.3f}% (p={p16:.4e})")
+    print(f"17O2 Contrast (C vs D): {c17:+.3f}% | Collapse: {collapse_pct:.2f}%")
+    print(f"4-Arm DiD: {did_pct:+.3f}% (99% CI [{ci_lo:+.3f}%, {ci_hi:+.3f}%]), t={t_stat:.3f}, df={df_w:.1f}, p={p_val:.4e}")
+    if (c16 >= 2.0) and (p16 < 0.01) and (p_val < 0.01) and (collapse_pct >= 85.0):
+        print("VERDICT: PASS (Criterion C1 CORROBORATED)")
+    elif (c16 < 1.0) or (abs(c17) > 0.5):
+        print("VERDICT: FALSIFIED (Criterion C1 FALSIFIED)")
+    else:
+        print("VERDICT: INCONCLUSIVE / INTERMEDIATE")
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\end{document}

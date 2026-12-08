@@ -1,0 +1,362 @@
+{
+  "runtime_s": 279.84,
+  "quarantine_verification": {
+    "controlled_access_used": false,
+    "avian_or_retail_samples_used": false,
+    "ad_neurons_excluded": 0,
+    "normal_dark_human_samples": 1985,
+    "normal_dark_human_tissues": 11
+  },
+  "c1_grch38_spatial_partition": {
+    "hg38_lad_bp": 1051155558,
+    "hg38_lad_pct_autosomes": 36.56,
+    "har2649_pct_in_LAD": 53.09,
+    "hars312_pct_in_LAD": 50.0,
+    "haqers_pct_in_LAD": 33.33,
+    "LINE1_all_pct_bp_in_LAD": 47.34,
+    "LINE1_all_LAD_OR": 1.5596,
+    "LINE1_young_LAD_OR": 1.9506,
+    "Alu_pct_bp_in_LAD": 25.18,
+    "Alu_LAD_OR": 0.5839,
+    "SVA_LAD_OR": 0.6267,
+    "HERV_LTR_LAD_OR": 1.4571,
+    "DNase_euchromatin_LAD_OR": 0.6187
+  },
+  "c2_tandem_dbs": {
+    "ANY_DBS_LAD": 108,
+    "ANY_DBS_iLAD": 299,
+    "CC_TT_DBS_LAD": 5,
+    "CC_TT_DBS_iLAD": 13
+  },
+  "c3_cagan_mammalian_benchmark": {
+    "n_species": 15,
+    "n_crypts_age_resolved": 204,
+    "lifespan_80_fold_range": 30.44,
+    "eol_sbs_fold_range": 2.88,
+    "eol_sbs_min": 1869.5,
+    "eol_sbs_max": 5384.5,
+    "eol_sbs_median": 3300.2,
+    "zero_intercept_k_sbs": 2457.8,
+    "zero_intercept_k_indel": 422.7,
+    "zero_intercept_k_sbsc_ox": 548.3,
+    "allometric_slope_sbs": -0.868,
+    "allometric_r2_sbs": 0.8491,
+    "allometric_p_sbs": 1.069945211698794e-06,
+    "allometric_slope_indel": -1.242,
+    "allometric_r2_indel": 0.82,
+    "allometric_p_indel": 3.4059305297360263e-06,
+    "allometric_slope_sbsc_ox": -1.3838,
+    "allometric_r2_sbsc_ox": 0.7698,
+    "allometric_p_sbsc_ox": 1.7319159685818975e-05,
+    "inv_lifespan_r_sbs": 0.9174,
+    "inv_lifespan_r_indel": 0.9136,
+    "inv_lifespan_r_sbsc": 0.7183,
+    "sim_B_vs_Cagan_5sp_log_r_snv": 0.9879,
+    "sim_B_vs_Cagan_5sp_log_p_snv": 0.0015892420294099214,
+    "sim_B_vs_Cagan_5sp_spearman_rho_snv": 1.0,
+    "sim_B_vs_Cagan_5sp_log_r_indel": 0.9634,
+    "sim_B_vs_Cagan_5sp_log_p_indel": 0.00834543105683255
+  },
+  "modality_hygiene": {
+    "wgs_samples": 255,
+    "wgs_donors": 34,
+    "wgs_tissues": [
+      "B_Lymphocyte",
+      "Cortical_Neuron_Normal"
+    ],
+    "wgs_lad_pct_autosomes": 38.13,
+    "wes_samples": 1730,
+    "wes_tissues": [
+      "Bronchus",
+      "Cardia",
+      "Colon",
+      "Duodenum",
+      "Esophagus",
+      "Liver",
+      "Pancreas",
+      "Rectum",
+      "Stomach"
+    ],
+    "wes_exon_capture_verified_pct": 98.77,
+    "wes_lad_pct_refseq_exons": 23.0
+  },
+  "c2_wgs_dark_pooled_lad_vs_ilad": {
+    "ALL_SNV": {
+      "n_LAD": 31275,
+      "n_iLAD": 40401,
+      "R_LAD_over_iLAD": 1.2559,
+      "CI95": [
+        1.212,
+        1.3023
+      ],
+      "R_LAD_over_iLAD_DNase": 1.1187,
+      "BH_FDR_q": 6.715968217078569e-197
+    },
+    "nonCpG_PyPy_CT": {
+      "n_LAD": 8563,
+      "n_iLAD": 11670,
+      "R_LAD_over_iLAD": 1.2796,
+      "CI95": [
+        1.2352,
+        1.3264
+      ],
+      "R_LAD_over_iLAD_DNase": 1.2155,
+      "BH_FDR_q": 4.219313751211336e-65
+    },
+    "nonCpG_nonPyPy_CT": {
+      "n_LAD": 2198,
+      "n_iLAD": 2866,
+      "R_LAD_over_iLAD": 1.2492,
+      "CI95": [
+        1.1639,
+        1.3308
+      ],
+      "R_LAD_over_iLAD_DNase": 1.1956,
+      "BH_FDR_q": 3.185049822478741e-14
+    },
+    "CpG_CT": {
+      "n_LAD": 2156,
+      "n_iLAD": 3225,
+      "R_LAD_over_iLAD": 1.6559,
+      "CI95": [
+        1.5569,
+        1.7694
+      ],
+      "R_LAD_over_iLAD_DNase": 1.8702,
+      "BH_FDR_q": 3.380784645386458e-69
+    },
+    "C_to_A_ox": {
+      "n_LAD": 3510,
+      "n_iLAD": 4087,
+      "R_LAD_over_iLAD": 1.5048,
+      "CI95": [
+        1.3664,
+        1.6634
+      ],
+      "R_LAD_over_iLAD_DNase": 1.4268,
+      "BH_FDR_q": 3.5116850049549246e-68
+    },
+    "T_to_C": {
+      "n_LAD": 7136,
+      "n_iLAD": 9048,
+      "R_LAD_over_iLAD": 1.214,
+      "CI95": [
+        1.1686,
+        1.2654
+      ],
+      "R_LAD_over_iLAD_DNase": 1.0617,
+      "BH_FDR_q": 2.5348538265128327e-33
+    },
+    "T_to_A": {
+      "n_LAD": 3207,
+      "n_iLAD": 3778,
+      "R_LAD_over_iLAD": 1.3066,
+      "CI95": [
+        1.2301,
+        1.386
+      ],
+      "R_LAD_over_iLAD_DNase": 1.1719,
+      "BH_FDR_q": 1.0611106266559383e-27
+    },
+    "C_to_G": {
+      "n_LAD": 2046,
+      "n_iLAD": 2880,
+      "R_LAD_over_iLAD": 1.2447,
+      "CI95": [
+        1.165,
+        1.3351
+      ],
+      "R_LAD_over_iLAD_DNase": 1.0955,
+      "BH_FDR_q": 2.440714845158577e-13
+    },
+    "INDEL": {
+      "n_LAD": 499,
+      "n_iLAD": 810,
+      "R_LAD_over_iLAD": 0.9994,
+      "CI95": [
+        0.7771,
+        1.1976
+      ],
+      "R_LAD_over_iLAD_DNase": 0.8296,
+      "BH_FDR_q": 1.0
+    }
+  },
+  "c2_wes_visceral_exon_normalized_lad_vs_ilad": {
+    "ALL_SNV": {
+      "n_LAD": 14421,
+      "n_iLAD": 46426,
+      "R_LAD_over_iLAD": 1.0398,
+      "CI95": [
+        0.9733,
+        1.1064
+      ],
+      "BH_FDR_q": 0.0001334306413036317
+    },
+    "nonCpG_PyPy_CT": {
+      "n_LAD": 2258,
+      "n_iLAD": 8444,
+      "R_LAD_over_iLAD": 0.9767,
+      "CI95": [
+        0.9067,
+        1.0576
+      ],
+      "BH_FDR_q": 0.445106698348032
+    },
+    "nonCpG_nonPyPy_CT": {
+      "n_LAD": 417,
+      "n_iLAD": 1461,
+      "R_LAD_over_iLAD": 0.9491,
+      "CI95": [
+        0.8171,
+        1.1
+      ],
+      "BH_FDR_q": 0.468312778329595
+    },
+    "CpG_CT": {
+      "n_LAD": 4540,
+      "n_iLAD": 12108,
+      "R_LAD_over_iLAD": 1.9442,
+      "CI95": [
+        1.7993,
+        2.0846
+      ],
+      "BH_FDR_q": 4.4652576739374936e-284
+    },
+    "C_to_A_ox": {
+      "n_LAD": 1946,
+      "n_iLAD": 6842,
+      "R_LAD_over_iLAD": 1.0523,
+      "CI95": [
+        0.9697,
+        1.1388
+      ],
+      "BH_FDR_q": 0.08402150999101443
+    },
+    "T_to_C": {
+      "n_LAD": 1764,
+      "n_iLAD": 6439,
+      "R_LAD_over_iLAD": 0.8445,
+      "CI95": [
+        0.8005,
+        0.892
+      ],
+      "BH_FDR_q": 6.658393309394317e-10
+    },
+    "T_to_A": {
+      "n_LAD": 2120,
+      "n_iLAD": 5685,
+      "R_LAD_over_iLAD": 1.1495,
+      "CI95": [
+        0.8665,
+        1.3138
+      ],
+      "BH_FDR_q": 2.083753284358728e-07
+    },
+    "C_to_G": {
+      "n_LAD": 852,
+      "n_iLAD": 3455,
+      "R_LAD_over_iLAD": 0.9123,
+      "CI95": [
+        0.8284,
+        1.0102
+      ],
+      "BH_FDR_q": 0.03235820666342293
+    },
+    "INDEL": {
+      "n_LAD": 65,
+      "n_iLAD": 476,
+      "R_LAD_over_iLAD": 0.4571,
+      "CI95": [
+        0.3204,
+        0.6209
+      ],
+      "BH_FDR_q": 4.38419583140159e-10
+    }
+  },
+  "c2_wgs_tandem_dbs": {
+    "ANY_DBS_LAD": 56,
+    "ANY_DBS_iLAD": 96,
+    "CC_TT_DBS_LAD": 0,
+    "CC_TT_DBS_iLAD": 2
+  },
+  "c2b_wgs_only_100kb_glm_heldout": {
+    "WGS_nonCpG_PyPy_CT": {
+      "total_events": 20230,
+      "R_LAD_iLAD_adjusted": 1.2118,
+      "adj_CI95": [
+        1.1722,
+        1.2528
+      ],
+      "OOS_delta_Dev": 122.85,
+      "GC_matched_38_44_R": 1.3083,
+      "LRT_p": 1.0287892561968629e-29
+    },
+    "WGS_Neuron_nonCpG_PyPy_CT": {
+      "total_events": 11731,
+      "R_LAD_iLAD_adjusted": 1.1926,
+      "adj_CI95": [
+        1.1419,
+        1.2456
+      ],
+      "OOS_delta_Dev": 59.62,
+      "GC_matched_38_44_R": 1.2265,
+      "LRT_p": 1.988727906906673e-15
+    },
+    "WGS_BLymph_nonCpG_PyPy_CT": {
+      "total_events": 8499,
+      "R_LAD_iLAD_adjusted": 1.2489,
+      "adj_CI95": [
+        1.186,
+        1.3151
+      ],
+      "OOS_delta_Dev": 68.5,
+      "GC_matched_38_44_R": 1.4344,
+      "LRT_p": 3.571978976505825e-17
+    },
+    "WGS_CpG_CT": {
+      "total_events": 5378,
+      "R_LAD_iLAD_adjusted": 1.3166,
+      "adj_CI95": [
+        1.2334,
+        1.4055
+      ],
+      "OOS_delta_Dev": 62.66,
+      "GC_matched_38_44_R": 1.6123,
+      "LRT_p": 1.791752983243235e-16
+    },
+    "WGS_C_to_A_ox": {
+      "total_events": 7594,
+      "R_LAD_iLAD_adjusted": 1.2579,
+      "adj_CI95": [
+        1.1924,
+        1.327
+      ],
+      "OOS_delta_Dev": 67.67,
+      "GC_matched_38_44_R": 1.5464,
+      "LRT_p": 3.69847907637209e-17
+    },
+    "WGS_ALL_SNV": {
+      "total_events": 71666,
+      "R_LAD_iLAD_adjusted": 1.2248,
+      "adj_CI95": [
+        1.2034,
+        1.2464
+      ],
+      "OOS_delta_Dev": 502.53,
+      "GC_matched_38_44_R": 1.3166,
+      "LRT_p": 1.523514674086715e-113
+    },
+    "WGS_INDEL": {
+      "total_events": 1309,
+      "R_LAD_iLAD_adjusted": 1.3655,
+      "adj_CI95": [
+        1.192,
+        1.5644
+      ],
+      "OOS_delta_Dev": 17.87,
+      "GC_matched_38_44_R": 1.3046,
+      "LRT_p": 7.480347217274271e-06
+    }
+  },
+  "v2_modality_runtime_s": 264.53
+}

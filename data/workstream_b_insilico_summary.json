@@ -1,0 +1,15 @@
+{
+  "max_C1_euchromatin_direct_magnetic_shift_pct": 0.0,
+  "WT_R_LAD_Eu_nonCpG_CT": 3.354788014893167,
+  "WT_R_LAD_Eu_CC_TT": 16.14408469568026,
+  "WT_R_LAD_Eu_SV": 4.585944511607525,
+  "WT_perp_shift_nonCpG_CT_pct": 2.7764463341431758,
+  "WT_perp_shift_CC_TT_pct": 4.460301878014993,
+  "WT_perp_shift_SV_pct": 7.297384429912681,
+  "WT_perp_shift_Cis_L1_pct": 7.780007132953663,
+  "WT_perp_shift_Trans_Alu_pct": 7.575916648277154,
+  "Tether_Detach_CC_TT_shift_pct": 6.717594628387152e-10,
+  "Mobile_PUFA_CC_TT_shift_pct": 1.1062577195012075e-12,
+  "Photolyase_Light_vs_Dark_R_CC_TT_ratio": 0.21639923264180588,
+  "elapsed_s": 0.86
+}

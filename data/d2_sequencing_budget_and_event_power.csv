@@ -1,0 +1,6 @@
+design,modality,status,raw_Tb_total,eff_Gb_per_arm,LAD_eff_Gb_per_arm,expected_LAD_events_per_arm,MDE_2arm_pct,MDE_4arm_DiD_pct,target_effect_pct,achieved_4arm_power_alpha001,meets_5Tb_and_80pct_power
+"Killed Baseline: Unsensitized WT Whole-Genome Duplex (21d, 4 arms)",Untargeted WGS Duplex (SNV only),REJECTED (Underpowered under 5 Tb),4.8,300.0,114.39,40.0,122.8,210.47,2.776,0.0103,False
+"Benchmark: Untargeted Sensitized XPA-/- WGS Duplex (28d, 4 arms)",Untargeted WGS Duplex (SNV only),UNDERPOWERED FOR 4.8% DiD (62% reads wasted in iLAD),1.6,100.0,38.13,5338.2,7.35,10.55,4.811,0.1648,False
+"Engineered 5A: LAD-Capture Duplex Panel (83% LAD + 17% iLAD ctrl, XPA-/- + SIN-1/DFO 28d)",Hybrid-Capture Duplex (SNV & small indel ONLY),"PRIMARY SNV 4-ARM DiD (<5 Tb, >=80% POWER)",3.2,200.0,166.0,25730.0,3.28,4.68,4.811,0.8261,True
+"Engineered 5B: Clonal Single-Cell 30x WGS (12 clones: 3/arm, SV & Large Indel Spectrum)","Clonal Short-Read WGS (Large Indels, Tandem Dups, SVs)",CONFIRMATORY SV SPECTRUM (Tier 3/4 provide 4-arm DiD power),1.1,275.0,104.86,1468.0,14.82,21.58,7.297,0.0895,False
+"Engineered 5C: Targeted ONT Long-Read (4 pools, >=15 kb N50, Endogenous L1HS/Alu/SVA MEIs)",Long-Read ONT (Endogenous MEIs & Heterochromatin SVs),CONFIRMATORY MEI VALIDATION (Tier 4 provides 99.98% DiD power),0.5,125.0,47.66,1668.2,14.14,20.57,7.78,0.1137,False

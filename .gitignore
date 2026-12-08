@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+open_data/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
