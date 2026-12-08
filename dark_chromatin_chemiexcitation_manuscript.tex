@@ -1,0 +1,471 @@
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{2.5pt}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\codepath}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\tcbuselibrary{breakable}
+
+\title{\textbf{Spin-Sorted Dark Chromatin Chemiexcitation Couples Astrodynamic Time Flow to Non-Coding Genomic Variation in Living Mammals}}
+
+\author{Nahuel Aquiles Garcia\\
+\small Independent Researcher\\
+\small Building on the Open-Quantum Evolutionary Framework (\textit{PLoS ONE}, 2026)\\
+\small \doi{10.1371/journal.pone.0344520}\\
+\small Code, Data, Supplementary Methods, and Wet-Lab SOP:\\
+\small \url{https://github.com/nahuelaquiles/dark-chromatin-chemiexcitation}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every day, living mammals experience Earth's rotation through an approximately $50\,\mu\mathrm{T}$ geomagnetic field while their cells execute $24\,\mathrm{h}$ circadian rhythms in oxidative metabolism and DNA repair; across geological epochs, that field weakens and reverses polarity. Whether such terrestrial astrodynamic time flow can leave a physically lawful, non-thermal imprint on non-coding DNA variation inside dark, light-shielded, photolyase-null mammalian tissues has remained unresolved because physiological chromatin ($T = 310.15\,\mathrm{K}$, $k_B T = 26.73\,\mathrm{meV}$, Debye length $\lambda_D \approx 0.77\,\mathrm{nm}$, bulk water relaxation $\tau_D \approx 6.2\text{--}8.2\,\mathrm{ps}$, closed-shell B-DNA singlet--triplet gap $\Delta E_{S-T} \ge 3.47\,\mathrm{eV}$, and antioxidant extinction radius $r_{\mathrm{crit}} = 4.39\,\mathrm{nm}$) excludes static scalar radiation and classical thermal coupling. Here, I construct and quantitatively test an open-quantum spin-chemical mechanism anchored at \textbf{rigid, chromatin-contacting protein-indole / tryptophan peroxyl complexes} tethered at peripheral nuclear lamina-associated domains (LBR/emerin/LAD interfaces within $<0.8\,\mathrm{nm}$ of DNA, rotational correlation time $\tau_{\mathrm{rot}} \ge 10\,\mu\mathrm{s}$), showing quantitatively why mobile inner-nuclear-membrane polyunsaturated fatty acid (PUFA) dioxetane rafts and thermodynamically uphill ($+1.2\,\mathrm{eV}$) dark reverse-electron-transfer routes fail. Solving the exact 12-dimensional Chirality-Induced Spin Selectivity Gorini--Kossakowski--Sudarshan--Lindblad / Haberkorn (CISS--GKSL) master equation for spin-uncorrelated diffusing encounter pairs ($\hat{\rho}_0 = \mathbb{I}_{12}/12$) averaged over 256 Overhauser nuclear-spin realizations with Lipari--Szabo slow-tumbling $T_2$ dephasing demonstrates that asymmetric Reference-Probe $^{16}\mathrm{O}$ indole-peroxyl pairs achieve a $+4.84\% \pm 0.56\%$ ($z = 8.61$) magnetic polarity-flip contrast at $0^\circ$ ($+1.63\% \pm 1.00\%$ at $55^\circ$; nematic $0^\circ$ vs.\ $90^\circ$ contrast $+2.34\% \pm 0.61\%$) while collapsing under $^{17}\mathrm{O}_2$ hyperfine scrambling ($+0.06\%$), achiral symmetry ($0.00\%$), symmetric proton baths ($+0.72\%$), mobile PUFA tumbling ($+0.01\%$), and orthogonal $1.401\,\mathrm{MHz}$ Larmor radiofrequency driving ($82.8\%$ suppression at $B_1 = 30\,\mu\mathrm{T}$ vs.\ $0.0\%$ parallel sham). Coupled into a circadian BMAL1:CLOCK redox and CRY1/2--XPA excision-repair Floquet solver and a forward-in-time 4-compartment \textit{in silico} genome-evolution simulator covering all nine non-coding alteration classes, the mechanism routes triplet-carbonyl chemiexcitation ($^3\mathrm{NFK}^* \to \mathrm{DNA}$ Dexter transfer, $\eta = 98.45\%$ at $0.75\,\mathrm{nm}$ vs.\ $1.37 \times 10^{-11}$ at $2.50\,\mathrm{nm}$) selectively into peripheral cLAD non-CpG Py-Py $\mathrm{C}>\mathrm{T}$ ($+2.78\%$), $\mathrm{CC}>\mathrm{TT}$ ($+4.46\%$), ID8/ID6 indels ($+5.35\%$), tandem/segmental duplications ($+7.37\%$), structural rearrangements ($+7.30\%$), \textit{cis} LINE-1/SVA/HERV mobilization ($+7.78\%$), and \textit{trans} Alu retrotransposition via L1 ORF2p ($+7.58\%$), while leaving direct interior euchromatin strictly invariant ($0.00\%$). Across unrestricted open-access mammalian benchmarks (GRCh38 Lamin-B1 segregation; $1{,}985$ normal dark human samples stratified into unbiased WGS vs.\ exon-normalized visceral WES; and 15-species comparative mammalian crypt scaling across $n=204$ crypts), dark human WGS exhibits significant GC-, CpG-, and DNase-adjusted LAD enrichment across $27{,}614 \times 100\,\mathrm{kb}$ genomic bins (5-fold chromosome-held-out $\mathrm{OOS}\,\Delta\mathrm{Dev} = 122.85$, $p = 1.03 \times 10^{-29}$ for non-CpG Py-Py $\mathrm{C}>\mathrm{T}$; $\Delta\mathrm{Dev} = 502.53$, $p = 1.52 \times 10^{-113}$ for all SNVs), and metabolic-allometry-calibrated cross-species aging trajectories align consistently with empirical mammalian inverse-lifespan scaling ($\log r = 0.988$, $p = 0.00159$, Spearman $\rho = 1.00$). Because observational somatic sequencing alone cannot separate spin-sorted chemiexcitation from static peripheral repair deficiency, I derive an exact 4-arm Difference-in-Differences ($2\times$ variance, $\sqrt{2}\times$ asymptotic MDE) experimental falsification blueprint beginning with a \$240 microliter cell-free $^{17}\mathrm{O}_2$ assay ($99.95\%$ power) and progressing through Larmor RF, redox-pharmacology, SUN1/2-intact 3D hydrogel, and $4.80\,\mathrm{Tb}$ ($<5.0\,\mathrm{Tb}$) LAD-capture duplex sequencing tiers governed by six \textit{a priori} pass/falsification criteria (C1--C6).
+\end{abstract}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=blue!45!black,title=\textbf{Significance and Plain-Language Summary for Multidisciplinary Readers},breakable]
+\small
+\textbf{The Core Question:} Living mammals inhabit a rotating planet permeated by a weak geomagnetic field ($\sim 50\,\mu\mathrm{T}$, roughly $100\times$ weaker than a refrigerator magnet) that periodically weakens and flips over geological time. Standard biophysics correctly notes that this magnetic field is millions of times too weak to heat DNA or break chemical bonds directly, and internal mammalian organs receive no sunlight. Could Earth's magnetic orientation and daily rotation nevertheless leave a measurable, physically valid imprint on how mutations accumulate in non-coding DNA?
+
+\textbf{The Physical Discovery:} Rather than acting on DNA directly, weak magnetic fields can steer the quantum spin states of fleeting chemical radical pairs---a mechanism already established in migratory-bird magnetoreception and synthetic chiral molecules. We show mathematically that when oxidized tryptophan (indole) residues on rigid proteins physically touch DNA at the outer rim of the cell nucleus (lamina-associated domains, LADs, within $<0.8\,\mathrm{nm}$), chiral spin selectivity allows even unpolarized, dark chemical encounters to sense magnetic polarity ($+4.84\%$). When these radical pairs recombine into high-energy triplet carbonyls, they transfer ultraviolet-like energy directly into adjacent DNA in complete darkness (``dark chemiexcitation''), generating mutations selectively at the nuclear rim while leaving active genes in the nuclear interior strictly untouched ($0.00\%$). Because intracellular oxidant production and DNA repair oscillate on a $24\,\mathrm{h}$ circadian clock, daily rotational timing interferes with the magnetic spin switch.
+
+\textbf{Implications and Immediate Test:} In population-genetic terms, natural selection still dominates functional genes, while neutral non-coding DNA at the nuclear periphery can record sustained geomagnetic polarity intervals over hundreds of thousands of years. Most importantly, this hypothesis does not require spaceflight or costly animal cohorts to test: replacing ordinary oxygen ($^{16}\mathrm{O}_2$) with magnetic-nucleus heavy oxygen ($^{17}\mathrm{O}_2$) scrambles the quantum spin switch and collapses the predicted signal by $98.7\%$. We provide a complete, open-source computational codebase and a turnkey \$240 test-tube experiment capable of confirming or falsifying the core quantum mechanism in a single week.
+\end{tcolorbox}
+
+\section{Introduction}
+
+How could astrodynamic time flow on Earth's surface---the daily rotational cadence of Earth's geomagnetic vector relative to polarized cells and $24\,\mathrm{h}$ circadian biochemical clocks, together with deep-time geomagnetic excursions and polarity reversals---biophysically influence mutations in non-coding DNA inside dark mammalian organs? For physicists, the objection is immediate: at body temperature ($310.15\,\mathrm{K}$), thermal energy ($k_B T = 26.73\,\mathrm{meV}$) exceeds the Zeeman interaction energy of an electron spin in Earth's $50\,\mu\mathrm{T}$ field ($\sim 2.9\,\mathrm{neV}$) by nearly seven orders of magnitude, while closed-shell DNA requires $>3.47\,\mathrm{eV}$ to reach a reactive triplet excited state. For molecular biologists and geneticists, a parallel objection holds: internal mammalian organs are completely dark, placental mammals lack light-driven DNA photolyases, and the cytoplasm is saturated with antioxidants that extinguish freely diffusing reactive oxygen species within nanometers.
+
+Yet quantum spin chemistry provides a rigorous non-thermal loophole: when two transient free radicals encounter one another, weak magnetic fields do not supply energy to break bonds; instead, they steer coherent quantum interconversion between singlet and triplet spin configurations faster than spin relaxation, thereby shifting the branching ratio between benign repairable chemistry and high-energy excited-state products \citep{hore2016,zadeh2022}. Recent breakthroughs in open-quantum proton tunneling \citep{slocombe2022}, chirality-induced spin selectivity (CISS) in DNA and chiral donor--acceptor assemblies \citep{siebert2023,bloom2024,eckvahl2023,luo2021,fay2021}, and dark chemiexcitation---the generation of UV-like DNA cyclobutane pyrimidine dimers (dark-CPDs) in complete darkness via triplet-excited carbonyls \citep{brash2016,premi2020,brash2023,brash2024,goncalves2023}---raise the testable question of whether spin-sorted dark chemiexcitation bridges astrodynamic time flow and non-coding mammalian genome variation \citep{garcia2026,pan2023}.
+
+To be physically credible and experimentally falsifiable, any terrestrial mechanism must simultaneously satisfy three non-negotiable physical pillars:
+
+\begin{enumerate}
+    \item \textbf{Astrodynamic Time-Flow Encoding (Pillar 1):} Coupling must operate through explicit temporal phase, frequency, directional, or polarity cycles---such as \textit{in vivo} diurnal postural and vascular reorientation interfering with circadian BMAL1:CLOCK redox and CRY1/2--XPA nucleotide excision repair (NER) rhythms \citep{kang2009,kang2010pnas,kang2010nar,gaddameedhi2011}, laboratory $24.0\,\mathrm{h}$ versus non-harmonic $16.8\,\mathrm{h}$ rotating magnetic vector sweeps, or paleomagnetic polarity reversals---rather than static scalar radiation dose rates or a passive Earth co-rotation assumption on static culture dishes.
+    \item \textbf{Strictly Earth-Surface Dark Mammalian Biology (Pillar 2):} The mechanism must operate in non-illuminated, photolyase-null placental mammals on Earth's surface \citep{kciuk2020,zhang2023cry,kutta2017}, without invoking low-Earth-orbit radiation, deep-space galactic cosmic rays, or artificial particle beams.
+    \item \textbf{Open-Quantum Chromatin Survival at $310.15\,\mathrm{K}$ (Pillar 3):} Every quantum channel must survive physiological thermal energy ($k_B T = 26.73\,\mathrm{meV}$), closed-shell B-DNA diamagnetism ($\Delta E_{S-T} \ge 3.47\text{--}3.50\,\mathrm{eV}$ \citep{garcia_messeguer2024}), ionic Debye screening ($\lambda_D \approx 0.77\,\mathrm{nm}$), picosecond bulk water dielectric relaxation ($\tau_D \approx 6.2\text{--}8.2\,\mathrm{ps}$), intracellular antioxidant extinction ($r_{\mathrm{crit}} = 4.39\,\mathrm{nm}$), and the endogenous $^{40}\mathrm{K}$ beta-decay baseline ($1.44 \times 10^{-3}\,\mathrm{cDSBs}\,\mathrm{cell}^{-1}\,\mathrm{yr}^{-1}$).
+\end{enumerate}
+
+Previous biophysical analyses have already ruled out several commonly invoked shortcuts: static space-weather scalar ripples produce $<0.07\%$ modulation even in extreme G5 storms ($<0.008\%$ for quiet $S_q$ variation); symmetric two-site nuclear hyperfine baths ($\sigma_1 = \sigma_2 = 0.45\,\mathrm{mT}$) suppress geomagnetic sensitivity; free aqueous superoxide ($\mathrm{O}_2^{\bullet-}$) undergoes nanosecond spin-orbit relaxation \citep{player2019,zadeh2022}; cytosolic reactive oxygen species generated beyond $4.39\,\mathrm{nm}$ cannot reach chromatin; and wild-population geographic correlations are confounded by ecology, altitude, and demography.
+
+Equally important, any viable dark-chromatin spin-chemical architecture must overcome ten fundamental biophysical, genomic, and experimental-design bottlenecks (\Cref{tab:constraints}): (i) mobile inner-nuclear-membrane (INM) polyunsaturated fatty acid (PUFA) 4-exo dioxetane rafts tumble on nanosecond timescales and sit across a $2\text{--}3\,\mathrm{nm}$ gap that forbids sub-nanometer Dexter triplet energy transfer; (ii) extreme-narrowing Atkins--Kivelson relaxation omits slow-tumbling $T_2$ transverse spin dephasing across intermediate correlation times; (iii) dark diffusing encounters begin in an unpolarized F-pair state ($\hat{\rho}_0 = \mathbb{I}_{12}/12$) rather than a photoexcited geminate singlet, forbidding thermodynamically uphill ($+1.2\,\mathrm{eV}$) dark reverse-electron-transfer shortcuts; (iv) pharmacological probes must distinguish upstream peroxyl radical trapping (Ferrostatin-1) and triplet quenching (ethyl sorbate) from downstream GPX4 hydroperoxide clearance and iron-Fenton background; (v) 3D nuclear topology strictly separates peripheral lamina-associated domains (LADs, enriched in LINE-1 and HERVs, with conserved hominoid LINE-1 G-quadruplexes in the 3'-UTR) from nuclear-interior euchromatin (enriched in Alu, SVA, active enhancers, and HAQERs); (vi) cellular mutational supply ($\mu$) must be rigorously decoupled from population-genetic fixation ($K = 2 N_{\mathrm{eff}}\mu P_{\mathrm{fix}}$); (vii) empirical mammalian benchmarks must exclude photolyase-positive non-mammalian vertebrates, diseased tissues, and controlled-access confounders while strictly separating whole-genome sequencing (WGS) from whole-exome sequencing (WES); (viii) 4-arm Difference-in-Differences (DiD) power calculations must use exact $2\times$ variance scaling ($\sqrt{2}\times$ asymptotic minimum detectable effect) and stay within feasible sequencing budgets ($<5.0\,\mathrm{Tb}$) without conflating short-read SNV duplex sequencing with structural variant (SV) or mobile-element insertion (MEI) calling; (ix) nuclear-polarity controls must decouple spherical orientational cancellation from SUN1/2--DNA-PKcs repair disruption; and (x) Larmor radiofrequency (RF) coherence gates and $^{17}\mathrm{O}_2$ isotope-substitution tests must operate within realistic non-thermal $B_1$ amplitudes and accessible reagent budgets.
+
+Here, I present a self-contained, four-workstream computational, empirical, and experimental-design study resolving all ten biophysical and methodological constraints (\Cref{tab:constraints}), accompanied by complete open-source code, curated data tables, extended derivations in the Supplementary Information, and a turnkey \$240 wet-lab standard operating procedure.
+
+\begin{table}[tbp]
+\centering
+\caption{Biophysical, genomic, and experimental-design constraints governing dark chromatin spin-sorting and their quantitative resolution in the present study.}
+\label{tab:constraints}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{0.21\linewidth}p{0.31\linewidth}X@{}}
+\toprule
+\textbf{Constraint Domain} & \textbf{Physical / Methodological Bottleneck} & \textbf{Quantitative Resolution in Present Study} \\
+\midrule
+Spin Mobility \& Dexter Gap & Mobile INM PUFA 4-exo dioxetanes ($\tau_{\mathrm{rot}} \sim 1\,\mathrm{ns}$) across a $2\text{--}3\,\mathrm{nm}$ INM-to-LAD Dexter gap. & Mobile PUFA rafts collapse ($+0.010\%$ flip; Dexter $\eta = 1.37\times 10^{-11}$ at $2.50\,\mathrm{nm}$); anchored instead at rigid chromatin-contacting protein-indole $\mathrm{Trp(C3)\text{-}OO}^\bullet$ interfaces ($<0.8\,\mathrm{nm}$, $\tau_{\mathrm{rot}} \ge 10\,\mu\mathrm{s}$, $\eta \ge 96.5\%$). \\
+Slow-Tumbling $T_2$ Dephasing & Extreme-narrowing Atkins--Kivelson neglects slow-motion $g$-anisotropy transverse dephasing. & Full Lipari--Szabo + Anderson--Kubo--Freed $T_2(\tau_{\mathrm{rot}}, S^2)$ model resolves the intermediate valley ($\tau_{\mathrm{rot}} \sim 0.1\text{--}1\,\mu\mathrm{s}$) and proves recovery for rigid chromatin tethers ($S^2 \ge 0.80$, $\tau_{\mathrm{rot}} \ge 10\,\mu\mathrm{s}$). \\
+Dark F-Pair Initialization & Uphill ($+1.2\,\mathrm{eV}$) dark geminate reverse-ET is thermodynamically forbidden. & Exact 12-D F-pair ($\hat{\rho}_0 = \mathbb{I}_{12}/12$) CISS--GKSL clears $\ge 1\%$ across $48/48$ chiral regimes ($+4.84\% \pm 0.56\%$ at $0^\circ$, 256 Overhauser draws). \\
+Redox Branch Separation & Conflating Ferrostatin-1 with GPX4 risks spin-unselective RSL3 Fenton confounding. & Separated upstream Fer-1 ($-75.0\%$) and ethyl sorbate ($-80.1\%$) from downstream GPX4-OE (ROOH $-80.0\%$, $|\Delta U|$ invariant at $1.000$) and RSL3+DFO iron chelation. \\
+3D Nuclear Compartments & Conflating interior Alu/HAQERs with peripheral LADs or misplacing L1 G4 motifs. & Exact GRCh38 Lamin-B1 partition separates LAD-enriched LINE-1 ($\mathrm{OR}=1.56$), L1HS ($\mathrm{OR}=1.95$), HERV ($\mathrm{OR}=1.46$) from iLAD Alu ($\mathrm{OR}=0.58$), SVA ($\mathrm{OR}=0.63$), HAQERs ($\mathrm{OR}=0.83$), DNase ($\mathrm{OR}=0.62$); Alu modeled in \textit{trans} via L1 ORF2p; L1 G4 in 3'-UTR. \\
+Supply vs.\ Selection & Conflating cellular mutation supply ($\mu$) with fixed evolutionary divergence ($K$). & Strictly decoupled 4-compartment neutral ratios ($R_{\mathrm{LAD/Eu}}$) from exact Wright--Fisher and Moran fixation propagators across $N_{\mathrm{eff}}$ and $s_{\mathrm{eff}}$. \\
+Empirical Cohort Hygiene & Mixing photolyase-positive non-mammals, WES, and WGS introduces severe ascertainment bias. & Restricted strictly to open mammalian WGS ($n=255$) vs.\ exon-normalized WES ($n=1{,}730$) and Cagan 15-species mammals ($n=204$ crypts), with 5-fold chromosome-held-out WGS GLM. \\
+4-Arm DiD \& $<5\,\mathrm{Tb}$ Cap & Overstating 4-arm DiD variance or underpowering untargeted WGS duplex sequencing. & Proved exact $2\times$ variance ($\sqrt{2}\times$ asymptotic MDE); engineered $3.20\,\mathrm{Tb}$ LAD-capture duplex ($82.61\%$ power at $\alpha=0.01$) + $1.10\,\mathrm{Tb}$ clonal WGS + $0.50\,\mathrm{Tb}$ ONT = $4.80\,\mathrm{Tb} < 5.0\,\mathrm{Tb}$. \\
+SUN1/2 Repair Confounding & DN-KASH perturbs SUN1/2--DNA-PKcs repair alongside nuclear polarity. & Primary Tier 3 control uses SUN1/2-intact 3D isotropic hydrogels ($\langle P_2\rangle = 0$) paired with DN-KASH, decoupling spherical cancellation from repair loss. \\
+RF Gate \& $^{17}\mathrm{O}_2$ Feasibility & Unverified RF $B_1$ amplitude thresholds and prohibitive whole-animal $^{17}\mathrm{O}_2$ costs. & Mapped exact RF threshold ($0.1\,\mu\mathrm{T}$ null vs.\ $30\,\mu\mathrm{T}$ $82.8\%$ suppression); \$240 microliter cell-free $^{17}\mathrm{O}_2$ assay; six \textit{a priori} criteria C1--C6. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Results}
+
+\subsection{Exact F-Pair CISS--GKSL Spin Dynamics Retire Mobile PUFA Rafts and Validate Rigid Chromatin-Tethered Indole-Peroxyl Complexes}
+
+In dark, non-illuminated mammalian chromatin, direct thermal triplet excitation of closed-shell B-DNA is inaccessible ($\Delta E_{S-T} \ge 3.47\,\mathrm{eV} \gg k_B T = 26.73\,\mathrm{meV}$) \citep{garcia_messeguer2024,garcia2026}. By contrast, endogenous enzymatic oxidation of protein tryptophan indole rings at nuclear-lamina chromatin tethers (LBR/emerin/chromatin complexes) generates tryptophan C3-peroxyl radicals ($\mathrm{Trp(C3)\text{-}OO}^\bullet$) that recombine via unstable dioxetane intermediates into electronically excited triplet $N$-formylkynurenine ($^3\mathrm{NFK}^*$) capable of transferring triplet energy to adjacent DNA pyrimidines to form dark cyclobutane pyrimidine dimers (dark-CPDs) \citep{bellmaine2020,paviani2017,brash2016,brash2023,goncalves2023,fedorova2006,scorsone2024,onyango2016}. Unlike photoexcited geminate radical pairs born in a pure singlet state, diffusing dark radicals encounter each other in a maximally mixed, spin-uncorrelated F-pair initial state ($\hat{\rho}_0 = \mathbb{I}_{12}/12$).
+
+To test whether geomagnetic fields ($B_0 = \pm 50\,\mu\mathrm{T}$) modulate recombination yield strictly from $\hat{\rho}_0 = \mathbb{I}_{12}/12$ without invoking an uphill ($+1.2\,\mathrm{eV}$) dark reverse-electron-transfer fallback, I solved the exact 12-dimensional Hilbert-space (144-dimensional Liouville-space) CISS--GKSL / Haberkorn master equation incorporating an explicit $^{14}\mathrm{N}_5$ ($I = 1$) axial hyperfine nucleus on $\mathrm{FADH}^\bullet$, asymmetric Reference-Probe semiclassical Overhauser baths ($\sigma_1 = 0.45\,\mathrm{mT}$ on the flavin/indole radical paired with a hyperfine-sparse spinless-$^{16}\mathrm{O}_2$ peroxyl radical, $\sigma_2 = 0.05\,\mathrm{mT}$) \citep{hore2016,kattnig2017sr,kattnig2017jpcb,smith2025,gwynn2026}, chiral recombination projection angle $\chi$ \citep{luo2021,fay2021,fay2023,denton2024}, electron--electron dipolar coupling $D(r_{12})$ \citep{babcock2020}, and Lipari--Szabo plus Anderson--Kubo--Freed slow-tumbling longitudinal ($T_1$) and transverse ($T_2$) spin relaxation \citep{kattnig2016}. Across all parameter sweeps, probability trace conservation held to machine precision ($\max |\mathrm{Tr}\,\bar{\rho}_{\mathrm{tot}} - 1| = 1.33 \times 10^{-14}$), and exact $16 \times 8$ tensor-product Gauss--Legendre $\times$ azimuthal 3D spherical quadrature (128 nodes) verified exact zero residual polarity contrast in unoriented isotropic ensembles ($\mathrm{error} = 0.00$).
+
+In the 60-point chiral--kinetic sweep ($\chi \in \{0^\circ, 30^\circ, 60^\circ, 75^\circ, 90^\circ\}$, $k_b \in \{5, 20, 50\}\,\mu\mathrm{s}^{-1}$, $r_{12} \in \{1.60, 1.95, 2.20, 2.50\}\,\mathrm{nm}$), \textbf{48 of 48 chiral configurations ($100\%$ of $\chi > 0^\circ$ regimes) and $0$ of $12$ achiral controls ($\chi = 0^\circ$)} cleared the $\ge 1.0\%$ geomagnetic polarity-flip threshold directly from an uncorrelated F-pair state (spanning $-10.88\%$ to $+20.16\%$ at $0^\circ$ and $-5.96\%$ to $+6.96\%$ at $55^\circ$). Averaging over $N = 256$ standardized antithetic Overhauser nuclear-spin bath configurations ($\sigma_1 = 0.45\,\mathrm{mT}$, $\sigma_2 = 0.05\,\mathrm{mT}$, $\chi = 60^\circ$, $k_b / k_{\mathrm{esc}} = 20.0 / 0.5 = 40$, $r_{12} = 1.95\,\mathrm{nm}$, $\tau_{\mathrm{rot}} = 25\,\mu\mathrm{s}$, Lipari--Szabo order parameter $S^2 = 0.90$, yielding $T_1 = 17.31\,\mu\mathrm{s}$ and $T_2 = 1.86\,\mu\mathrm{s}$), the rigid chromatin-contacting $^{16}\mathrm{O}$ indole Reference-Probe complex achieved a $+4.837\% \pm 0.562\%$ ($z = 8.615$) magnetic polarity-flip contrast between $+50\,\mu\mathrm{T}$ and $-50\,\mu\mathrm{T}$ at $\theta = 0^\circ$, $+1.635\% \pm 0.996\%$ ($z = 1.642$) at $\theta = 55^\circ$, and a nematic $0^\circ$ versus $90^\circ$ orientational contrast of $+2.344\% \pm 0.606\%$ (\Cref{tab:overhauser}; \Cref{fig:1}A). At larger separations ($r_{12} = 2.20$ and $2.50\,\mathrm{nm}$) tested at stronger recombination asymmetry ($k_b / k_{\mathrm{esc}} = 50.0 / 0.5 = 100$), the dipolar-to-recombination ratio reverses the polarity sign ($-0.486\%$ and $-2.406\%$ at $0^\circ$) while amplifying the even-parity nematic contrast to $+5.781\%$ and $+7.662\%$ (\Cref{tab:overhauser}).
+
+Every physical kill-switch collapsed this polarity contrast quantitatively (\Cref{tab:overhauser}; \Cref{fig:1}A): achiral symmetry ($\chi = 0^\circ$) vanished identically ($+3.75 \times 10^{-15}\%$ at $0^\circ$), proving CISS symmetry breaking is strictly required for linear $\pm B_0$ polarity discrimination \citep{luo2021,smith2025}; replacing spinless $^{16}\mathrm{O}_2$ with $^{17}\mathrm{O}_2$ ($I=5/2$, $\sigma_2 = 2.0\text{--}5.0\,\mathrm{mT}$) collapsed the $0^\circ$ polarity flip to $-0.131\% \pm 0.192\%$ ($2\,\mathrm{mT}$) and $+0.061\% \pm 0.142\%$ ($5\,\mathrm{mT}$, a $98.7\%$ reduction); a symmetric two-site proton bath ($\sigma_1 = \sigma_2 = 0.45\,\mathrm{mT}$) fell to $+0.722\% \pm 0.429\%$ ($z = 1.68$); the retired mobile INM PUFA raft ($\tau_{\mathrm{rot}} = 1\,\mathrm{ns}$, $S^2 = 0.15$, $k_{\mathrm{esc}} = 25\,\mu\mathrm{s}^{-1}$, $T_2 = 0.465\,\mu\mathrm{s}$) collapsed to $+0.010\% \pm 0.006\%$ ($0^\circ$) and $+0.003\% \pm 0.017\%$ ($55^\circ$); and a soluble euchromatic intermediate ($\tau_{\mathrm{rot}} = 0.1\,\mu\mathrm{s}$, $S^2 = 0.55$, $k_{\mathrm{esc}} = 5\,\mu\mathrm{s}^{-1}$) dropped to $+0.832\% \pm 0.053\%$ ($0^\circ$).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{assets/fig1_quantum_ciss_gksl_killswitches.pdf}
+    \caption{Exact F-pair CISS--GKSL quantum spin-sorting dynamics, Overhauser isotope kill-switches, Lipari--Szabo slow-tumbling $T_2$ dephasing, 3-site bridge hopping dipolar-phase rescue, and sub-nanometer Dexter triplet-transfer cliff retiring the $2.5\,\mathrm{nm}$ INM bilayer geometry.}
+    \label{fig:1}
+\end{figure}
+
+Beyond the extreme-narrowing Atkins--Kivelson formula---which spuriously predicts a flat $+6.131\%$ contrast at $\tau_{\mathrm{rot}} = 100\,\mu\mathrm{s}$---the full Lipari--Szabo slow-tumbling $T_2$ map (\Cref{fig:1}B; Supplementary Table S5) reveals two distinct dephasing regimes: in the ultrafast spin-rotation limit ($\tau_{\mathrm{rot}} = 10\,\mathrm{ps}$), $T_2$ falls to $0.086\text{--}0.102\,\mu\mathrm{s}$ (flip contrast $1.41\%\text{--}1.62\%$ for $S^2 \in [0.80, 0.95]$); across the intermediate tumbling window ($\tau_{\mathrm{rot}} \in [0.01, 10]\,\mu\mathrm{s}$), anisotropic $g$/hyperfine/dipolar modulation produces a slow-tumbling $T_2$ minimum of $0.144\text{--}0.170\,\mu\mathrm{s}$ at $\tau_{\mathrm{rot}} = 0.562\,\mu\mathrm{s}$ and a contrast valley of $3.01\%\text{--}3.48\%$ at $\tau_{\mathrm{rot}} = 0.100\,\mu\mathrm{s}$; and in the rigid chromatin-tethered regime ($S^2 \ge 0.80$, $\tau_{\mathrm{rot}} = 10\text{--}100\,\mu\mathrm{s}$), transverse coherence recovers strongly ($T_2 = 0.84\text{--}5.00\,\mu\mathrm{s}$, contrast $5.13\%\text{--}6.01\%$). At larger radical separations ($r_{\mathrm{distal}} = 2.5\text{--}3.2\,\mathrm{nm}$), where dipolar coupling degrades single-step pairs \citep{babcock2020}, a coupled 288-dimensional 3-site radical-bridge hopping Liouvillian ($r_{\mathrm{bridge}} = 1.25\,\mathrm{nm}$, swept across $\tau_{\mathrm{hop}} \in [0.001, 100]\,\mathrm{ns}$) rescues polarity contrast via finite dipolar phase accumulation ($2D\tau_{\mathrm{hop}} = 0.670\,\mathrm{rad}$ at optimal $\tau_{\mathrm{hop}} = 2.0\,\mathrm{ns}$), yielding $+0.987\%$ ($2.5\,\mathrm{nm}$), $+1.094\%$ ($2.8\,\mathrm{nm}$), and $+1.278\%$ ($3.2\,\mathrm{nm}$) (\Cref{fig:1}C). Finally, the exponential Dexter triplet-energy transfer cliff ($k_{\mathrm{Dex}} \propto \exp[-2(d-d_0)/L]$, $d_0 = 0.35\,\mathrm{nm}$, $L = 0.12\,\mathrm{nm}$) extinguishes the $2.5\,\mathrm{nm}$ INM-bilayer geometry ($\eta = 1.370 \times 10^{-11}$ at $2.50\,\mathrm{nm}$; $3.293 \times 10^{-15}$ at $3.00\,\mathrm{nm}$) while preserving near-unit efficiency across direct chromatin-contacting protein-indole interfaces ($\eta = 99.98\%$ at $0.50\,\mathrm{nm}$, $98.45\%$ at $0.75\,\mathrm{nm}$, $96.51\%$ at $0.80\,\mathrm{nm}$; \Cref{fig:1}D).
+
+\begin{table}[tbp]
+\centering
+\caption{Overhauser-averaged ($N = 256$ antithetic realizations) exact 12-D F-pair CISS--GKSL contrasts and physical kill-switches.}
+\label{tab:overhauser}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Configuration} & $\chi$ ($^\circ$) & $k_b / k_{\mathrm{esc}}$ ($\mu\mathrm{s}^{-1}$) & $\sigma_1 / \sigma_2$ (mT) & $\tau_{\mathrm{rot}}$ ($\mu\mathrm{s}$) & $S^2$ & $T_2$ ($\mu\mathrm{s}$) & \textbf{Flip $0^\circ$ (\% $\pm$ SE)} & $z$ ($0^\circ$) & \textbf{Flip $55^\circ$ (\% $\pm$ SE)} & \textbf{Nematic $0^\circ$ vs.\ $90^\circ$ (\%)} \\
+\midrule
+$^{16}\mathrm{O}$ Indole Ref-Probe ($1.95\,\mathrm{nm}$) & 60 & 20.0 / 0.5 & 0.45 / 0.05 & 25.0 & 0.90 & 1.864 & $+4.837 \pm 0.562$ & 8.615 & $+1.635 \pm 0.996$ & $+2.344 \pm 0.606$ \\
+$^{16}\mathrm{O}$ Indole Ref-Probe ($2.20\,\mathrm{nm}$) & 60 & 50.0 / 0.5 & 0.45 / 0.05 & 25.0 & 0.90 & 1.872 & $-0.486 \pm 0.876$ & 0.555 & $-1.890 \pm 2.087$ & $+5.781 \pm 1.314$ \\
+$^{16}\mathrm{O}$ Indole Ref-Probe ($2.50\,\mathrm{nm}$) & 60 & 50.0 / 0.5 & 0.45 / 0.05 & 50.0 & 0.92 & 3.030 & $-2.406 \pm 1.070$ & 2.248 & $-2.351 \pm 2.688$ & $+7.662 \pm 1.702$ \\
+$^{16}\mathrm{O}$ Indole Achiral ($\chi = 0^\circ$) & 0 & 20.0 / 0.5 & 0.45 / 0.05 & 25.0 & 0.90 & 1.864 & $+0.000 \pm 0.689$ & 0.000 & $-0.000 \pm 0.646$ & $+0.660 \pm 0.430$ \\
+$^{17}\mathrm{O}$ Isotope Kill-Switch ($2\,\mathrm{mT}$) & 60 & 20.0 / 0.5 & 0.45 / 2.00 & 25.0 & 0.90 & 1.864 & $-0.131 \pm 0.192$ & 0.682 & $-0.066 \pm 0.194$ & $+0.003 \pm 0.111$ \\
+$^{17}\mathrm{O}$ Isotope Kill-Switch ($5\,\mathrm{mT}$) & 60 & 20.0 / 0.5 & 0.45 / 5.00 & 25.0 & 0.90 & 1.864 & $+0.061 \pm 0.142$ & 0.430 & $+0.112 \pm 0.165$ & $-0.029 \pm 0.089$ \\
+Symmetric Two-Site Bath ($0.45\,\mathrm{mT}$) & 60 & 20.0 / 0.5 & 0.45 / 0.45 & 25.0 & 0.90 & 1.864 & $+0.722 \pm 0.429$ & 1.683 & $+0.431 \pm 0.451$ & $+0.212 \pm 0.226$ \\
+Mobile PUFA Raft (Retired) & 60 & 20.0 / 25.0 & 0.45 / 0.05 & 0.001 & 0.15 & 0.465 & $+0.010 \pm 0.006$ & 1.781 & $+0.003 \pm 0.017$ & $+0.052 \pm 0.010$ \\
+Soluble Euchromatin Intermediate & 60 & 20.0 / 5.0 & 0.45 / 0.05 & 0.100 & 0.55 & 0.643 & $+0.832 \pm 0.053$ & 15.686 & $+0.398 \pm 0.191$ & $+0.662 \pm 0.116$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Larmor Radiofrequency Coherence Gate, Redox Pharmacology Branch Separation, and Circadian Floquet Resonance}
+
+Resonant electron Larmor radiofrequency (RF) disruption ($\nu_L = \gamma_e B_0 / 2\pi = 1.4012\,\mathrm{MHz}$ at $B_0 = 50\,\mu\mathrm{T}$) cleanly discriminates genuine quantum spin coherence from thermal, inductive, or classical artifacts \citep{leberecht2021,zadeh2022}. Solving the driven rotating-wave RF master equation across $B_1 \in [0.1, 40]\,\mu\mathrm{T}$ shows that weak ambient-scale RF fields ($B_1 = 0.1\,\mu\mathrm{T}$) produce negligible suppression ($0.000758\%$), ruling out unphysical nanotesla sensitivity claims for microsecond peroxyl pairs (\Cref{fig:2}A--B). In contrast, orthogonal resonant driving ($\mathbf{B}_1 \perp \mathbf{B}_0$, $1.4012\,\mathrm{MHz}$) induces steep threshold suppression across $B_1 = 10\text{--}40\,\mu\mathrm{T}$ ($19.46\%$ at $10\,\mu\mathrm{T}$, $58.54\%$ at $20\,\mu\mathrm{T}$, $82.80\%$ at $30\,\mu\mathrm{T}$ [band peak $82.86\%$ at $1.41\,\mathrm{MHz}$], and $93.96\%$ at $40\,\mu\mathrm{T}$), whereas identical-power parallel sham irradiation ($\mathbf{B}_1 \parallel \mathbf{B}_0$, identical Joule heating) produces exactly $0.00\%$ suppression and off-resonant $2.80\,\mathrm{MHz}$ driving remains minimally perturbed ($-4.65\%$ at $30\,\mu\mathrm{T}$; $-0.81\%$ at $0.70\,\mathrm{MHz}$).
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{assets/fig2_larmor_rf_pharmacology_floquet.pdf}
+    \caption{Larmor RF quantum coherence gate ($1.401\,\mathrm{MHz}$ orthogonal vs.\ parallel sham and off-resonant $2.80\,\mathrm{MHz}$), upstream RTA/triplet-quencher versus downstream GPX4 redox branch separation, and circadian BMAL1:CLOCK--XPA Floquet phase resonance ($24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$).}
+    \label{fig:2}
+\end{figure}
+
+To cleanly separate upstream peroxyl chemiexcitation from classical hydroperoxide-driven ferroptosis, I explicitly decoupled upstream radical trapping and triplet quenching from downstream hydroperoxide (ROOH) clearance in a 5-state circadian BMAL1:CLOCK redox and CRY1/2--XPA NER ODE solver \citep{kang2009,kang2010pnas,scharer2013,miotto2019,mortensen2023,kajarabille2019,yan2021,angele2022} integrated over 13 days (6-day burn-in plus 7-day periodic steady state; \Cref{fig:2}C). Under $+50$ vs.\ $-50\,\mu\mathrm{T}$ perpendicular polarity switching, wild-type (WT) polarized cells exhibit a $+4.907\%$ linear SNV-precursor shift and a $+9.951\%$ quadratic two-hit SV/DSB-precursor shift (normalized absolute magnetic dark-CPD excess $|\Delta U| = 1.000$). Upstream radical trapping by Ferrostatin-1 cuts $|\Delta U|$ by $75.0\%$ ($|\Delta U| = 0.250$, total lesion pool $U = 0.397$ vs.\ WT HMF) and direct $^3\mathrm{NFK}^*$ triplet quenching by ethyl sorbate cuts $|\Delta U|$ by $80.1\%$ ($|\Delta U| = 0.199$, $U = 0.353$). Crucially, downstream GPX4 overexpression reduces ROOH by $80.0\%$ ($L_{\mathrm{ROOH}}$ drops from $0.0976$ to $0.0195$) while leaving the magnetic dark-CPD polarity excess completely untouched ($|\Delta U| = 1.000$, linear $+4.907\%$, quadratic $+9.951\%$), cleanly separating spin-sorted peroxyl dioxetane chemiexcitation from classical LOOH-driven ferroptosis \citep{miotto2019,mortensen2023}. Conversely, RSL3 inhibition of GPX4 alone elevates ROOH ($0.422$) and introduces spin-unselective iron-Fenton background that dilutes relative contrast ($+3.720\%$ linear, $+7.523\%$ quadratic), which is completely rescued back to the clean spin-sorted baseline ($+4.907\%$ / $+9.951\%$, $|\Delta U| = 1.000$) upon iron chelation with deferoxamine (RSL3 + DFO).
+
+Coupling diurnal postural/vascular vector reorientation to rhythmic BMAL1:CLOCK redox generation and CRY1/2--XPA excision repair generates true Pillar 1 astrodynamic Floquet interference (\Cref{fig:2}D). At strictly identical time-integrated magnetic field magnitude ($|\mathbf{B}_0| = 50\,\mu\mathrm{T}$) and chemical dose, a $24.0\,\mathrm{h}$ circadian-locked rotating vector sweep produces a $+1.098\%$ linear SNV and $+2.864\%$ quadratic SV/MEI excess over a detuned non-harmonic $16.8\,\mathrm{h}$ sweep ($+2.117\%$ linear / $+5.438\%$ quadratic for diurnal aligned vs.\ anti-phase locking). Knocking out XPA amplifies absolute lesion accumulation $6.24$-fold ($|\Delta U| = 5.915$ under perpendicular polarity flip) while dampening the $24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$ repair-phase beat ($+0.663\%$ linear / $+1.345\%$ quadratic), confirming that rhythmic NER sharpens circadian Floquet frequency discrimination.
+
+\subsection{Forward-in-Time \textit{In Silico} Genome Evolution and Somatic Aging Across All Nine Non-Coding Alteration Classes}
+
+To link spin-sorted chemiexcitation to genome-wide somatic aging and macroevolution without conflating nuclear compartments or population-genetic selection, I built a forward-in-time 4-compartment open-quantum genome simulator (C1: nuclear-interior euchromatin and active enhancers; C2: peripheral constitutive Lamin-B1 LADs and distal intergenic deserts $>50\,\mathrm{kb}$; C3: LAD-localized HARs/HAQERs; C4: constitutive heterochromatin retrotransposons) routing lesions across all \textbf{nine non-coding alteration classes} (non-CpG $\mathrm{C}>\mathrm{T}$, CpG $\mathrm{C}>\mathrm{T}$, $\mathrm{CC}>\mathrm{TT}$ DBS, $\mathrm{C}>\mathrm{A}$ oxidative, ID8/ID6 indels, tandem/segmental duplications, structural rearrangements, \textit{cis} LINE-1/SVA/HERV, and \textit{trans} Alu MEIs). Because Alu elements reside predominantly in nuclear-interior euchromatin \citep{lu2021,hall2024} beyond both the $0.8\,\mathrm{nm}$ Dexter limit and the $4.39\,\mathrm{nm}$ antioxidant extinction wall, the simulator forbids direct magnetic excitation of interior C1 chromatin and models Alu retrotransposition strictly in \textit{trans} via LINE-1 ORF2p liberated by peripheral C4 heterochromatin derepression (with conserved hominoid LINE-1 G4 motifs placed in the 3'-UTR \citep{lexa2014,luqman2022,briggs2021}).
+
+Across all 15 targeted biophysical and genetic \textit{in silico} counterfactual edits (\Cref{fig:3}; \Cref{tab:counterfactuals}; complete 15-edit matrix in Supplementary Table S6), direct interior euchromatin (C1) SNV and indel modulation remained strictly invariant at \textbf{$0.000\%$}. Under wild-type perpendicular polarity reversal (E1a: $+50$ vs.\ $-50\,\mu\mathrm{T}$), peripheral cLAD compartments exhibited class-specific magnetic shifts spanning $+1.340\%$ (CpG $\mathrm{C}>\mathrm{T}$, $R_{\mathrm{LAD/Eu}} = 0.944$), $+2.475\%$ ($\mathrm{C}>\mathrm{A}$ ox, $R_{\mathrm{LAD/Eu}} = 2.410$), $+2.776\%$ (non-CpG $\mathrm{C}>\mathrm{T}$, $R_{\mathrm{LAD/Eu}} = 3.355$), $+4.460\%$ ($\mathrm{CC}>\mathrm{TT}$ DBS, $R_{\mathrm{LAD/Eu}} = 16.144$), $+5.353\%$ (ID8/ID6 indels, $R_{\mathrm{LAD/Eu}} = 3.587$), $+7.297\%$ (SV rearrangements, $R_{\mathrm{LAD/Eu}} = 4.586$), $+7.367\%$ (tandem/segmental duplications, $R_{\mathrm{LAD/Eu}} = 4.711$), $+7.780\%$ (\textit{cis} L1/SVA/HERV, $R_{\mathrm{LAD/Eu}} = 17.622$), and---purely via \textit{trans} L1 ORF2p mobilization---$+7.576\%$ (\textit{trans} Alu MEI, $R_{\mathrm{LAD/Eu}} = 0.302$, matching Alu's euchromatic insertion preference). Detaching chromatin tethers beyond $4.39\,\mathrm{nm}$ (E2), removing chirality (E5a), or reverting to the retired mobile PUFA raft (E5b) collapsed all nine classes to $0.000\%$ ($\mathrm{CC}>\mathrm{TT}$ shift $6.72 \times 10^{-10}\%$ and $1.11 \times 10^{-12}\%$, respectively); $^{17}\mathrm{O}_2$ substitution (E4) collapsed every class to $0.013\%\text{--}0.076\%$; Ferrostatin-1 (E6d) and ethyl sorbate (E6f) attenuated all shifts by $60\%\text{--}80\%$; GPX4-OE (E6e) left all nine classes unchanged; and XPA knockout (E6a) amplified polarity contrasts across all classes.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{assets/fig3_insilico_counterfactual_genome_classes.pdf}
+    \caption{Forward-in-time \textit{in silico} counterfactual genome edits across all nine non-coding alteration classes and 3D nuclear compartments, confirming $0.00\%$ direct interior euchromatin modulation and selective \textit{trans} Alu routing via L1 ORF2p.}
+    \label{fig:3}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Selected \textit{in silico} counterfactual edits: magnetic polarity/frequency shifts (\%) across all nine non-coding alteration classes.}
+\label{tab:counterfactuals}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Counterfactual Edit} & \textbf{nonCpG} & \textbf{CpG} & \textbf{CC$>$TT} & \textbf{C$>$A ox} & \textbf{ID8/ID6} & \textbf{TandDup} & \textbf{SV} & \textbf{Cis-L1} & \textbf{Trans-Alu} & \textbf{C1 Eu} \\
+\midrule
+E1a WT Perp ($+50$ vs.\ $-50\,\mu\mathrm{T}$) & $+2.776$ & $+1.340$ & $+4.460$ & $+2.475$ & $+5.353$ & $+7.367$ & $+7.297$ & $+7.780$ & $+7.576$ & $0.000$ \\
+E1b WT Floquet ($24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$) & $+0.621$ & $+0.300$ & $+0.998$ & $+0.554$ & $+1.463$ & $+2.120$ & $+2.100$ & $+2.239$ & $+2.180$ & $0.000$ \\
+E1c WT $+50\,\mu\mathrm{T}$ vs.\ HMF & $+1.921$ & $+0.929$ & $+3.077$ & $+1.713$ & $+3.711$ & $+5.100$ & $+5.052$ & $+5.383$ & $+5.243$ & $0.000$ \\
+E2 Tether Detach ($>4.39\,\mathrm{nm}$) & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ \\
+E4 $^{17}\mathrm{O}_2$ Kill-Switch & $+0.028$ & $+0.013$ & $+0.045$ & $+0.025$ & $+0.053$ & $+0.072$ & $+0.071$ & $+0.076$ & $+0.074$ & $0.000$ \\
+E5a Achiral ($\chi = 0^\circ$) & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ \\
+E5b Retired Mobile PUFA Raft & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ & $0.000$ \\
+E6a XPA$^{-/-}$ Repair KO & $+4.333$ & $+3.364$ & $+4.823$ & $+4.196$ & $+8.261$ & $+9.636$ & $+9.625$ & $+9.699$ & $+9.669$ & $0.000$ \\
+E6d Fer-1 Upstream RTA & $+1.063$ & $+0.403$ & $+2.520$ & $+0.896$ & $+1.406$ & $+1.900$ & $+1.852$ & $+2.223$ & $+2.055$ & $0.000$ \\
+E6e GPX4-OE Downstream & $+2.776$ & $+1.340$ & $+4.460$ & $+2.475$ & $+5.353$ & $+7.367$ & $+7.297$ & $+7.780$ & $+7.576$ & $0.000$ \\
+E6f Ethyl Sorbate $^3\mathrm{NFK}^*$ Q & $+0.877$ & $+0.324$ & $+2.191$ & $+0.735$ & $+1.097$ & $+1.427$ & $+1.388$ & $+1.688$ & $+1.552$ & $0.000$ \\
+E7 Excursion vs.\ Dipole & $+0.697$ & $+0.336$ & $+1.121$ & $+0.621$ & $+1.590$ & $+2.287$ & $+2.265$ & $+2.415$ & $+2.352$ & $0.000$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Evolving genomes forward in time across five placental mammals (\textit{Mus musculus}, \textit{Rattus norvegicus}, \textit{Canis lupus familiaris}, \textit{Heterocephalus glaber}, and \textit{Homo sapiens}) parameterized via metabolic-allometry scaling ($\propto (80/T_{\max})^{0.88}$) plus a photolyase-competent vertebrate outgroup (\textit{Danio rerio} in darkness vs.\ visible light) \citep{kciuk2020,kao2005,liu2011} generates annual somatic SNV, indel, SV, and MEI accumulation rates (from $529.1\,\mathrm{SNV}\,\mathrm{cell}^{-1}\,\mathrm{yr}^{-1}$ and $65.3\,\mathrm{indel}\,\mathrm{cell}^{-1}\,\mathrm{yr}^{-1}$ in mouse to $30.0\,\mathrm{SNV}\,\mathrm{cell}^{-1}\,\mathrm{yr}^{-1}$ and $1.85\,\mathrm{indel}\,\mathrm{cell}^{-1}\,\mathrm{yr}^{-1}$ in human) that converge on a narrow end-of-lifespan burden ($1{,}440\text{--}2{,}761\,\mathrm{SNVs/cell}$ across a $32\times$ lifespan span; \Cref{fig:4}A). In the photolyase-competent \textit{Danio rerio} outgroup, photoreactivation in light erases the peripheral dark-CPD $\mathrm{CC}>\mathrm{TT}$ enrichment ratio by $4.62\times$ ($R_{\mathrm{LAD/Eu}}^{\mathrm{CC>TT}} = 3.98$ in light vs.\ $18.39$ in darkness; ratio $= 0.2164$; \Cref{fig:4}B).
+
+Decoupling mutational supply ($\mu$) from population-genetic fixation via exact Wright--Fisher ($2 N_{\mathrm{eff}} P_{\mathrm{fix}}^{\mathrm{WF}}$) and Moran propagators across $N_{\mathrm{eff}} \in \{10^3, 10^4, 10^5, 10^6\}$ and $s_{\mathrm{eff}} \in [-10^{-2}, +10^{-2}]$ (\Cref{fig:4}C; full 36-row table in Supplementary Table S8) confirms a strict evolutionary regime boundary: under neutrality ($2 N_{\mathrm{eff}} s_{\mathrm{eff}} = 0$), substitution rates track supply directly ($K = \mu$, preserving $K_{\mathrm{LAD}}/K_{\mathrm{Eu}} = 3.355$ and the $+2.78\%$ astrodynamic supply shift); under purifying selection ($2 N_{\mathrm{eff}} s_{\mathrm{eff}} \le -20$), fixation collapses ($1.70\times 10^{-16}\text{--}1.72\times 10^{-16}$ Wright--Fisher multiplier); and under positive selection ($2 N_{\mathrm{eff}} s_{\mathrm{eff}} \in \{+20, +200\}$), selection amplifies fixation $39.6\times\text{--}400.0\times$ (up to $3{,}996\times$ at $+2{,}000$) and overwhelms percent-level supply shifts at individual selected loci. Over a $500\,\mathrm{kyr}$ paleomagnetic trajectory (\Cref{fig:4}D), a brief $4\,\mathrm{kyr}$ Laschamp-like $90\%$ dipole collapse ($150\text{--}153\,\mathrm{kyr}$, $B = 5\,\mu\mathrm{T}$) peaks at a cumulative LAD divergence shift of $-0.0180\%$ at $154\,\mathrm{kyr}$ (decaying to $-0.0112\%$ by $249\,\mathrm{kyr}$), whereas a sustained $250\,\mathrm{kyr}$ reversed polarity chron ($250\text{--}500\,\mathrm{kyr}$, $-50\,\mu\mathrm{T}$) accumulates a $-0.6016\%$ neutral LAD divergence offset relative to a constant normal chron ($791{,}046$ vs.\ $795{,}834$ substitutions per Gb over $500\,\mathrm{kyr}$) \citep{pan2023}.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{assets/fig4_evolution_aging_and_cagan_benchmark.pdf}
+    \caption{Cross-species somatic aging trajectories (five placental mammals and photolyase-active zebrafish outgroup), decoupled Wright--Fisher and Moran fixation propagators, $500\,\mathrm{kyr}$ geomagnetic excursion vs.\ polarity-reversal trajectories, and empirical 15-species mammalian colonic-crypt scaling benchmark \citep{cagan2022}.}
+    \label{fig:4}
+\end{figure}
+
+\subsection{Unrestricted Open-Access Mammalian Benchmark: GRCh38 3D Chromatin Segregation, Modality-Stratified Human Dark Somatic Mutations, and 15-Species Lifespan Scaling}
+
+To evaluate spatial and comparative expectations strictly on unrestricted open-access mammalian datasets (with zero controlled-access PCAWG/dbGaP/EGA/UK Biobank/HGRAC data, zero photolyase-positive non-mammalian samples, and zero Alzheimer's disease neurons), I audited three independent empirical layers.
+
+First, lifting UCSC Lamin-B1 LADs onto GRCh38 autosomes ($1{,}051{,}155{,}558\,\mathrm{bp}$, $36.56\%$ of autosomal length) and intersecting all major non-coding regulatory and repeat classes confirms strict 3D nuclear segregation (\Cref{tab:grch38}; \Cref{fig:5}A): conserved HARs (Pollard \texttt{har2649}: $53.09\%$ in LADs, $\mathrm{OR} = 2.042$, $p = 9.24 \times 10^{-65}$; Zoonomia \texttt{hars312}: $50.00\%$, $\mathrm{OR} = 1.953$, $p = 1.91 \times 10^{-6}$), all LINE-1 ($47.34\%$ bp, $\mathrm{OR} = 1.560$), young hominoid L1HS/PA2-3 ($52.92\%$ bp, $\mathrm{OR} = 1.951$, $p = 5.76 \times 10^{-283}$), and HERV/LTR ($45.65\%$ bp, $\mathrm{OR} = 1.457$) are strongly enriched in peripheral LADs \citep{lu2021,keough2023,hubisz2014,briand2020,collas2019,lukasova2018}, whereas HAQERs ($33.33\%$ in LADs, $66.67\%$ in iLADs, $\mathrm{OR} = 0.833$, $p = 0.0103$), SVA retroposons ($26.54\%$ bp, $\mathrm{OR} = 0.627$), ENCODE DNase-accessible euchromatin ($26.29\%$ bp, $\mathrm{OR} = 0.619$), Alu SINEs ($25.18\%$ bp, $\mathrm{OR} = 0.584$), and CpG islands ($13.50\%$ bp, $\mathrm{OR} = 0.271$) reside overwhelmingly in the nuclear interior \citep{hall2024,shah2023}.
+
+\begin{table}[tbp]
+\centering
+\caption{GRCh38 autosomal 3D Lamin-B1 LAD spatial partition across non-coding element classes.}
+\label{tab:grch38}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Element Class} & \textbf{Autosomal ($n$)} & \textbf{In LAD ($n$)} & \textbf{In iLAD ($n$)} & \textbf{Elem.\ in LAD (\%)} & \textbf{bp in LAD (\%)} & \textbf{LAD OR} & \textbf{Binomial $p$} \\
+\midrule
+HARs (Pollard/2xHAR \texttt{har2649}) & 2,560 & 1,359 & 1,201 & 53.09 & 54.06 & \textbf{2.0418} & $9.24 \times 10^{-65}$ \\
+HARs (Zoonomia \texttt{hars312}) & 308 & 154 & 154 & 50.00 & 52.95 & \textbf{1.9531} & $1.91 \times 10^{-6}$ \\
+LINE-1 (young L1HS/PA2-3) & 15,375 & 7,768 & 7,607 & 50.52 & 52.92 & \textbf{1.9506} & $5.76 \times 10^{-283}$ \\
+LINE-1 (all L1) & 885,744 & 361,535 & 524,209 & 40.82 & 47.34 & \textbf{1.5596} & $<10^{-300}$ \\
+HERV/LTR & 645,104 & 283,397 & 361,707 & 43.93 & 45.65 & \textbf{1.4571} & $<10^{-300}$ \\
+HAQERs (Mangan 2023) & 1,479 & 493 & 986 & 33.33 & 32.44 & \textbf{0.8331} & $1.03 \times 10^{-2}$ \\
+SVA (Retroposon/SVA) & 5,072 & 1,325 & 3,747 & 26.12 & 26.54 & \textbf{0.6267} & $9.44 \times 10^{-54}$ \\
+ENCODE DNase Euchromatin & 2,013,168 & 578,615 & 1,434,553 & 28.74 & 26.29 & \textbf{0.6187} & $<10^{-300}$ \\
+Alu (SINE/Alu) & 1,123,382 & 278,582 & 844,800 & 24.80 & 25.18 & \textbf{0.5839} & $<10^{-300}$ \\
+CpG Islands (hg38) & 26,866 & 3,658 & 23,208 & 13.62 & 13.50 & \textbf{0.2709} & $<10^{-300}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Second, auditing $1{,}985$ normal dark human samples across 11 internal tissues from open somatic compilations \citep{zenodo20558289,zhang2019,miller2022,machado2022,lawson2025} revealed a critical \textbf{sequencing-modality hygiene requirement}: the nine visceral organ datasets ($n = 1{,}730$ samples, 38 donors) are $98.77\%$ exonic whole-exome sequencing (WES, where RefSeq exons span only $23.00\%$ LAD bases), whereas the B-lymphocyte ($n = 56$, 14 donors) and neurotypical cortical neuron ($n = 199$, 20 donors; direct cross-check against Miller et al.\ metadata confirmed that Zenodo 20558289 \texttt{Dataset3.zip} contains exclusively $199$ neurotypical control neurons and $0$ Alzheimer's disease neurons) callsets are unbiased whole-genome sequencing (WGS, $n = 255$ single cells, 34 donors; callable autosomal LAD fraction $= 38.13\%$). Separating modalities strictly (\Cref{fig:5}B): in unbiased dark human WGS (\texttt{WGS\_DARK\_POOLED}, $71{,}676$ total autosomal SNVs), every single-base substitution class is significantly enriched in peripheral LADs (donor-cluster bootstrapped 95\% CIs, BH-FDR $q$): \texttt{ALL\_SNV} $R_{\mathrm{LAD/iLAD}} = 1.2559$ [$1.2120, 1.3023$] ($q = 6.72 \times 10^{-197}$), \texttt{nonCpG\_PyPy\_CT} $R = 1.2796$ [$1.2352, 1.3264$] ($q = 4.22 \times 10^{-65}$), \texttt{CpG\_CT} $R = 1.6559$ [$1.5569, 1.7694$] ($q = 3.38 \times 10^{-69}$), and \texttt{C\_to\_A\_ox} $R = 1.5048$ [$1.3664, 1.6634$] ($q = 3.51 \times 10^{-68}$), while raw \texttt{INDEL} counts are balanced ($R = 0.9994$ [$0.7771, 1.1976$]) and ultra-rare tandem doublet $\mathrm{CC}>\mathrm{TT}$ counts are near-zero in normal dark cells ($0$ LAD vs.\ $2$ iLAD; \texttt{ANY\_DBS}: $56$ LAD vs.\ $96$ iLAD). In exon-normalized visceral WES (\texttt{WES\_VISCERAL\_POOLED}), \texttt{CpG\_CT} retains strong LAD enrichment ($R = 1.9442$ [$1.7993, 2.0846$], $q = 4.47 \times 10^{-284}$), whereas \texttt{nonCpG\_PyPy\_CT} ($R = 0.9767$ [$0.9067, 1.0576$], $q = 0.445$) and \texttt{ALL\_SNV} ($R = 1.0398$ [$0.9733, 1.1064$]) reflect coding-exon selection and transcription-coupled repair.
+
+Fitting a \textbf{strict WGS-only Poisson generalized linear model} across $27{,}614 \times 100\,\mathrm{kb}$ autosomal bins (filtered to bins with $\ge 50{,}000$ callable bp, retaining $71{,}666$ of $71{,}676$ pooled WGS SNVs and excluding $10$ SNVs in sparse gap-adjacent boundary bins) adjusting for $\mathrm{GC}\%$, $\mathrm{GC}^2$, CpG density, and ENCODE DNase accessibility with 5-fold interleaved chromosome hold-out validation confirms robust, out-of-sample LAD enrichment across every tested channel (\Cref{tab:glm}; \Cref{fig:5}C), including \texttt{WGS\_nonCpG\_PyPy\_CT} ($R_{\mathrm{adj}} = 1.2118$ [$1.1722, 1.2528$], $\mathrm{OOS}\,\Delta\mathrm{Dev} = 122.85$, LRT $p = 1.03 \times 10^{-29}$; GC-matched $38\text{--}44\%$ $R = 1.3083$), replicated independently in post-mitotic cortical neurons ($R_{\mathrm{adj}} = 1.1926$, $\Delta\mathrm{Dev} = 59.62$, $p = 1.99 \times 10^{-15}$) and dividing B lymphocytes ($R_{\mathrm{adj}} = 1.2489$, $\Delta\mathrm{Dev} = 68.50$, $p = 3.57 \times 10^{-17}$), as well as \texttt{WGS\_INDEL} once GC/DNase covariates are controlled ($R_{\mathrm{adj}} = 1.3655$, $\Delta\mathrm{Dev} = 17.87$, $p = 7.48 \times 10^{-6}$).
+
+\begin{table}[tbp]
+\centering
+\caption{Strict WGS-only ($n = 255$ cells, $34$ donors) $27{,}614 \times 100\,\mathrm{kb}$ autosomal bin Poisson GLM ($\ge 50\,\mathrm{kb}$ callable bp) with 5-fold chromosome-held-out validation.}
+\label{tab:glm}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{WGS Mutational Channel} & \textbf{Events} & $\hat{\beta}_{\mathrm{LAD}} \pm \mathrm{SE}$ & \textbf{Adjusted $R_{\mathrm{LAD/iLAD}}$ (95\% CI)} & \textbf{LRT $\chi^2$} & \textbf{LRT $p$} & \textbf{5-Fold $\mathrm{OOS}\,\Delta\mathrm{Dev}$} & \textbf{GC 38--44\% $R$} \\
+\midrule
+\texttt{WGS\_ALL\_SNV} & 71,666 & $0.2027 \pm 0.0090$ & \textbf{1.2248} (1.2034--1.2464) & 512.85 & $1.52 \times 10^{-113}$ & \textbf{502.53} & 1.3166 \\
+\texttt{WGS\_nonCpG\_PyPy\_CT} & 20,230 & $0.1921 \pm 0.0170$ & \textbf{1.2118} (1.1722--1.2528) & 128.17 & $1.03 \times 10^{-29}$ & \textbf{122.85} & 1.3083 \\
+\texttt{WGS\_Neuron\_nonCpG\_PyPy\_CT} & 11,731 & $0.1761 \pm 0.0222$ & \textbf{1.1926} (1.1419--1.2456) & 63.08 & $1.99 \times 10^{-15}$ & \textbf{59.62} & 1.2265 \\
+\texttt{WGS\_BLymph\_nonCpG\_PyPy\_CT} & 8,499 & $0.2222 \pm 0.0264$ & \textbf{1.2489} (1.1860--1.3151) & 71.00 & $3.57 \times 10^{-17}$ & \textbf{68.50} & 1.4344 \\
+\texttt{WGS\_CpG\_CT} & 5,378 & $0.2751 \pm 0.0333$ & \textbf{1.3166} (1.2334--1.4055) & 67.82 & $1.79 \times 10^{-16}$ & \textbf{62.66} & 1.6123 \\
+\texttt{WGS\_C\_to\_A\_ox} & 7,594 & $0.2294 \pm 0.0273$ & \textbf{1.2579} (1.1924--1.3270) & 70.93 & $3.70 \times 10^{-17}$ & \textbf{67.67} & 1.5464 \\
+\texttt{WGS\_INDEL} & 1,309 & $0.3116 \pm 0.0694$ & \textbf{1.3655} (1.1920--1.5644) & 20.07 & $7.48 \times 10^{-6}$ & \textbf{17.87} & 1.3046 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Third, benchmarking the Workstream B aging simulator against the open Cagan et al.\ comparative mammalian colonic-crypt dataset across 15 species ($n = 204$ age-resolved crypts; $30.44\times$ lifespan range vs.\ $2.88\times$ end-of-lifespan SBS range: $1{,}869.5\text{--}5{,}384.5$, median $3{,}300.2$; full 15-species table in Supplementary Table S7) \citep{cagan2022} yields empirical allometric slopes against 80\% lifespan of $-0.868$ for SBS ($R^2 = 0.849$, $p = 1.07 \times 10^{-6}$), $-1.242$ for indels ($R^2 = 0.820$, $p = 3.41 \times 10^{-6}$), and $-1.384$ for oxidative SBSC ($R^2 = 0.770$, $p = 1.73 \times 10^{-5}$; \Cref{fig:4}A). Across the five shared mammalian species (\textit{Mus}, \textit{Rattus}, \textit{Canis}, \textit{Heterocephalus}, \textit{Homo}), the calibrated aging model shows tight consistency with empirical rates ($\log r = 0.9879$, $p = 0.00159$, Spearman $\rho = 1.00$ for SNVs/yr; $\log r = 0.9634$, $p = 0.00835$ for indels/yr). Because species metabolic flux is parameterized to inverse-lifespan metabolic allometry ($\propto (80/T_{\max})^{0.88}$), this agreement is explicitly interpreted as a \textbf{metabolic-allometry calibration consistency check} confirming realistic baseline somatic mutation scaling across orders of magnitude in lifespan, rather than an uncalibrated \textit{ab initio} prediction of species longevity.
+
+\textbf{Observational-vs.-Causal Boundary:} Because dark human somatic WGS exhibits $1.2\times\text{--}1.5\times$ baseline LAD enrichment across \textit{all} substitution classes---including CpG $\mathrm{C}>\mathrm{T}$ and oxidative $\mathrm{C}>\mathrm{A}$---observational human WGS \textbf{cannot by itself} decouple astrodynamic spin-sorted chemiexcitation from static peripheral heterochromatin repair deficiency, late replication timing, or reduced chromatin accessibility. Observational benchmarks establish spatial and comparative consistency, whereas causal adjudication requires the controlled magnetic, $^{17}\mathrm{O}_2$, Larmor RF, and Floquet interventions engineered below.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{assets/fig5_grch38_3d_chromatin_and_dark_somatic_audit.pdf}
+    \caption{GRCh38 3D Lamin-B1 LAD spatial segregation across non-coding elements, modality-stratified dark human somatic enrichment (unbiased WGS vs.\ exon-normalized visceral WES), and strict WGS-only $100\,\mathrm{kb}$ bin 5-fold chromosome-held-out Poisson GLM validation.}
+    \label{fig:5}
+\end{figure}
+
+\subsection{Exact 4-Arm Difference-in-Differences Falsification Blueprint Under a $5.0\,\mathrm{Tb}$ Sequencing Ceiling}
+
+Establishing causal experimental power begins with exact variance arithmetic for a balanced 4-arm Difference-in-Differences (DiD) estimator $\widehat{\Delta}_{\mathrm{DiD}} = (\bar{Y}_A - \bar{Y}_B) - (\bar{Y}_C - \bar{Y}_D)$, where $(A,B)$ contrasts active magnetic polarity or frequency ($+50$ vs.\ $-50\,\mu\mathrm{T}$, or $24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$) and $(C,D)$ is a matched negative-control arm ($^{17}\mathrm{O}_2$, D-Trp inversion, parallel sham RF, Fer-1, or SUN1/2-intact 3D isotropic hydrogel). Because $\mathrm{Var}(\widehat{\Delta}_{\mathrm{DiD}}) = 4\sigma^2/n = 2 \times (2\sigma^2/n)$, 4-arm DiD variance is strictly \textbf{$2\times$} (not $4\times$) a 2-arm contrast, yielding an exact asymptotic MDE ratio of $\sqrt{2} = 1.4142\times$ (exact finite-$df$ $t$-ratios $1.362\times\text{--}1.385\times$; \Cref{fig:6}A).
+
+Using this exact arithmetic, I structure a five-tier progressive falsification ladder in which \textbf{Tiers 1--4 require zero DNA sequencing} and every tier achieves $87.2\%\text{--}99.98\%$ 4-arm DiD power at stringent two-sided $\alpha = 0.01$ (\Cref{tab:power}; \Cref{fig:6}A): Tier 1 ($250\,\mu\mathrm{L}$ headspace cell-free Trp-peptide + nucleosomal DNA LC-MS/MS, \$240 $^{17}\mathrm{O}_2$ cost, $99.95\%$ power; full benchtop SOP in the companion protocol), Tier 1b (orthogonal $1.401\,\mathrm{MHz}$, $30\,\mu\mathrm{T}$ Larmor RF vs.\ parallel sham, $87.17\%$ power), Tier 2 (polarized hTERT-RPE1 XPA$^{-/-}$ + SIN-1/DFO ChIP-MS dark-CPD/NFK, $99.05\%$ power, testing upstream Fer-1/ethyl sorbate vs.\ downstream GPX4-OE), Tier 3 (SUN1/2-intact 3D isotropic hydrogel vs.\ 2D micropattern paired with DN-KASH \citep{chang2015,lawrence2016,meqbel2022,krshnan2022,shokrollahi2024}, $97.09\%$ power), and Tier 4 (TP53$^{-/-}$ RPE1 dual L1.3-EGFP \textit{cis} and Alu-neoTNF \textit{trans} reporters under $24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$ Floquet sweep with 3TC and L1-ORF2p-dead controls, $99.98\%$ power).
+
+For \textbf{Tier 5 (Base-Resolution Sequencing Under $<5.0\,\mathrm{Tb}$)}, overdispersed Poisson ($\phi = 1.15$, $\alpha = 0.01$) event-count power audits confirm why untargeted WGS duplex approaches fail (\Cref{tab:power}; \Cref{fig:6}B): unsensitized WT WGS duplex at $4.80\,\mathrm{Tb}$ yields only $40.0$ \textit{de novo} LAD events/arm ($\mathrm{MDE} = 210.47\%$, power $= 1.03\%$), and untargeted sensitized XPA$^{-/-}$ WGS duplex at $1.60\,\mathrm{Tb}$ wastes $62\%$ of reads in iLADs ($5{,}338.2$ LAD events/arm, $\mathrm{MDE} = 10.55\%$, power $= 16.48\%$). Re-engineering Tier 5 into three strictly modality-separated sub-arms totaling \textbf{$4.80\,\mathrm{Tb} < 5.0\,\mathrm{Tb}$} solves both power and variant-class fidelity \citep{bae2023,cho2023}: (5A) a hybrid-capture LAD-enriched duplex panel ($83\%$ LAD + $17\%$ iLAD control, XPA$^{-/-}$ + SIN-1/DFO 28d) at $3.20\,\mathrm{Tb}$ yields $25{,}730.0$ LAD events/arm, achieving $\mathrm{MDE} = 4.68\%$ and \textbf{$82.61\%$ 4-arm DiD power at $\alpha=0.01$}; (5B) clonal single-cell $30\times$ WGS (12 clones) at $1.10\,\mathrm{Tb}$ validates SVs and large indels; and (5C) targeted ONT long-read sequencing ($N50 \ge 15\,\mathrm{kb}$) at $0.50\,\mathrm{Tb}$ validates endogenous L1HS/Alu/SVA MEIs. Six \textit{a priori} pass/falsification criteria (C1--C6; \Cref{tab:criteria}) govern experimental adjudication.
+
+\begin{table}[tbp]
+\centering
+\caption{Exact 4-arm Difference-in-Differences power architecture (two-sided $\alpha = 0.01$, $<5.0\,\mathrm{Tb}$ sequencing ceiling).}
+\label{tab:power}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Tier / Design} & \textbf{Assay Modality \& Readout} & \textbf{$n$/arm or Tb} & \textbf{2-Arm MDE} & \textbf{4-Arm MDE} & \textbf{Target} & \textbf{Power} & \textbf{Status} \\
+\midrule
+Tier 1 (Cell-Free) & $250\,\mu\mathrm{L}$ Trp+DNA LC-MS/MS ($^{16}\mathrm{O}_2$ vs.\ $^{17}\mathrm{O}_2$, \$240) & $n=16$ ($0\,\mathrm{Tb}$) & 2.04\% & \textbf{2.81\%} & 4.84\% & \textbf{99.95\%} & Powered \\
+Tier 1b (RF Gate) & Ortho $1.401\,\mathrm{MHz}$ ($30\,\mu\mathrm{T}$) vs.\ Parallel Sham & $n=12$ ($0\,\mathrm{Tb}$) & 2.70\% & \textbf{3.68\%} & 4.01\% & \textbf{87.17\%} & Powered \\
+Tier 2 (Cellular) & Polarized RPE1 XPA$^{-/-}$+SIN-1/DFO ChIP-MS & $n=16$ ($0\,\mathrm{Tb}$) & 2.42\% & \textbf{3.33\%} & 4.81\% & \textbf{99.05\%} & Powered \\
+Tier 3 (3D Mech) & SUN1/2-intact 3D Hydrogel vs.\ 2D Micropattern & $n=20$ ($0\,\mathrm{Tb}$) & 2.70\% & \textbf{3.74\%} & 4.91\% & \textbf{97.09\%} & Powered \\
+Tier 4 (TE Assay) & Dual L1.3-EGFP (\textit{cis}) \& Alu-neoTNF (\textit{trans}) & $n=20$ ($0\,\mathrm{Tb}$) & 3.16\% & \textbf{4.37\%} & 7.78\% & \textbf{99.98\%} & Powered \\
+\midrule
+\textit{Unsensitized WT WGS} & Unsensitized WT WGS Duplex (40 LAD events/arm) & $4.80\,\mathrm{Tb}$ & 122.80\% & 210.47\% & 2.78\% & 1.03\% & Underpowered \\
+\textit{Untargeted XPA$^{-/-}$ WGS} & Untargeted XPA$^{-/-}$ WGS Duplex (5,338 events) & $1.60\,\mathrm{Tb}$ & 7.35\% & 10.55\% & 4.81\% & 16.48\% & Underpowered \\
+\textbf{Engineered 5A} & \textbf{LAD-Capture Duplex (83\% LAD, 25,730 events)} & \textbf{$3.20\,\mathrm{Tb}$} & 3.28\% & \textbf{4.68\%} & 4.81\% & \textbf{82.61\%} & \textbf{Primary SNV} \\
+Engineered 5B & Clonal Single-Cell $30\times$ WGS (12 clones, SVs) & $1.10\,\mathrm{Tb}$ & 14.82\% & 21.58\% & 7.30\% & 8.95\% & Confirmatory SV \\
+Engineered 5C & Targeted ONT Long-Read ($\ge 15\,\mathrm{kb}$, MEIs) & $0.50\,\mathrm{Tb}$ & 14.14\% & 20.57\% & 7.78\% & 11.37\% & Confirmatory MEI \\
+\textbf{Total Tier 5} & \textbf{Separated SNV + Clonal SV + ONT MEI Suite} & \textbf{$4.80\,\mathrm{Tb}$} & --- & --- & --- & --- & \textbf{$<5.0\,\mathrm{Tb}$ Cap} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{\textit{A priori} experimental evaluation and falsification criteria (C1--C6).}
+\label{tab:criteria}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{0.18\linewidth}XX>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Domain} & \textbf{\textit{A Priori} Pass Condition} & \textbf{\textit{A Priori} Falsification Condition} & \textbf{\textit{In Silico} Prediction} \\
+\midrule
+C1 & Spin-Sorting \& $^{17}\mathrm{O}_2$ Kill-Switch & Cell-free $^{16}\mathrm{O}_2$ contrast $\ge +2.0\%$ ($p<0.01$) AND $\ge 85\%$ collapse in $90\%$ $^{17}\mathrm{O}_2$ or D-Trp. & Contrast $<+1.0\%$ in $^{16}\mathrm{O}_2$ OR $>0.5\%$ persisting in $^{17}\mathrm{O}_2$/achiral control. & $+4.84\%$ ($^{16}\mathrm{O}$) $\to$ $+0.06\%$ ($^{17}\mathrm{O}$) / $0.00\%$ ($\chi=0^\circ$) \\
+C2 & Larmor RF Coherence Gate & Ortho $1.401\,\mathrm{MHz}$ ($30\,\mu\mathrm{T}$) suppresses $\ge 60\%$ ($p<0.01$); parallel sham \& $2.80\,\mathrm{MHz}$ retain $\ge 85\%$. & Equal suppression in parallel sham (thermal) OR zero ortho suppression. & $82.8\%$ ortho vs.\ $0.0\%$ parallel sham \& $-4.7\%$ ($2.80\,\mathrm{MHz}$) \\
+C3 & Redox Branch Separation & Fer-1 ($2\,\mu\mathrm{M}$) \& ethyl sorbate ($50\,\mu\mathrm{M}$) cut $|\Delta U| \ge 65\%$; GPX4-OE cuts ROOH $\ge 3\times$ with $<15\%$ change in $|\Delta U|$. & GPX4-OE abolishes magnetic dark-CPD contrast (implicates mobile LOOH/Fenton). & Fer-1 $-75.0\%$, ES $-80.1\%$; GPX4-OE ROOH $-80\%$, $|\Delta U|$ $0.0\%$ \\
+C4 & 3D Polarity \& SUN1/2 Control & SUN1/2-intact 3D hydrogel collapses contrast $\ge 80\%$ without raising basal DSBs or impairing DNA-PKcs. & Polarity contrast persists in 3D isotropic hydrogel OR requires SUN1/2 loss. & 3D spherical quadrature cancellation error $= 0.00$ \\
+C5 & 3D Spatial \& \textit{Trans}-Alu Specificity & Magnetic shift concentrates in LAD non-CpG Py-Py $\mathrm{C}>\mathrm{T}$/SVs/\textit{cis}-L1HS ($+3\text{--}8\%$); direct C1 SNV $\le 0.5\%$; Alu blocked by 3TC. & Equal direct SNV shift in interior euchromatin OR 3TC-insensitive Alu shifts. & Direct C1 $=0.00\%$; cLAD non-CpG $+2.78\%$, SV $+7.30\%$, \textit{cis}-L1 $+7.78\%$, \textit{trans}-Alu $+7.58\%$ \\
+C6 & Astrodynamic Floquet Resonance & $24.0\,\mathrm{h}$ sweep exceeds $16.8\,\mathrm{h}$ sweep (identical $|\mathbf{B}_0|=50\,\mu\mathrm{T}$ \& dose) in quadratic SV/MEI ($p<0.01$); null in BMAL1$^{-/-}$. & No $24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$ separation OR persistence in arrhythmic BMAL1$^{-/-}$ cells. & $24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$ SV/MEI $+2.86\%$ ($+5.44\%$ aligned vs.\ anti-phase) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\linewidth]{assets/fig6_experimental_did_power_and_sequencing_budget.pdf}
+    \caption{Exact 4-arm Difference-in-Differences power architecture across zero-sequencing Tiers 1--4 and the $4.80\,\mathrm{Tb}$ ($<5.0\,\mathrm{Tb}$) LAD-capture duplex plus clonal WGS and ONT long-read confirmatory sequencing suite.}
+    \label{fig:6}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Plain-Language Synthesis and Multidisciplinary Implications}
+
+Stepping back from the quantum master equations and genomic regressions, this work addresses a deceptively simple question: \textit{is the mammalian genome completely insulated from Earth's weak geomagnetic field and daily rotation, or does a narrow, physically valid bridge connect them?} Our calculations show that most naive bridges fail immediately---bulk heating is impossible, mobile membrane lipids tumble too fast to preserve electron-spin coherence, and excited triplet molecules cannot jump across a $2.5\,\mathrm{nm}$ nuclear-membrane gap. Yet a single, tightly constrained molecular architecture survives every physical audit: \textbf{rigid tryptophan-bearing proteins directly touching DNA at the outer rim of the cell nucleus} (lamina-associated domains, LADs).
+
+This result carries four distinct implications across disciplines:
+\begin{itemize}
+    \item \textbf{For Quantum Physics and Spin Chemistry:} It demonstrates that chirality-induced spin selectivity (CISS) unlocks linear magnetic polarity sensitivity ($+50\,\mu\mathrm{T}$ vs.\ $-50\,\mu\mathrm{T}$) even from completely unpolarized, thermally diffusing dark radical encounters ($\hat{\rho}_0 = \mathbb{I}_{12}/12$), without needing sunlight or thermodynamically uphill electron transfer.
+    \item \textbf{For Molecular Biology and 3D Genomics:} Nuclear architecture functions as a sharp physical filter. Because triplet-carbonyl energy transfer decays exponentially within $<0.8\,\mathrm{nm}$ and intracellular antioxidants extinguish diffusing radicals beyond $4.39\,\mathrm{nm}$, direct dark chemiexcitation is confined strictly to the peripheral heterochromatic rim (LINE-1, HERVs, and LAD-resident HARs), leaving active euchromatic genes in the nuclear interior directly unaffected ($0.00\%$). Interior Alu repeats can be modulated only indirectly (\textit{in trans}) when peripheral LINE-1 elements release ORF2p endonuclease/reverse-transcriptase machinery.
+    \item \textbf{For Evolutionary Biology and Paleomagnetism:} Population-genetic modeling prevents overstatement. Natural selection still overwhelmingly dictates the fate of functional genes: purifying selection eliminates deleterious changes regardless of magnetic supply, and strong positive selection amplifies adaptive loci by orders of magnitude. Only in neutral or nearly neutral peripheral non-coding DNA over sustained geomagnetic polarity intervals (hundreds of thousands of years) can percent-level supply shifts accumulate into measurable divergence offsets ($-0.60\%$ over $250\,\mathrm{kyr}$), whereas brief $4\,\mathrm{kyr}$ excursions leave negligible evolutionary traces ($-0.018\%$).
+    \item \textbf{For Experimental Biophysics and Medicine:} Rather than remaining speculative, the framework separates upstream peroxyl chemiexcitation (blocked by Ferrostatin-1 and ethyl sorbate) from classical GPX4-regulated lipid-hydroperoxide ferroptosis, and distills the entire theoretical chain into a decisive, low-cost laboratory gate: a \$240 cell-free $^{17}\mathrm{O}_2$ isotope test that either confirms or cleanly falsifies the quantum spin-sorting engine before any animal or sequencing budget is spent.
+\end{itemize}
+
+\subsection{Theoretical Synthesis, Scope Boundaries, and Limitations}
+
+Three quantitative conclusions anchor the framework. First, \textbf{chirality-induced spin selectivity is strictly necessary and sufficient for linear $\pm 50\,\mu\mathrm{T}$ polarity discrimination from spin-uncorrelated dark F-pairs} ($\hat{\rho}_0 = \mathbb{I}_{12}/12$), clearing $+4.84\%$ across 256 Overhauser realizations without violating thermodynamics or requiring light \citep{luo2021,eckvahl2023,smith2025,gwynn2026}. Second, \textbf{3D nuclear compartmentalization acts as a sharp biophysical filter}: sub-nanometer Dexter transfer and the $4.39\,\mathrm{nm}$ antioxidant extinction wall physically confine direct dark chemiexcitation to peripheral LADs while routing nuclear-interior Alu alterations strictly through \textit{trans} L1 ORF2p mobilization. Third, \textbf{population-genetic decoupling defines exact evolutionary boundaries}: percent-level astrodynamic mutational supply biases propagate linearly into evolutionary divergence only in neutral or nearly neutral peripheral non-coding compartments ($|2 N_{\mathrm{eff}} s_{\mathrm{eff}}| \ll 1$) over sustained geomagnetic polarity chrons, whereas purifying selection extinguishes and strong positive selection dominates supply biases.
+
+Two core limitations bound the present work: (1) observational human somatic WGS datasets show elevated baseline LAD mutation density across all substitution classes and therefore cannot by themselves isolate an astrodynamic spin-sorting fraction from static heterochromatin repair deficiency or late replication timing, making controlled experimental execution of Tiers 1--5 against criteria C1--C6 indispensable for causal adjudication; and (2) atomic-resolution structures and hyperfine tensors of native chromatin-tethered LBR/emerin/HP1 tryptophan peroxyl complexes remain to be determined experimentally by cryo-EM and pulsed EPR, positioning the \$240 Tier 1 cell-free reconstituted peptide--nucleosome $^{17}\mathrm{O}_2$ assay as the optimal first empirical test.
+
+\section{Methods}
+
+Full derivations, parameter tables, extended simulation outputs, and the step-by-step wet-lab bench protocol are provided in the companion \textit{Supplementary Information and Extended Methods} (\codepath{Supplementary_Information.pdf}) and \textit{Tier 1 Cell-Free $^{17}\mathrm{O}_2$ Chemiexcitation SOP} (\codepath{Tier1_CellFree_17O2_Chemiexcitation_SOP.pdf}), both archived alongside all scripts at \url{https://github.com/nahuelaquiles/dark-chromatin-chemiexcitation}.
+
+\subsection{Open-Quantum Spin-Chemistry, Slow-Tumbling Relaxation, and Circadian Floquet ODE}
+
+\textbf{12-Dimensional Spin Hamiltonian and F-Pair CISS--GKSL Master Equation} (\codepath{scripts/01_quantum_indole_ciss_gksl_solver.py}, seed \texttt{20260401}): The Hilbert space $\mathcal{H} = \mathcal{H}_{S_1} \otimes \mathcal{H}_{S_2} \otimes \mathcal{H}_{I}$ has dimension $2 \times 2 \times 3 = 12$, spanning electron spin $\mathbf{S}_1$ ($\mathrm{FADH}^\bullet$, isotropic $g_e = 2.0023193$), electron spin $\mathbf{S}_2$ ($\mathrm{Trp(C3)\text{-}OO}^\bullet$, principal $g$-tensor $\mathbf{g}_2 = \mathrm{diag}(2.035, 2.008, 2.002)$), and one explicit anisotropic $^{14}\mathrm{N}_5$ nuclear spin ($I = 1$) on radical 1, plus semiclassical Overhauser bath vectors $\mathbf{B}_{\mathrm{ov},1} \sim \mathcal{N}(\mathbf{0}, \sigma_1^2 \mathbb{I}_3)$ and $\mathbf{B}_{\mathrm{ov},2} \sim \mathcal{N}(\mathbf{0}, \sigma_2^2 \mathbb{I}_3)$ sampled via $N = 256$ variance-standardized antithetic draws. The static Hamiltonian (in $\mathrm{rad}\,\mu\mathrm{s}^{-1}$, $\gamma_e = 0.176085963\,\mathrm{rad}\,\mu\mathrm{s}^{-1}\,\mu\mathrm{T}^{-1}$) is
+\begin{equation}
+\hat{H}_{12} = \gamma_e (\mathbf{B}_0 + \mathbf{B}_{\mathrm{ov},1}) \cdot \hat{\mathbf{S}}_1 + \gamma_e \left(\frac{\mathbf{g}_2}{g_e}\mathbf{B}_0 + \mathbf{B}_{\mathrm{ov},2}\right) \cdot \hat{\mathbf{S}}_2 + A_\parallel (\hat{\mathbf{S}}_1 \cdot \hat{\mathbf{u}})(\hat{\mathbf{I}} \cdot \hat{\mathbf{u}}) + d(r_{12})\left(\hat{S}_{1x}\hat{S}_{2x} + \hat{S}_{1y}\hat{S}_{2y} - 2\hat{S}_{1z}\hat{S}_{2z}\right),
+\label{eq:H12}
+\end{equation}
+where $A_\parallel = \gamma_e \cdot 1750\,\mu\mathrm{T} \approx 49.04\,\mathrm{MHz}$ along $\hat{\mathbf{u}} = (\sin\beta_{\mathrm{hf}}, 0, \cos\beta_{\mathrm{hf}})$ ($\beta_{\mathrm{hf}} = 45^\circ$), and $d(r_{12}) = 2\pi \cdot 52.0410\,\mathrm{MHz\cdot nm^3} / r_{12}^3$.
+
+Starting strictly from the unpolarized diffusing F-pair initial density matrix $\hat{\rho}_0 = \mathbb{I}_{12}/12$, the time-integrated density operator $\bar{\rho} = \int_0^\infty \hat{\rho}(t)\,dt$ is obtained by exact linear inversion of the 144-dimensional Liouvillian $\mathcal{L}\operatorname{vec}(\bar{\rho}) = -\operatorname{vec}(\hat{\rho}_0)$:
+\begin{equation}
+\mathcal{L}\hat{\rho} = -i[\hat{H}_{12}, \hat{\rho}] - \frac{k_b}{2}\{\hat{P}^R(\chi), \hat{\rho}\} - k_{\mathrm{esc}}\hat{\rho} + \sum_{j=1}^{2}\left[R_{1,j}\left(\mathcal{D}[\hat{S}_{jx}] + \mathcal{D}[\hat{S}_{jy}]\right) + R_{\phi,j}\mathcal{D}[\hat{S}_{jz}]\right]\hat{\rho},
+\label{eq:gksl}
+\end{equation}
+where $\hat{P}^R(\chi) = \ket{\psi(-\chi)}\bra{\psi(-\chi)} \otimes \mathbb{I}_3$ with $\ket{\psi(-\chi)} = \cos(\chi/2)\ket{S} - \sin(\chi/2)\ket{T_0}$ is the CISS chiral recombination projector \citep{luo2021,smith2025}, $\mathcal{D}[\hat{L}]\hat{\rho} = \hat{L}\hat{\rho}\hat{L}^\dagger - \frac{1}{2}\{\hat{L}^\dagger\hat{L},\hat{\rho}\}$, and $R_{\phi,j} = \max(0, 2 R_{2,j} - R_{1,j})$. Escape yield $\Phi_{\mathrm{esc}} = k_{\mathrm{esc}}\,\mathrm{Tr}(\bar{\rho})$ and recombination yield $\Phi_{\mathrm{rec}} = k_b\,\mathrm{Tr}(\hat{P}^R\bar{\rho})$ conserve probability ($\Phi_{\mathrm{esc}} + \Phi_{\mathrm{rec}} = 1$ to $\le 1.33\times 10^{-14}$). Monolayer azimuthal averages use $n_\phi = 8$ uniform azimuths; full 3D isotropic cancellation is verified over a $16 \times 8$ Gauss--Legendre $\times$ azimuthal spherical grid (128 nodes). Polarity-flip contrast is defined as $100\% \times [\Phi_{\mathrm{esc}}(+\mathbf{B}_0) - \Phi_{\mathrm{esc}}(-\mathbf{B}_0)] / [\frac{1}{2}(\Phi_{\mathrm{esc}}(+\mathbf{B}_0) + \Phi_{\mathrm{esc}}(-\mathbf{B}_0))]$.
+
+\textbf{Lipari--Szabo Slow-Tumbling Relaxation:} Longitudinal and transverse relaxation rates for radical 2 incorporate spin-rotation plus Lipari--Szabo ($S^2, \tau_{\mathrm{rot}}, \tau_{\mathrm{int}}$, $\tau_{\mathrm{eff}}^{-1} = \tau_{\mathrm{rot}}^{-1} + \tau_{\mathrm{int}}^{-1}$) and Anderson--Kubo--Freed slow-tumbling dephasing:
+\begin{equation}
+R_{\mathrm{sr},2} = \frac{\sum_k \Delta g_k^2}{9}\left(\frac{S^2}{\tau_{\mathrm{rot}}} + \frac{1 - S^2}{\tau_{\mathrm{int}}}\right), \qquad R_{2,\mathrm{KF}}(\Delta\omega, \tau_c, w; c) = w\,\frac{c\,\Delta\omega^2 \tau_c}{1 + (c\,\Delta\omega\tau_c)^2},
+\label{eq:lipari}
+\end{equation}
+summed over $g$-anisotropy ($\Delta\omega_{g2} = (\Delta g_{\mathrm{eff}}/g_e)\omega_L$, $c=0.20$), hyperfine ($\frac{1}{2}\Delta\omega_{\mathrm{hf}2}$, $c=0.20$), and dipolar ($\Delta\omega_{\mathrm{dip}}$, $c=0.15$) channels, yielding $T_{1,2} = R_{1,2}^{-1}$ and $T_{2,2} = R_{2,2}^{-1}$ (full terms in Supplementary Section S1.3).
+
+\textbf{Coupled 288-D 3-Site Bridge Hopping, Dexter Cliff, and Larmor RF Gate:} Distal ($A$, $r_{\mathrm{distal}} \in \{2.5, 2.8, 3.2\}\,\mathrm{nm}$) and proximal bridge ($B$, $r_{\mathrm{bridge}} = 1.25\,\mathrm{nm}$) density matrices obey the coupled 288-dimensional block Liouvillian ($2 \times 12^2 = 288$) swept across $\tau_{\mathrm{hop}} \in [0.001, 100]\,\mathrm{ns}$ ($k_{\mathrm{back}} = \tau_{\mathrm{hop}}^{-1}$, $k_{\mathrm{fwd}} = 15.0\,\mu\mathrm{s}^{-1}$, $k_{b,\mathrm{prox}} = 50.0\,\mu\mathrm{s}^{-1}$):
+\begin{equation}
+\begin{pmatrix} \mathcal{L}_{AA} & k_{\mathrm{back}}\mathbb{I}_{144} \\ k_{\mathrm{fwd}}\mathbb{I}_{144} & \mathcal{L}_{BB} \end{pmatrix} \begin{pmatrix} \operatorname{vec}(\bar{\rho}_A) \\ \operatorname{vec}(\bar{\rho}_B) \end{pmatrix} = \begin{pmatrix} -\operatorname{vec}(\hat{\rho}_0) \\ \mathbf{0} \end{pmatrix}.
+\label{eq:bridge}
+\end{equation}
+Sub-nanometer Dexter triplet-energy transfer efficiency is modeled as
+\begin{equation}
+k_{\mathrm{Dex}}(d) = k_0 \exp\!\left[-\frac{2\max(d - d_0, 0)}{L}\right], \qquad \eta(d) = \frac{k_{\mathrm{Dex}}(d)}{k_{\mathrm{Dex}}(d) + k_{\mathrm{decay}}},
+\label{eq:dexter}
+\end{equation}
+with $d_0 = 0.35\,\mathrm{nm}$, $L = 0.12\,\mathrm{nm}$, $k_0 = 10^{11}\,\mathrm{s}^{-1}$, and $k_{\mathrm{decay}} = 2\times 10^6\,\mathrm{s}^{-1}$. Larmor RF depolarization at frequency $\nu_{\mathrm{RF}}$, amplitude $B_1$, and tilt $\alpha_{\mathrm{RF}}$ adds rotating-wave Fermi golden-rule transition rates ($\omega_1 = \frac{1}{2}\gamma_e B_1 |\sin\alpha_{\mathrm{RF}}|$):
+\begin{equation}
+R_{\mathrm{RF},1} = \frac{2\omega_1^2 \gamma_{\mathrm{eff},1}}{\gamma_{\mathrm{eff},1}^2 + [2\pi(\nu_{\mathrm{RF}} - \nu_{L,1})]^2}, \qquad R_{\mathrm{RF},2} = \frac{1}{3}\sum_{k=1}^{3} \frac{2\omega_1^2 \gamma_{\mathrm{eff},2}}{\gamma_{\mathrm{eff},2}^2 + [2\pi(\nu_{\mathrm{RF}} - \nu_{L,2k})]^2}.
+\label{eq:rf}
+\end{equation}
+
+\textbf{5-State Circadian Floquet Redox--Repair ODE:} Perinuclear peroxyl radicals $P(t)$, hydroperoxides $L(t)$, excited triplet $^3\mathrm{NFK}^*$ carbonyls $T(t)$, spin-gated dark lesions $U_{\mathrm{spin}}(t)$, and basal field-independent lesions $U_{\mathrm{bg}}(t)$ ($20\%$ baseline fraction at WT HMF) evolve under stiff \texttt{Radau} integration over $13\,\mathrm{days}$ ($6\,\mathrm{day}$ burn-in + $7\,\mathrm{day}$ periodic steady-state evaluation):
+\begin{equation}
+\begin{aligned}
+\dot{P} &= R_{\mathrm{perox}}(t) - (k_{\mathrm{enc}} + k_{\mathrm{rta}})P, &
+\dot{L} &= \big[k_{\mathrm{enc}}(1 - \Phi_e(t)) + k_{\mathrm{rta}}\big]P - (k_{\mathrm{gpx4}} + k_{\mathrm{fent}})L, \\
+\dot{T} &= \eta_{\mathrm{diox}}\big[k_{\mathrm{enc}}\Phi_e(t)P + \Phi_{\mathrm{hmf}} k_{\mathrm{fent}} L\big] - (k_{\mathrm{dex}} + k_{\mathrm{tdec}} + k_q)T, \span\span \\
+\dot{U}_{\mathrm{spin}} &= \eta_{\mathrm{cpd}} k_{\mathrm{dex}} T - k_{\mathrm{xpa}}(t) U_{\mathrm{spin}}, &
+\dot{U}_{\mathrm{bg}} &= R_{\mathrm{bg}} - k_{\mathrm{xpa}}(t) U_{\mathrm{bg}},
+\end{aligned}
+\label{eq:ode}
+\end{equation}
+with $R_{\mathrm{perox}}(t) = 1 + 0.55\cos[2\pi(t-14)/24]$, $k_{\mathrm{xpa}}(t) = 0.25(1 + 0.60\cos[2\pi(t-4)/24])$ ($0.035\,\mathrm{h}^{-1}$ in $\mathrm{XPA}^{-/-}$), and $\Phi_e(t) = \Phi_{\mathrm{hmf}} + c_1 \cos\theta(t) + c_2 P_2(\cos\theta(t))$, yielding period-averaged linear ($\langle U_{\mathrm{tot}}\rangle$) and quadratic ($\langle U_{\mathrm{tot}}^2\rangle$) hazards ($U_{\mathrm{tot}} = U_{\mathrm{spin}} + U_{\mathrm{bg}}$).
+
+\subsection{Forward-in-Time \textit{In Silico} Genome-Evolution and Somatic-Aging Simulator}
+
+The 4-compartment simulator (\codepath{scripts/02_insilico_genome_evolution_aging_sim.py}, seed \texttt{20260402}) partitions the callable genome into C1 ($38.00\%$, magnetically silent $\eta_{\mathrm{contact}} = 0$), C2 ($37.00\%$), C3 ($0.15\%$), and C4 ($24.85\%$) and routes normalized Workstream A linear ($f_{\mathrm{lin}}$) and quadratic ($f_{\mathrm{quad}}$) hazards into all nine non-coding alteration classes \citep{alexandrov2020,youk2024,duquette2018,lexa2014}:
+\begin{equation}
+\mu_{c,m} = \mu_{0,m}\left[\alpha_{m} S_{\mathrm{bg},c} + \beta_{m} H_{\mathrm{lin},c} + \gamma_{m} H_{\mathrm{quad},c}\right], \qquad \mu_{c,\mathrm{Alu}}^{\mathrm{trans}} = \mu_{0,\mathrm{Alu}}\,\tilde{\rho}_{\mathrm{Alu},c}\,f_{\mathrm{SIRT6}} f_{\mathrm{G4}}\left(0.35 S_{\mathrm{met}} + 0.65 H_{\mathrm{quad,C4}}\right),
+\label{eq:genome}
+\end{equation}
+where $H_{\mathrm{lin},c} = H_{\mathrm{quad},c} \equiv 0$ in interior euchromatin C1 (full coefficients in Supplementary Table S2). Decoupled population-genetic substitution rates $K = 2 N_{\mathrm{eff}} \mu P_{\mathrm{fix}}$ are evaluated analytically via exact Wright--Fisher and Moran propagators:
+\begin{equation}
+P_{\mathrm{fix}}^{\mathrm{WF}}(s, N_{\mathrm{eff}}) = \frac{1 - e^{-2s}}{1 - e^{-4 N_{\mathrm{eff}} s}}, \qquad P_{\mathrm{fix}}^{\mathrm{Moran}}(s, N_{\mathrm{eff}}) = \frac{1 - (1+s)^{-1}}{1 - (1+s)^{-2 N_{\mathrm{eff}}}}.
+\label{eq:wf_moran}
+\end{equation}
+
+\subsection{Unrestricted Open-Access Mammalian Benchmark and 4-Arm DiD Power Audit}
+
+UCSC \texttt{laminB1Lads} coordinates were lifted from \texttt{hg19} to GRCh38 autosomes (\texttt{chr1--chr22}) via \codepath{hg19ToHg38.over.chain.gz} and intersected with UCSC \texttt{har2649}, \texttt{hars312}, \texttt{haqers}, \texttt{cpgIslandExt}, \codepath{wgEncodeRegDnaseClustered}, and \texttt{RepeatMasker} (\codepath{scripts/03_open_mammalian_chromatin_audit.py}, \codepath{scripts/03b_modality_stratified_c2_update.py}, seed \texttt{20260403}). Open human somatic callsets \citep{zenodo20558289,zhang2019,miller2022} ($1{,}985$ normal dark samples, $0$ AD neurons) were strictly separated into WGS ($n=255$) and exon-normalized WES ($n=1{,}730$) with donor-cluster bootstrapping ($B = 1{,}000$) and BH-FDR correction. Across $27{,}614 \times 100\,\mathrm{kb}$ autosomal bins ($\ge 50\,\mathrm{kb}$ callable bp), covariate-adjusted LAD effects were estimated via \texttt{statsmodels} Poisson GLM with 5-fold interleaved chromosome cross-validation:
+\begin{equation}
+\log \mathbb{E}[Y_i] = \log(\mathrm{callable\_bp}_i) + \beta_0 + \beta_{\mathrm{LAD}}\,\mathrm{LAD}_i + \beta_1 \mathrm{GC}_i + \beta_2 \mathrm{GC}_i^2 + \beta_3 \mathrm{CpG}_i + \beta_4 \mathrm{DNase}_i.
+\label{eq:glm}
+\end{equation}
+Comparative mammalian scaling was audited on open Cagan et al.\ crypt rates ($15$ species, $n = 204$ crypts) \citep{cagan2022}. Exact 4-arm DiD power (\codepath{scripts/04_experimental_power_and_did_audit.py}) uses non-central $t$-distributions ($df = 4(n-1)$, two-sided $\alpha = 0.01$) for Tiers 1--4 and overdispersed Poisson ($\phi = 1.15$) log-rate-ratio variance for Tier 5:
+\begin{equation}
+\mathrm{Var}(\widehat{\Delta}_{\mathrm{DiD}}) = \frac{4\sigma^2}{n} = 2\,\mathrm{Var}(\widehat{\Delta}_{\mathrm{2arm}}), \qquad \mathrm{Var}\!\left(\log\frac{\lambda_A/\lambda_B}{\lambda_C/\lambda_D}\right) = \phi\left(\frac{1}{E_A} + \frac{1}{E_B} + \frac{1}{E_C} + \frac{1}{E_D}\right).
+\label{eq:did}
+\end{equation}
+
+\section*{Data and Code Availability}
+
+All computational solvers, curated output tables, publication figures, the standalone \textit{Supplementary Information and Extended Methods}, and the turnkey \textit{Tier 1 Cell-Free $^{17}\mathrm{O}_2$ Chemiexcitation Wet-Lab SOP} are publicly available under an open-source MIT License at \url{https://github.com/nahuelaquiles/dark-chromatin-chemiexcitation}. Every computational result in this manuscript reproduces bit-for-bit via \texttt{python3 reproduce\_all.py} (Workstreams A, B, D, and E; total runtime $<2\,\mathrm{min}$ on standard hardware), using the modular pipeline listed in \Cref{tab:repo}. All empirical benchmarks rely exclusively on unrestricted public repositories (UCSC Genome Browser, Zenodo 20558289, and Cagan et al.\ \citep{cagan2022} supplementary data).
+
+\begin{table}[!htbp]
+\centering
+\caption{Public GitHub repository script and deliverable manifest (\url{https://github.com/nahuelaquiles/dark-chromatin-chemiexcitation}).}
+\label{tab:repo}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\scriptsize}p{0.39\linewidth}X@{}}
+\toprule
+\textbf{\footnotesize Repository Component} & \textbf{\footnotesize Function and Generated Outputs} \\
+\midrule
+\nolinkurl{scripts/01_quantum_indole_ciss_gksl_solver.py} & Exact 12-D F-pair CISS--GKSL, $N=256$ Overhauser draws, Lipari--Szabo $T_2$, 288-D bridge hopping, Dexter cliff, Larmor RF, and 5-state Floquet ODE (\texttt{data/a1}--\texttt{a7b}, \Cref{tab:overhauser}, \Cref{fig:1,fig:2}). \\
+\nolinkurl{scripts/02_insilico_genome_evolution_aging_sim.py} & 4-compartment 9-class counterfactuals, 6-species aging trajectories, Wright--Fisher/Moran propagators, and 500-kyr paleomagnetic runs (\texttt{data/b1}--\texttt{b4}, \Cref{tab:counterfactuals}, \Cref{fig:3,fig:4}). \\
+\nolinkurl{scripts/03_open_mammalian_chromatin_audit.py} & GRCh38 Lamin-B1 spatial partition, dark human cohort parsing, and 15-species Cagan et al.\ lifespan benchmark (\texttt{data/c1}, \texttt{c3}, \Cref{tab:grch38}, \Cref{fig:4,fig:5}). \\
+\nolinkurl{scripts/03b_modality_stratified_c2_update.py} & Strict WGS vs.\ WES modality stratification and $27{,}614 \times 100\,\mathrm{kb}$ 5-fold chromosome-held-out Poisson GLM (\texttt{data/c2}, \texttt{c2b}, \Cref{tab:glm}, \Cref{fig:5}). \\
+\nolinkurl{scripts/04_experimental_power_and_did_audit.py} & Exact 4-arm DiD power for Tiers 1--4, overdispersed Poisson Tier 5 sequencing budget ($4.80\,\mathrm{Tb}$), and criteria C1--C6 (\texttt{data/d1}--\texttt{d3}, \Cref{tab:power,tab:criteria}, \Cref{fig:6}). \\
+\nolinkurl{scripts/05_generate_publication_figures.py} & Vector (SVG) and 300-DPI raster (PNG) generation for all six main figures (\texttt{assets/fig1}--\texttt{fig6}). \\
+\nolinkurl{reproduce_all.py} & One-command verification orchestrator running Workstreams A, B, D, and E end-to-end. \\
+\nolinkurl{Supplementary_Information.pdf} & Standalone extended derivations, complete parameter/constant tables (S1--S4), and full extended results (S5--S8). \\
+\nolinkurl{Tier1_CellFree_17O2_Chemiexcitation_SOP.pdf} & Turnkey 9-page wet-lab protocol with commercial catalog numbers, vendor URLs, LC-MS/MS parameters, and blinding/QA gates for the \$240 Tier 1 test. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

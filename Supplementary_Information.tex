@@ -1,0 +1,346 @@
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\codepath}[1]{{\small\nolinkurl{#1}}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+
+\title{\textbf{Supplementary Information and Extended Methods}\\[4pt]
+\large Spin-Sorted Dark Chromatin Chemiexcitation Couples Astrodynamic Time Flow to Non-Coding Genomic Variation in Living Mammals}
+
+\author{Nahuel Aquiles Garcia\\
+\small Independent Researcher\\
+\small Public Code, Data, and Wet-Lab SOP Repository:\\
+\small \url{https://github.com/nahuelaquiles/dark-chromatin-chemiexcitation}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\vspace{6pt}
+\hrule
+\vspace{10pt}
+
+\section{Extended Mathematical Derivations and Numerical Verification}
+
+\subsection{12-Dimensional Spin-Operator Basis and F-Pair Initial Condition}
+
+The open-quantum spin-sorting model (\codepath{scripts/01_quantum_indole_ciss_gksl_solver.py}, random seed \texttt{20260401}) represents an encountering dark radical pair $[\mathrm{FADH}^\bullet({}^{14}\mathrm{N}_5)\cdots \mathrm{Trp(C3)\text{-}OO}^\bullet]$ on the tensor-product Hilbert space $\mathcal{H} = \mathcal{H}_{S_1} \otimes \mathcal{H}_{S_2} \otimes \mathcal{H}_I$ of dimension $d = 2 \times 2 \times 3 = 12$. The electron spin-$1/2$ operators $\hat{\mathbf{S}}_1, \hat{\mathbf{S}}_2$ use standard Pauli matrices $\hat{S}_\alpha = \frac{1}{2}\sigma_\alpha$, and the $^{14}\mathrm{N}_5$ spin-$1$ nuclear operators $\hat{\mathbf{I}}$ use the canonical $3\times 3$ angular-momentum representation:
+\begin{equation}
+\hat{I}_x = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+\hat{I}_y = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{pmatrix}, \qquad
+\hat{I}_z = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}.
+\end{equation}
+Because dark, thermally diffusing radicals encounter one another without prior photoexcitation or spin-correlated geminate electron transfer, the initial state is fixed strictly to the maximally mixed uncorrelated F-pair density operator
+\begin{equation}
+\hat{\rho}_0 = \frac{1}{12}\,\mathbb{I}_{12}, \qquad \mathrm{Tr}(\hat{\rho}_0) = 1.
+\end{equation}
+In the two-electron $\{ \ket{\uparrow\uparrow}, \ket{\uparrow\downarrow}, \ket{\downarrow\uparrow}, \ket{\downarrow\downarrow} \}$ basis, the singlet and $T_0$ triplet basis vectors are $\ket{S} = (\ket{\uparrow\downarrow} - \ket{\downarrow\uparrow})/\sqrt{2}$ and $\ket{T_0} = (\ket{\uparrow\downarrow} + \ket{\downarrow\uparrow})/\sqrt{2}$. Chirality-Induced Spin Selectivity (CISS) mixes singlet and $T_0$ during recombination through the chiral projection angle $\chi \in [0^\circ, 90^\circ]$ \citep{luo2021,fay2021,smith2025}:
+\begin{equation}
+\ket{\psi(-\chi)} = \cos\!\left(\frac{\chi}{2}\right)\ket{S} - \sin\!\left(\frac{\chi}{2}\right)\ket{T_0}, \qquad \hat{P}^R(\chi) = \ket{\psi(-\chi)}\bra{\psi(-\chi)} \otimes \mathbb{I}_3.
+\end{equation}
+For $\chi = 0^\circ$ (achiral limit), $\hat{P}^R(0) = \ket{S}\bra{S}\otimes\mathbb{I}_3$, which is strictly even under $\mathbf{B}_0 \to -\mathbf{B}_0$ inversion and produces identically zero polarity-flip contrast ($+3.75 \times 10^{-15}\%$ numerically).
+
+\subsection{Exact Liouville-Space Vectorization, Trace Conservation, and 3D Spherical Quadrature}
+
+Using row-major vectorization $\operatorname{vec}(AXB) = (A \otimes B^T)\operatorname{vec}(X)$, the coherent commutator, Haberkorn recombination anticommutator, and GKSL Lindblad dissipators take exact $144 \times 144$ matrix forms:
+\begin{align}
+\mathcal{L}_H &= -i\left(\hat{H}_{12} \otimes \mathbb{I}_{12} - \mathbb{I}_{12} \otimes \hat{H}_{12}^T\right), \\
+\mathcal{L}_{\mathrm{rec}} &= -\frac{k_b}{2}\left(\hat{P}^R \otimes \mathbb{I}_{12} + \mathbb{I}_{12} \otimes (\hat{P}^R)^T\right), \\
+\mathcal{D}[\hat{L}] &= \hat{L} \otimes \hat{L}^* - \frac{1}{2}\left(\hat{L}^\dagger\hat{L} \otimes \mathbb{I}_{12} + \mathbb{I}_{12} \otimes (\hat{L}^\dagger\hat{L})^T\right).
+\end{align}
+Integrating $\dot{\hat{\rho}}(t) = \mathcal{L}\hat{\rho}(t)$ over $t \in [0,\infty)$ with $\lim_{t\to\infty}\hat{\rho}(t) = 0$ (guaranteed by $k_{\mathrm{esc}} > 0$) yields the exact linear system $\mathcal{L}\operatorname{vec}(\bar{\rho}) = -\operatorname{vec}(\hat{\rho}_0)$ with $\bar{\rho} = \int_0^\infty \hat{\rho}(t)\,dt$. Because $\mathrm{Tr}(\mathcal{L}_H \bar{\rho}) = \mathrm{Tr}(\mathcal{D}[\hat{L}]\bar{\rho}) = 0$, taking the trace of $\mathcal{L}\bar{\rho} = -\hat{\rho}_0$ gives the exact probability conservation identity
+\begin{equation}
+\Phi_{\mathrm{esc}} + \Phi_{\mathrm{rec}} = k_{\mathrm{esc}}\mathrm{Tr}(\bar{\rho}) + k_b\mathrm{Tr}(\hat{P}^R \bar{\rho}) = \mathrm{Tr}(\hat{\rho}_0) = 1.
+\end{equation}
+Across all 60 sweep configurations, 256 Overhauser realizations, 174 Lipari--Szabo grid points, and 33 3-site bridge configurations, $\max |\Phi_{\mathrm{esc}} + \Phi_{\mathrm{rec}} - 1| = 1.332 \times 10^{-14}$.
+
+To verify exact odd-parity spherical cancellation in unoriented 3D isotropic media (governing Tier 3 3D hydrogel controls), $\Phi_{\mathrm{esc}}(\hat{\mathbf{n}})$ is integrated over the unit sphere using a $16 \times 8$ tensor-product Gauss--Legendre ($\cos\theta \in [-1,1]$, weights $w_i$) $\times$ uniform azimuthal ($\phi_j = 2\pi j / 8$) 128-node quadrature grid:
+\begin{equation}
+\langle \Phi_{\mathrm{esc}}(+\mathbf{B}_0) - \Phi_{\mathrm{esc}}(-\mathbf{B}_0) \rangle_{S^2} = \frac{1}{16}\sum_{i=1}^{16}\sum_{j=0}^{7} w_i \left[\Phi_{\mathrm{esc}}(+\mathbf{B}_0(\theta_i,\phi_j)) - \Phi_{\mathrm{esc}}(-\mathbf{B}_0(\theta_i,\phi_j))\right] = 0.00.
+\end{equation}
+For the $N = 256$ semiclassical Overhauser bath averages, 128 independent 3D standard-normal draws $\mathbf{z}_1, \mathbf{z}_2 \in \mathbb{R}^{128 \times 3}$ are paired with their exact negatives ($-\mathbf{z}_1, -\mathbf{z}_2$) and standardized per coordinate to unit variance, eliminating Monte Carlo mean drift while stratifying uniformly across 8 planar monolayer azimuths (32 draws per azimuth).
+
+\subsection{Full Lipari--Szabo and Anderson--Kubo--Freed Slow-Tumbling Relaxation}
+
+For the peroxyl radical ($\mathrm{Trp(C3)\text{-}OO}^\bullet$, principal $g$-values $[2.035, 2.008, 2.002]$, $\sum \Delta g_k^2 = 1.102 \times 10^{-3}$, $\Delta g_\parallel = +0.030$, $\Delta g_{\mathrm{rhomb}} = +0.006$, $\Delta g_{\mathrm{eff}} = \sqrt{\Delta g_\parallel^2 + \frac{3}{4}\Delta g_{\mathrm{rhomb}}^2} = 0.03045$), the Lipari--Szabo spectral density with order parameter $S^2$, global rotational correlation time $\tau_{\mathrm{rot}}$, internal libration time $\tau_{\mathrm{int}}$, and $\tau_{\mathrm{eff}} = (\tau_{\mathrm{rot}}^{-1} + \tau_{\mathrm{int}}^{-1})^{-1}$ is
+\begin{equation}
+J_{\mathrm{LS}}(\omega) = \frac{2}{5}\left[\frac{S^2 \tau_{\mathrm{rot}}}{1 + (\omega \tau_{\mathrm{rot}})^2} + \frac{(1 - S^2)\tau_{\mathrm{eff}}}{1 + (\omega \tau_{\mathrm{eff}})^2}\right].
+\end{equation}
+With $\omega_L = \gamma_e \max(B_0, 0.5\,\mu\mathrm{T})$, $\Delta\omega_{g2} = (\Delta g_{\mathrm{eff}}/g_e)\omega_L$, $\Delta\omega_{\mathrm{hf}2} = 2\pi\cdot 1.4\,\mathrm{MHz}$, and $\Delta\omega_{\mathrm{dip}} = 2\pi\cdot 0.25\,D(r_{12})$, the longitudinal and transverse relaxation rates (in $\mu\mathrm{s}^{-1}$) are:
+\begin{align}
+R_{1,\mathrm{aniso},2} &= \frac{1}{6}\left(\Delta\omega_{g2}^2 + 0.25\,\Delta\omega_{\mathrm{hf}2}^2 + 0.15\,\Delta\omega_{\mathrm{dip}}^2\right)J_{\mathrm{LS}}(\omega_L), \\
+R_{2,\mathrm{aniso},2} &= \sum_{(\Delta\omega, c) \in \{(\Delta\omega_{g2},0.20),\,(\frac{1}{2}\Delta\omega_{\mathrm{hf}2},0.20),\,(\Delta\omega_{\mathrm{dip}},0.15)\}} \left[R_{2,\mathrm{KF}}(\Delta\omega,\tau_{\mathrm{rot}},S^2;c) + R_{2,\mathrm{KF}}(\Delta\omega,\tau_{\mathrm{eff}},1-S^2;c)\right], \\
+R_{1,2} &= R_{\mathrm{sr},2} + R_{1,\mathrm{aniso},2} + 0.05, \qquad R_{2,2} = \max\!\left(R_{1,2},\,R_{\mathrm{sr},2} + \frac{1}{2}R_{1,\mathrm{aniso},2} + R_{2,\mathrm{aniso},2} + 0.05\right).
+\end{align}
+Radical 1 ($\mathrm{FADH}^\bullet$, $S^2_1 = \min(0.95,\max(S^2, 0.70))$, $\Delta\omega_{\mathrm{hf}1} = 2\pi\cdot 0.25\cdot 49.0\,\mathrm{MHz}$) follows the analogous relaxation equations with $R_{1,\mathrm{base},1} = 0.20\,\mu\mathrm{s}^{-1}$. In contrast, the naive extreme-narrowing Atkins--Kivelson benchmark sets $R_{1,2}^{\mathrm{AK}} = R_{2,2}^{\mathrm{AK}} = (\sum \Delta g_k^2 / 9)/\tau_{\mathrm{rot}} + 0.05$, completely missing the intermediate-tumbling $T_2$ valley ($\tau_{\mathrm{rot}} \in [0.01, 10]\,\mu\mathrm{s}$).
+
+\subsection{Coupled 288-D 3-Site Bridge-Hopping Liouvillian}
+
+In the 3-site bridge hopping calculation (\texttt{solve\_3site\_bridge\_hopping}), the distal encounter state $A$ ($r_{\mathrm{distal}} \in \{2.5, 2.8, 3.2\}\,\mathrm{nm}$) hops reversibly to a proximal chiral recombination bridge $B$ ($r_{\mathrm{bridge}} = 1.25\,\mathrm{nm}$, dipolar coupling $d_B = 2\pi \cdot 52.0410 / 1.25^3\,\mathrm{rad}\,\mu\mathrm{s}^{-1}$) at forward rate $k_{\mathrm{fwd}} = 15.0\,\mu\mathrm{s}^{-1}$ and back-hopping rate $k_{\mathrm{back}} = \tau_{\mathrm{hop}}^{-1}$ ($\tau_{\mathrm{hop}} \in [0.001, 100]\,\mathrm{ns}$):
+\begin{align}
+\mathcal{L}_{AA} &= \mathcal{L}_{H_A} + \mathcal{D}_{\mathrm{rel}} - (k_{\mathrm{esc}} + k_{\mathrm{fwd}})\mathbb{I}_{144}, & \mathcal{L}_{AB} &= k_{\mathrm{back}}\mathbb{I}_{144}, \\
+\mathcal{L}_{BA} &= k_{\mathrm{fwd}}\mathbb{I}_{144}, & \mathcal{L}_{BB} &= \mathcal{L}_{H_B} + \mathcal{D}_{\mathrm{rel}} + k_{b,\mathrm{prox}}\mathcal{L}_{\mathrm{rec}}(\hat{P}^R) - k_{\mathrm{back}}\mathbb{I}_{144},
+\end{align}
+with $k_{b,\mathrm{prox}} = 50.0\,\mu\mathrm{s}^{-1}$, $k_{\mathrm{esc}} = 0.5\,\mu\mathrm{s}^{-1}$, and total probability conservation $\Phi_{\mathrm{esc}} + \Phi_{\mathrm{rec}} = k_{\mathrm{esc}}\mathrm{Tr}(\bar{\rho}_A) + k_{b,\mathrm{prox}}\mathrm{Tr}(\hat{P}^R\bar{\rho}_B) = 1$.
+
+\subsection{Exact 4-Arm Difference-in-Differences Variance and Sequencing Power Derivation}
+
+For four balanced experimental arms $A, B, C, D$ each with $n$ independent biological replicates and within-arm variance $\sigma^2$, the 2-arm contrast $\widehat{\Delta}_{\mathrm{2arm}} = \bar{Y}_A - \bar{Y}_B$ has variance $2\sigma^2/n$, whereas the 4-arm DiD estimator $\widehat{\Delta}_{\mathrm{DiD}} = (\bar{Y}_A - \bar{Y}_B) - (\bar{Y}_C - \bar{Y}_D)$ has exact variance
+\begin{equation}
+\mathrm{Var}(\widehat{\Delta}_{\mathrm{DiD}}) = \frac{\sigma^2}{n} + \frac{\sigma^2}{n} + \frac{\sigma^2}{n} + \frac{\sigma^2}{n} = \frac{4\sigma^2}{n} = 2\,\mathrm{Var}(\widehat{\Delta}_{\mathrm{2arm}}).
+\end{equation}
+Hence the asymptotic standard-error and MDE ratio is $\sqrt{2} \approx 1.414214\times$ (not $2\times$). Because the 4-arm pooled error has $df_4 = 4(n-1)$ degrees of freedom compared to $df_2 = 2(n-1)$ for a 2-arm test, the exact finite-sample $t$-distribution MDE ratio is slightly tighter than $\sqrt{2}$ ($1.362\times\text{--}1.385\times$ across $n \in [12, 20]$ at two-sided $\alpha = 0.01$, $80\%$ power). For sequencing event counts (Tier 5), with overdispersion $\phi = 1.15$ and expected LAD events $E_k$ per arm, the log-rate-ratio DiD estimator $\widehat{\theta}_{\mathrm{DiD}} = \log(\hat{\lambda}_A/\hat{\lambda}_B) - \log(\hat{\lambda}_C/\hat{\lambda}_D)$ has variance $\mathrm{Var}(\widehat{\theta}_{\mathrm{DiD}}) = \phi\sum_{k\in\{A,B,C,D\}} E_k^{-1} \approx 4\phi / E_{\mathrm{arm}}$, yielding $\mathrm{MDE}_{4\mathrm{arm}} = 100\% \times (\exp[(z_{1-\alpha/2} + z_{1-\beta})\sqrt{4\phi/E_{\mathrm{arm}}}] - 1)$.
+
+\section{Complete Model Parameter and Constant Reference Tables}
+
+\begin{table}[h!]
+\centering
+\caption{Workstream A physical constants, spin-chemistry parameters, and 5-state circadian Floquet ODE rate constants (\texttt{scripts/01\_quantum\_indole\_ciss\_gksl\_solver.py}).}
+\label{tab:s1}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}p{0.23\linewidth}X@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Physical Meaning / Basis} \\
+\midrule
+$\gamma_e$ & $0.176085963\,\mathrm{rad}\,\mu\mathrm{s}^{-1}\,\mu\mathrm{T}^{-1}$ & Free-electron gyromagnetic ratio ($g_e = 2.0023193$). \\
+$D_0$ & $52.0410\,\mathrm{MHz\cdot nm^3}$ & Point-dipole coupling constant $D(r_{12}) = D_0 / r_{12}^3$. \\
+$\mathbf{g}_{\mathrm{peroxyl}}$ & $[2.035, 2.008, 2.002]$ & Principal $g$-tensor of $\mathrm{Trp(C3)\text{-}OO}^\bullet$ ($\Delta g_{\mathrm{eff}} = 0.03045$). \\
+$A_\parallel$ ($^{14}\mathrm{N}_5$, $I=1$) & $\gamma_e \cdot 1750\,\mu\mathrm{T}$ ($49.04\,\mathrm{MHz}$) & Axial hyperfine coupling on $\mathrm{FADH}^\bullet$ tilted at $\beta_{\mathrm{hf}} = 45^\circ$. \\
+Overhauser $\sigma_1 / \sigma_2$ & $0.45 / 0.05\,\mathrm{mT}$ (Ref) & Reference-Probe $^{16}\mathrm{O}_2$ asymmetry ($2.0, 5.0\,\mathrm{mT}$ for $^{17}\mathrm{O}_2$; $0.45\,\mathrm{mT}$ sym.). \\
+Rigid pocket ($\tau_{\mathrm{rot}}, S^2, \tau_{\mathrm{int}}$) & $25.0\,\mu\mathrm{s}, 0.90, 2.0\,\mathrm{ns}$ & Chromatin-contacting protein-indole ($T_1=17.31\,\mu\mathrm{s}, T_2=1.86\,\mu\mathrm{s}$). \\
+Retired PUFA ($\tau_{\mathrm{rot}}, S^2, k_{\mathrm{esc}}$) & $1.0\,\mathrm{ns}, 0.15, 25.0\,\mu\mathrm{s}^{-1}$ & Mobile fluid-bilayer acyl-chain peroxyl ($T_2 = 0.465\,\mu\mathrm{s}$). \\
+Dexter ($d_0, L, k_0, k_{\mathrm{decay}}$) & $0.35\,\mathrm{nm}, 0.12\,\mathrm{nm}, 10^{11}\,\mathrm{s}^{-1}, 2\times 10^6\,\mathrm{s}^{-1}$ & Sub-nanometer $^3\mathrm{NFK}^* \to \mathrm{DNA}$ triplet-energy transfer cliff. \\
+ODE $k_{\mathrm{enc}}, k_{\mathrm{dex}}, k_{\mathrm{tdec}}$ & $10.0, 50.0, 12.0\,\mathrm{h}^{-1}$ & Encounter, Dexter transfer, and intrinsic $^3\mathrm{NFK}^*$ decay rates. \\
+ODE $k_{\mathrm{rta}}, k_{\mathrm{gpx4}}, k_{\mathrm{fent}}, k_q$ & $30.0, 8.0, 0.65, 250.0\,\mathrm{h}^{-1}$ & Scaled by Fer-1, GPX4, iron-Fenton, and ethyl sorbate indicators. \\
+ODE $\eta_{\mathrm{diox}}, \eta_{\mathrm{cpd}}, \mathrm{bg\_frac}$ & $0.25, 0.40, 0.20$ & Dioxetane yield, CPD formation efficiency, basal background fraction. \\
+ODE integration & $6\,\mathrm{d}$ burn-in $+ 7\,\mathrm{d}$ eval & Stiff \texttt{Radau} solver ($\mathrm{rtol}=10^{-8}, \mathrm{atol}=10^{-10}$), 96 steps/day. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Workstream B 4-compartment nuclear architecture parameters and baseline euchromatic mutation rates (\texttt{scripts/02\_insilico\_genome\_evolution\_aging\_sim.py}).}
+\label{tab:s2}
+\footnotesize
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Compartment} & \textbf{Frac.} & \textbf{$d_{\mathrm{INM}}$ (nm)} & \textbf{Contact} & \textbf{CpG} & \textbf{Dipyr} & \textbf{HAR} & \textbf{Alu / L1} & \textbf{NER Eff.} \\
+\midrule
+C1 Interior Euchromatin & 0.3800 & 450.0 & 0.00 & 1.35 & 0.92 & 0.72 & 0.68 / 0.14 & 1.30 \\
+C2 Peripheral cLAD Deserts & 0.3700 & 0.55 & 1.00 & 0.78 & 1.12 & 0.00 & 0.20 / 0.42 & 0.72 \\
+C3 LAD HARs/HAQERs & 0.0015 & 0.62 & 0.92 & 0.95 & 1.08 & 0.28 & 0.02 / 0.04 & 0.80 \\
+C4 Constitutive Het (L1/HERV) & 0.2485 & 0.58 & 0.96 & 0.82 & 1.10 & 0.00 & 0.10 / 0.40 & 0.68 \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+\raggedright\scriptsize
+\textbf{Baseline C1 euchromatic supply rates ($\mu_{0,m}$, events $\mathrm{Gb}^{-1}\,\mathrm{yr}^{-1}$):} non-CpG $\mathrm{C}>\mathrm{T}$ $= 1.10$; CpG $\mathrm{C}>\mathrm{T}$ $= 2.15$; $\mathrm{CC}>\mathrm{TT}$ DBS $= 0.012$; $\mathrm{C}>\mathrm{A}$ ox $= 0.85$; ID8/ID6 indels $= 0.22$; tandem/segmental duplications $= 0.018$; SV rearrangements $= 0.015$; \textit{cis} L1/SVA/HERV $= 0.008$; \textit{trans} Alu MEI $= 0.004$. Class weights $(\alpha_m, \beta_m, \gamma_m)$: non-CpG $(0.62, 0.68, 0)$, CpG $(0.85, 0.24, 0)$, $\mathrm{CC}>\mathrm{TT}$ $(0.22, 1.85, 0)$, $\mathrm{C}>\mathrm{A}$ $(0.68, 0.52, 0)$, ID8/ID6 $(0.55, 0.30, 0.45)$, TandDup $(0.45, 0, 0.85)$, SV $(0.45, 0, 0.82)$, \textit{cis}-L1 $(0.35, 0, 0.85)$. Late-replication background multiplier $= 1.18$ outside C1; $\mathrm{XPA}^{-/-}$ multiplier $= 5.8$; photolyase light CPD clearance $= 0.15$; SIRT6 lock factor $= 0.12$; L1 3'-UTR G4 KO factor $= 0.22$.
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Workstream B cross-species aging parameterization and end-of-lifespan outputs (Diurnal $24\,\mathrm{h}$ aligned regime). Note: \texttt{metab\_scale} is calibrated to inverse-lifespan allometry ($\sim (80/T_{\max})^{0.88}$) for calibration consistency against Cagan et al.\ \citep{cagan2022}.}
+\label{tab:s3}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Species} & $T_{\max}$ (yr) & $G_{\mathrm{dip}}$ (Gb) & \textbf{Photolyase} & \textbf{Metab.} & \textbf{NER} & \textbf{SNV/yr} & \textbf{EOL SNV} & \textbf{$R_{\mathrm{LAD/Eu}}^{\mathrm{nonCpG}}$} & \textbf{$R_{\mathrm{LAD/Eu}}^{\mathrm{CC>TT}}$} \\
+\midrule
+\textit{Mus musculus} & 2.5 & 5.3 & No & 17.80 & 0.72 & 529.14 & 1,521.3 & 4.047 & 21.450 \\
+\textit{Rattus norvegicus} & 3.5 & 5.5 & No & 12.60 & 0.78 & 377.12 & 1,517.9 & 3.846 & 19.911 \\
+\textit{Canis lupus familiaris} & 12.0 & 4.8 & No & 4.20 & 0.90 & 104.32 & 1,439.6 & 3.525 & 17.448 \\
+\textit{Heterocephalus glaber} & 30.0 & 4.9 & No & 1.95 & 1.15 & 45.84 & 1,581.4 & 3.071 & 13.967 \\
+\textit{Homo sapiens} & 80.0 & 6.0 & No & 1.00 & 1.00 & 30.01 & 2,760.6 & 3.316 & 15.846 \\
+\textit{Danio rerio} (Dark) & 4.0 & 2.8 & Yes (off) & 10.50 & 0.85 & 155.14 & 713.6 & 3.648 & 18.389 \\
+\textit{Danio rerio} (Light) & 4.0 & 2.8 & Yes (on) & 10.50 & 0.85 & 109.19 & 502.3 & 1.768 & 3.979 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Workstream D experimental power and sequencing budget assumptions (\texttt{scripts/04\_experimental\_power\_and\_did\_audit.py}).}
+\label{tab:s4}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}p{0.20\linewidth}X@{}}
+\toprule
+\textbf{Tier / Parameter} & \textbf{Value} & \textbf{Experimental Design Justification} \\
+\midrule
+Significance / Power & $\alpha = 0.01$, $1-\beta = 0.80$ & Two-sided stringent threshold across all 4-arm DiD tiers. \\
+Tier 1 CV / $n$ / $^{17}\mathrm{O}_2$ & $1.6\%$, $n=16$, \$240 & $250\,\mu\mathrm{L}$ headspace LC-MS/MS dCPD/NFK (64 vials total). \\
+Tier 1b CV / $n$ & $1.8\%$, $n=12$ & Orthogonal vs.\ parallel sham $1.401\,\mathrm{MHz}$, $B_1 = 30\,\mu\mathrm{T}$ RF (48 vials). \\
+Tier 2 CV / $n$ & $1.9\%$, $n=16$ & Polarized RPE1 $\mathrm{XPA}^{-/-}$ + $25\,\mu\mathrm{M}$ SIN-1 + $50\,\mu\mathrm{M}$ DFO ChIP-MS. \\
+Tier 3 CV / $n$ & $2.4\%$, $n=20$ & SUN1/2-intact 3D isotropic hydrogel vs.\ 2D micropattern IF foci. \\
+Tier 4 CV / $n$ & $2.8\%$, $n=20$ & Dual L1.3-EGFP (\textit{cis}) \& Alu-neoTNF (\textit{trans}) flow/G418 assay. \\
+Tier 5 Poisson $\phi$ / Ceiling & $\phi = 1.15$, $<5.0\,\mathrm{Tb}$ & Engineered total $3.20 + 1.10 + 0.50 = 4.80\,\mathrm{Tb}$ ($83\%$ LAD capture in 5A). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Extended Numerical Results Tables}
+
+\begin{table}[!htbp]
+\centering
+\caption{Lipari--Szabo slow-tumbling $T_2$ dephasing valley and rigid chromatin recovery across order parameters $S^2 \in [0.15, 0.95]$ (extracted from \codepath{data/a3_slow_tumbling_t2_lipari_szabo_map.csv}).}
+\label{tab:s5}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$S^2$ & \textbf{Min $T_2$ in $[0.01,10]\,\mu\mathrm{s}$} & \textbf{Min Flip in $[0.01,10]\,\mu\mathrm{s}$} & \textbf{Flip at $\tau=10\,\mu\mathrm{s}$} & \textbf{$T_2$ at $\tau=10\,\mu\mathrm{s}$} & \textbf{Flip at $\tau=100\,\mu\mathrm{s}$} & \textbf{Naive AK ($\tau=100\,\mu\mathrm{s}$)} \\
+\midrule
+0.15 & $0.3105\,\mu\mathrm{s}$ ($\tau=0.562\,\mu\mathrm{s}$) & $2.925\%$ ($\tau=0.100\,\mu\mathrm{s}$) & $3.937\%$ & $0.433\,\mu\mathrm{s}$ & $3.944\%$ & $6.131\%$ \\
+0.40 & $0.3003\,\mu\mathrm{s}$ ($\tau=0.562\,\mu\mathrm{s}$) & $3.837\%$ ($\tau=0.100\,\mu\mathrm{s}$) & $5.309\%$ & $1.115\,\mu\mathrm{s}$ & $5.562\%$ & $6.131\%$ \\
+0.65 & $0.2002\,\mu\mathrm{s}$ ($\tau=0.562\,\mu\mathrm{s}$) & $3.753\%$ ($\tau=0.100\,\mu\mathrm{s}$) & $5.219\%$ & $0.961\,\mu\mathrm{s}$ & $5.727\%$ & $6.131\%$ \\
+0.80 & $0.1697\,\mu\mathrm{s}$ ($\tau=0.562\,\mu\mathrm{s}$) & $3.480\%$ ($\tau=0.100\,\mu\mathrm{s}$) & $5.310\%$ & $0.975\,\mu\mathrm{s}$ & $6.007\%$ & $6.131\%$ \\
+0.90 & $0.1513\,\mu\mathrm{s}$ ($\tau=0.562\,\mu\mathrm{s}$) & $3.157\%$ ($\tau=0.100\,\mu\mathrm{s}$) & $5.188\%$ & $0.882\,\mu\mathrm{s}$ & $5.950\%$ & $6.131\%$ \\
+0.95 & $0.1435\,\mu\mathrm{s}$ ($\tau=0.562\,\mu\mathrm{s}$) & $3.007\%$ ($\tau=0.100\,\mu\mathrm{s}$) & $5.126\%$ & $0.841\,\mu\mathrm{s}$ & $5.920\%$ & $6.131\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete 15-edit $\times$ 9-class counterfactual primary shift matrix (\%) from \codepath{data/b1_insilico_counterfactual_edits_all_classes.csv}. Direct C1 interior euchromatin shift is identically $0.000\%$ for all non-\textit{trans}-Alu classes across all 15 edits.}
+\label{tab:s6}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Edit ID} & \textbf{nonCpG} & \textbf{CpG} & \textbf{CC$>$TT} & \textbf{C$>$A ox} & \textbf{ID8/ID6} & \textbf{TandDup} & \textbf{SV} & \textbf{Cis-L1} & \textbf{Trans-Alu} \\
+\midrule
+E1a WT Perp ($+50$ vs.\ $-50\,\mu\mathrm{T}$) & 2.776 & 1.340 & 4.460 & 2.475 & 5.353 & 7.367 & 7.297 & 7.780 & 7.576 \\
+E1b WT Floquet ($24.0\,\mathrm{h}$ vs.\ $16.8\,\mathrm{h}$) & 0.621 & 0.300 & 0.998 & 0.554 & 1.463 & 2.120 & 2.100 & 2.239 & 2.180 \\
+E1c WT $+50\,\mu\mathrm{T}$ vs.\ HMF & 1.921 & 0.929 & 3.077 & 1.713 & 3.711 & 5.100 & 5.052 & 5.383 & 5.243 \\
+E2 Tether Detach ($>4.39\,\mathrm{nm}$) & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+E3 5mCpG Ablation & 2.776 & 1.340 & 4.460 & 2.475 & 5.353 & 7.367 & 7.297 & 7.780 & 7.576 \\
+E4 $^{17}\mathrm{O}_2$ Kill-Switch ($5\,\mathrm{mT}$) & 0.028 & 0.013 & 0.045 & 0.025 & 0.053 & 0.072 & 0.071 & 0.076 & 0.074 \\
+E5a Achiral ($\chi = 0^\circ$) & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+E5b Retired Mobile PUFA Raft & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+E6a XPA$^{-/-}$ Knockout & 4.333 & 3.364 & 4.823 & 4.196 & 8.261 & 9.636 & 9.625 & 9.699 & 9.669 \\
+E6b SIRT6 Locked 5'-UTR & 2.776 & 1.340 & 4.460 & 2.475 & 5.353 & 7.367 & 7.297 & 7.780 & 7.576 \\
+E6c L1 3'-UTR G4 KO & 2.776 & 1.340 & 4.460 & 2.475 & 5.353 & 7.367 & 7.297 & 7.780 & 7.576 \\
+E6d Fer-1 Upstream RTA & 1.063 & 0.403 & 2.520 & 0.896 & 1.406 & 1.900 & 1.852 & 2.223 & 2.055 \\
+E6e GPX4-OE Downstream & 2.776 & 1.340 & 4.460 & 2.475 & 5.353 & 7.367 & 7.297 & 7.780 & 7.576 \\
+E6f Ethyl Sorbate $^3\mathrm{NFK}^*$ Q & 0.877 & 0.324 & 2.191 & 0.735 & 1.097 & 1.427 & 1.388 & 1.688 & 1.552 \\
+E7 Excursion ($-90\%\,B$) vs.\ Dipole & 0.697 & 0.336 & 1.121 & 0.621 & 1.590 & 2.287 & 2.265 & 2.415 & 2.352 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete 15-species mammalian colonic-crypt empirical benchmark ($n = 204$ crypts; Cagan et al.\ \citep{cagan2022}) from \codepath{data/c3_cagan_mammalian_lifespan_benchmark.csv}.}
+\label{tab:s7}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Species} & \textbf{Crypts} & \textbf{Indiv.} & \textbf{$L_{80}$ (yr)} & \textbf{SBS/yr $\pm$ SE} & \textbf{Indel/yr $\pm$ SE} & \textbf{SBSC/yr} & \textbf{EOL SBS} & \textbf{Sim SNV/yr} & \textbf{Sim Indel/yr} \\
+\midrule
+Rat & 31 & 7 & 2.75 & $680.1 \pm 32.6$ & $122.8 \pm 10.2$ & 89.5 & 1,869.5 & 377.1 & 40.9 \\
+Mouse & 43 & 12 & 3.68 & $791.2 \pm 20.6$ & $159.0 \pm 8.0$ & 289.8 & 2,913.5 & 529.1 & 65.3 \\
+Ferret & 5 & 1 & 7.85 & $496.4 \pm 21.8$ & $60.9 \pm 3.8$ & 149.4 & 3,896.4 & --- & --- \\
+Rabbit & 17 & 4 & 9.13 & $218.0 \pm 9.9$ & $22.8 \pm 1.3$ & 19.5 & 1,990.9 & --- & --- \\
+Dog & 11 & 3 & 15.26 & $251.3 \pm 9.8$ & $38.7 \pm 3.3$ & 36.8 & 3,834.6 & 104.3 & 8.4 \\
+Cat & 9 & 3 & 18.72 & $287.7 \pm 35.0$ & $31.9 \pm 8.4$ & 26.3 & 5,384.5 & --- & --- \\
+Tiger & 7 & 2 & 19.38 & $225.7 \pm 13.1$ & $47.9 \pm 6.0$ & 26.5 & 4,373.8 & --- & --- \\
+Cow & 17 & 4 & 20.10 & $200.5 \pm 13.1$ & $13.1 \pm 0.7$ & 24.9 & 4,029.9 & --- & --- \\
+Lion & 4 & 1 & 20.64 & $159.9 \pm 2.9$ & $26.4 \pm 1.3$ & 11.7 & 3,300.2 & --- & --- \\
+Giraffe & 4 & 1 & 24.13 & $99.1 \pm 3.3$ & $7.1 \pm 0.6$ & 5.8 & 2,391.5 & --- & --- \\
+Black-and-white colobus & 5 & 1 & 24.35 & $80.4 \pm 6.5$ & $9.6 \pm 0.9$ & 4.7 & 1,956.8 & --- & --- \\
+Naked mole-rat & 11 & 4 & 25.35 & $90.1 \pm 3.8$ & $10.3 \pm 1.6$ & 7.1 & 2,282.6 & 45.8 & 2.9 \\
+Ring-tailed lemur & 4 & 1 & 27.97 & $103.5 \pm 9.3$ & $6.3 \pm 0.9$ & 5.9 & 2,895.2 & --- & --- \\
+Horse & 8 & 2 & 31.53 & $132.4 \pm 7.8$ & $7.8 \pm 0.8$ & 5.8 & 4,176.7 & --- & --- \\
+Human & 28 & 6 & 83.67 & $45.9 \pm 2.4$ & $2.3 \pm 0.2$ & 2.9 & 3,841.5 & 30.0 & 1.9 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Selected rows of decoupled Wright--Fisher and Moran fixation propagators across $N_{\mathrm{eff}} \in \{10^3, 10^4, 10^5, 10^6\}$ (full 36-row table in \codepath{data/b3_decoupled_wright_fisher_moran_evolution.csv}).}
+\label{tab:s8}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rrrcrrc@{}}
+\toprule
+$N_{\mathrm{eff}}$ & $s_{\mathrm{eff}}$ & $2 N_{\mathrm{eff}} s_{\mathrm{eff}}$ & \textbf{WF $2N_e P_{\mathrm{fix}}$} & \textbf{Moran $2N_e P_{\mathrm{fix}}$} & \textbf{$Z$ ($1\,\mathrm{Gb}, 10^5\,\mathrm{gen}$)} & \textbf{Evolutionary Regime} \\
+\midrule
+$10^3$ & $-10^{-2}$ & $-20$ & $1.72 \times 10^{-16}$ & $3.77 \times 10^{-8}$ & $5.13 \times 10^{-7}$ & Purifying Selection Extinction \\
+$10^3$ & $0$ & $0$ & $1.000$ & $1.000$ & $39.12$ & Neutral Supply Dominated \\
+$10^3$ & $+10^{-2}$ & $+20$ & $39.60$ & $19.80$ & $246.19$ & Positive Selection Override \\
+$10^4$ & $-10^{-3}$ & $-20$ & $1.70 \times 10^{-16}$ & $4.09 \times 10^{-8}$ & $5.10 \times 10^{-7}$ & Purifying Selection Extinction \\
+$10^4$ & $0$ & $0$ & $1.000$ & $1.000$ & $39.12$ & Neutral Supply Dominated \\
+$10^4$ & $+10^{-3}$ & $+20$ & $39.96$ & $19.98$ & $247.30$ & Positive Selection Override \\
+$10^4$ & $+10^{-2}$ & $+200$ & $396.03$ & $198.02$ & $778.51$ & Positive Selection Override \\
+$10^5$ & $-10^{-4}$ & $-20$ & $1.70 \times 10^{-16}$ & $4.12 \times 10^{-8}$ & $5.10 \times 10^{-7}$ & Purifying Selection Extinction \\
+$10^5$ & $0$ & $0$ & $1.000$ & $1.000$ & $39.12$ & Neutral Supply Dominated \\
+$10^5$ & $+10^{-3}$ & $+200$ & $399.60$ & $199.80$ & $782.02$ & Positive Selection Override \\
+$10^5$ & $+10^{-2}$ & $+2000$ & $3{,}960.27$ & $1{,}980.20$ & $2{,}461.87$ & Positive Selection Override \\
+$10^6$ & $-10^{-5}$ & $-20$ & $1.70 \times 10^{-16}$ & $4.12 \times 10^{-8}$ & $5.10 \times 10^{-7}$ & Purifying Selection Extinction \\
+$10^6$ & $0$ & $0$ & $1.000$ & $1.000$ & $39.12$ & Neutral Supply Dominated \\
+$10^6$ & $+10^{-4}$ & $+200$ & $399.96$ & $199.98$ & $782.37$ & Positive Selection Override \\
+$10^6$ & $+10^{-3}$ & $+2000$ & $3{,}996.00$ & $1{,}998.00$ & $2{,}472.96$ & Positive Selection Override \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Deep-Time Paleomagnetic Key Timepoints (\codepath{data/b4_deep_time_excursion_reversal_trajectories.csv}):} Relative to a constant $+50\,\mu\mathrm{T}$ normal chron, the 4-kyr Laschamp-like $90\%$ dipole collapse ($150\text{--}153\,\mathrm{kyr}$, $B=5\,\mu\mathrm{T}$) lowers instantaneous $R_{\mathrm{LAD/Eu}}^{\mathrm{nonCpG}}$ from $3.3160$ to $3.2929$, peaking at a cumulative neutral LAD divergence offset of $-0.0180\%$ at $t = 154\,\mathrm{kyr}$ ($245{,}073$ vs.\ $245{,}117$ subs/Gb) and decaying to $-0.0112\%$ by $t = 249\,\mathrm{kyr}$. Following polarity reversal at $t = 250\,\mathrm{kyr}$ ($B = -50\,\mu\mathrm{T}$, instantaneous $R_{\mathrm{LAD/Eu}}^{\mathrm{nonCpG}} = 3.2766$, $R_{\mathrm{LAD/Eu}}^{\mathrm{SV}} = 4.2946$ vs.\ $4.4687$), the cumulative offset reaches $-0.2111\%$ at $300\,\mathrm{kyr}$, $-0.4552\%$ at $400\,\mathrm{kyr}$, and $-0.6016\%$ at $500\,\mathrm{kyr}$ ($791{,}046$ vs.\ $795{,}834$ subs/Gb).
+
+\FloatBarrier
+\section{Code Repository Manifest and Reproducibility Protocol}
+
+All source code, curated CSV/JSON outputs, vector and raster figures, LaTeX/Markdown manuscripts, and the turnkey wet-lab protocol are archived publicly under the MIT License at \url{https://github.com/nahuelaquiles/dark-chromatin-chemiexcitation}.
+
+\begin{enumerate}
+    \item \textbf{Environment Installation:} Python $\ge 3.10$ with \texttt{numpy}, \texttt{scipy}, \texttt{pandas}, \texttt{statsmodels}, and \texttt{matplotlib} (\texttt{pip install -r requirements.txt}).
+    \item \textbf{One-Command Computational Reproduction:} Running \texttt{python3 reproduce\_all.py} from the repository root sequentially executes \codepath{01_quantum_indole_ciss_gksl_solver.py} ($\sim 78\,\mathrm{s}$), \codepath{02_insilico_genome_evolution_aging_sim.py} ($\sim 1\,\mathrm{s}$), \codepath{04_experimental_power_and_did_audit.py} ($\sim 1\,\mathrm{s}$), and \codepath{05_generate_publication_figures.py} ($\sim 6\,\mathrm{s}$), reproducing all 16 simulation/power CSVs (\texttt{a1}--\texttt{a7b}, \texttt{b1}--\texttt{b4}, \texttt{d1}--\texttt{d3}), summary JSONs, and all 6 publication figure pairs (PNG + SVG) bit-for-bit (SHA-256 verified against deposited artifacts).
+    \item \textbf{Empirical Genomic Re-Audit (Workstream C):} Running \codepath{scripts/03_open_mammalian_chromatin_audit.py} followed by \codepath{scripts/03b_modality_stratified_c2_update.py} reproduces \texttt{data/c1}, \texttt{c2}, \texttt{c2b}, and \texttt{c3} once unrestricted open tracks (UCSC \texttt{hg38} Lamin-B1/HAR/HAQER/DNase/RepeatMasker, Zenodo 20558289, and Cagan et al.\ \citep{cagan2022} open tables) are placed in the directory specified by the \texttt{OPEN\_DATA\_DIR} environment variable.
+\end{enumerate}
+
+\FloatBarrier
+\section{Summary of the Turnkey Tier 1 Cell-Free $^{17}\mathrm{O}_2$ Wet-Lab SOP}
+
+To enable immediate experimental falsification by any bioanalytical, physical-chemistry, or contract-research laboratory without needing animals, cell culture, or DNA sequencing, the repository includes a standalone 9-page turnkey standard operating procedure (\codepath{Tier1_CellFree_17O2_Chemiexcitation_SOP.pdf}). In brief:
+\begin{itemize}
+    \item \textbf{Reaction Architecture:} Oriented chromatin-mimicking L-tryptophan peptide--dsDNA (or nucleosome) assemblies immobilized on planar mica/glass or streptavidin-biotin substrates inside $250\,\mu\mathrm{L}$ crimp-sealed gas-tight vials, treated with peroxynitrite donor SIN-1 ($25\,\mu\mathrm{M}$) and iron chelator deferoxamine ($50\,\mu\mathrm{M}$) in complete darkness at $37.0 \pm 0.2\,^\circ\mathrm{C}$ inside a double-wrapped Merritt/Helmholtz coil system ($\pm 50.0 \pm 0.5\,\mu\mathrm{T}$ perpendicular to the oriented monolayer).
+    \item \textbf{4-Arm Factorial Isotope Kill-Switch (\$240 $^{17}\mathrm{O}_2$ Budget):} Arm A ($+50\,\mu\mathrm{T}$, $^{16}\mathrm{O}_2$), Arm B ($-50\,\mu\mathrm{T}$, $^{16}\mathrm{O}_2$), Arm C ($+50\,\mu\mathrm{T}$, $90\%$ $^{17}\mathrm{O}_2$), and Arm D ($-50\,\mu\mathrm{T}$, $90\%$ $^{17}\mathrm{O}_2$), with $n = 16$ independent replicates per arm ($64$ vials total; $99.95\%$ 4-arm DiD power at $\alpha = 0.01$ for the predicted $+4.84\%$ contrast), paired with an optional chiral-inversion control (D-Trp peptide) and Tier 1b Larmor RF gate ($1.401\,\mathrm{MHz}$, $B_1 = 30\,\mu\mathrm{T}$ orthogonal vs.\ parallel sham).
+    \item \textbf{Blinded Readout and Decision Gate:} Enzymatic DNA hydrolysis (nuclease P1 + alkaline phosphatase) followed by isotope-dilution UHPLC-MS/MS quantification of $\mathrm{T}\langle\rangle\mathrm{T}$ and $\mathrm{C}\langle\rangle\mathrm{T}$ cyclobutane pyrimidine dimers (normalized to dT) and protein $N$-formylkynurenine (NFK/Trp). Unblinding evaluates Criterion C1 verbatim: pass requires $^{16}\mathrm{O}_2$ contrast $\ge +2.0\%$ ($p < 0.01$) and $\ge 85\%$ collapse in $^{17}\mathrm{O}_2$; falsification is triggered immediately if $^{16}\mathrm{O}_2$ contrast is $< +1.0\%$ or if $> 0.5\%$ contrast persists under $^{17}\mathrm{O}_2$ or achiral controls.
+\end{itemize}
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

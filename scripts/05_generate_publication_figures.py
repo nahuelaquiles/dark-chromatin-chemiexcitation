@@ -52,10 +52,12 @@ LIGHT_BG = "#F4F6F9"
 def save_pair(fig, stem):
     png_path = os.path.join(ASSET_DIR, f"{stem}.png")
     svg_path = os.path.join(ASSET_DIR, f"{stem}.svg")
+    pdf_path = os.path.join(ASSET_DIR, f"{stem}.pdf")
     fig.savefig(png_path, dpi=300, bbox_inches="tight", pad_inches=0.14)
     fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.14)
+    fig.savefig(pdf_path, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
-    print(f"Saved {stem}.png ({os.path.getsize(png_path):,} B) & .svg ({os.path.getsize(svg_path):,} B)")
+    print(f"Saved {stem}.png ({os.path.getsize(png_path):,} B), .svg ({os.path.getsize(svg_path):,} B), & .pdf ({os.path.getsize(pdf_path):,} B)")
 
 
 def panel_label(ax, letter, x=-0.14, y=1.08):
